@@ -16,19 +16,26 @@ const Color _violeta = Color(0xFF7B5EA7);
 /// Color de la Navidad (dorado)
 const Color _dorado = Color(0xFFB8860B);
 
+/// Color de los mártires (rojo): san Esteban, el 26 de diciembre
+const Color _rojo = Color(0xFFB22222);
+
 /// En el calendario solo se pueden elegir las fiestas cargadas: los domingos de Adviento (decisión
 /// del usuario, 14/11/2026) y la Natividad, el 25 de diciembre (21/11/2026). El cálculo del resto
-/// de fiestas está por revisar.
+/// de fiestas está por revisar. San Esteban, el 26 de diciembre (30/11/2026).
 Map<DateTime, String> _domingosAdviento(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
         ...LiturgicalCalendar.domingosAdviento(y),
         DateTime(y, 12, 25): 'nav1',
+        DateTime(y, 12, 26): 'nav_esteban',
       },
     };
 
-/// Violeta para el Adviento; dorado para la Navidad
-Color _colorDe(DateTime d) =>
-    (_domingosAdviento(d.year)[DateTime(d.year, d.month, d.day)] ?? '').startsWith('nav') ? _dorado : _violeta;
+/// Violeta para el Adviento; dorado para la Navidad; rojo para san Esteban, mártir
+Color _colorDe(DateTime d) {
+  final codigo = _domingosAdviento(d.year)[DateTime(d.year, d.month, d.day)] ?? '';
+  if (codigo == 'nav_esteban') return _rojo;
+  return codigo.startsWith('nav') ? _dorado : _violeta;
+}
 
 /// Primer domingo de Adviento igual o posterior a hoy
 DateTime _proximoDomingoAdviento(DateTime hoy) {
