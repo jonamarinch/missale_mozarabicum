@@ -72,15 +72,16 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     if (_sonando) return _parar();
     setState(() => _sonando = true);
     final turno = ++_turno;
-    final hayVoz = await _locutor.preparar();
+    final listo = await _locutor.preparar();
     if (!mounted || turno != _turno) return;
-    if (!hayVoz) {
-      _parar();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Este navegador no tiene ninguna voz en español.')));
-      return;
-    }
+    if (!listo) return _sinAudio();
     await _leer();
+  }
+
+  void _sinAudio() {
+    _parar();
+    ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No se ha podido cargar el audio. Comprueba la conexión.')));
   }
 
   void _parar() {
@@ -100,11 +101,16 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     // Una pausa corta: también deja al navegador callar lo anterior
     await Future<void>.delayed(const Duration(milliseconds: 250));
     while (sigue()) {
-      for (final (k, t) in trozosDe(_paso).indexed) {
+      final trozos = trozosDe(_paso);
+      for (final (k, t) in trozos.indexed) {
         if (!sigue()) return;
         setState(() => _trozo = k);
-        await _locutor.decir(t.texto, t.voz);
+        final dicho = _locutor.decir(t.texto, t.voz);
+        final sig = k + 1 < trozos.length ? trozos[k + 1] : _ultimo ? null : trozosDe(_pasos[_i + 1]).first;
+        if (sig != null) _locutor.adelantar(sig.texto, sig.voz);
+        final bien = await dicho;
         if (!sigue()) return;
+        if (!bien) return _sinAudio();
         await Future<void>.delayed(const Duration(milliseconds: 300));
       }
       if (!sigue()) return;

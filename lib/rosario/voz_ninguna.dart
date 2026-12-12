@@ -11,5 +11,8 @@ class _Mudo implements Locutor {
   Future<bool> decir(String texto, Voz voz) async => false;
 
   @override
+  void adelantar(String texto, Voz voz) {}
+
+  @override
   void callar() {}
 }

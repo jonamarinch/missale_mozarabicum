@@ -1,4 +1,7 @@
 // Santo Rosario de Jesús: cuentas, turnos y textos
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
@@ -49,20 +52,20 @@ void main() {
         ['gozosos', 'dolorosos', 'gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'gloriosos']);
   });
 
-  test('el audio lee todo, en frases cortas y sin signos', () {
+  test('hay una grabación de cada trozo, sin signos que no se leen', () {
+    final indice = jsonDecode(File('assets/rosario/indice.json').readAsStringSync()) as Map;
+    final usadas = <String>{};
     for (final s in series) {
       for (final p in pasosDe(s)) {
-        final trozos = trozosDe(p);
-        expect(trozos, isNotEmpty);
-        for (final t in trozos) {
-          final frases = enFrases(t.texto);
-          expect(frases.join(' '), comoSeLee(t.texto));
-          for (final f in frases) {
-            expect(f.length, lessThan(260), reason: f);
-            expect(f, isNot(matches('[✠«»/()]')), reason: f);
-          }
+        for (final t in trozosDe(p)) {
+          final clave = claveDeAudio(t.texto, t.voz);
+          expect(clave, isNot(matches('[✠«»/()]')));
+          expect(indice, contains(clave));
+          expect(File('assets/rosario/${indice[clave]}').existsSync(), true);
+          usadas.add(clave);
         }
       }
     }
+    expect(usadas, indice.keys.toSet());
   });
 }

@@ -1,5 +1,5 @@
-// El rosario en audio: lo lee la voz del navegador (a prueba, petición del usuario, 12/12/2026).
-// Fuera de la web no hay voz.
+// El rosario en audio: grabaciones hechas de antemano con una voz neuronal (tool/grabar_rosario.py),
+// iguales en todos los dispositivos. Fuera de la web no hay audio.
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
 
@@ -7,11 +7,14 @@ export 'voz_ninguna.dart' if (dart.library.js_interop) 'voz_web.dart' show crear
 
 /// Quien lee en voz alta, con una voz para C y otra para P
 abstract interface class Locutor {
-  /// Busca las voces en español; false si no hay ninguna. Hay que llamarlo al tocar un botón.
+  /// Carga el índice de las grabaciones; false si no se puede. Hay que llamarlo al tocar un botón.
   Future<bool> preparar();
 
   /// Lee un texto y termina cuando acaba de leerlo; false si se ha callado antes
   Future<bool> decir(String texto, Voz voz);
+
+  /// Va cargando lo que viene después, para que no haya esperas
+  void adelantar(String texto, Voz voz);
 
   void callar();
 }
@@ -41,23 +44,5 @@ String comoSeLee(String texto) => texto
     .replaceAll(' ,', ',')
     .trim();
 
-/// Frases cortas: algunos navegadores se callan a mitad de un texto largo
-List<String> enFrases(String texto, {int maximo = 180}) {
-  final frases = <String>[];
-  for (final parte in comoSeLee(texto).split(RegExp(r'(?<=[.;:?!])\s+'))) {
-    if (frases.isNotEmpty && frases.last.length + parte.length < maximo) {
-      frases.last = '${frases.last} $parte';
-      continue;
-    }
-    // Una sola frase muy larga se parte en las comas
-    var resto = parte;
-    while (resto.length > maximo) {
-      final corte = resto.lastIndexOf(', ', maximo);
-      if (corte < 40) break;
-      frases.add(resto.substring(0, corte + 1));
-      resto = resto.substring(corte + 2);
-    }
-    if (resto.isNotEmpty) frases.add(resto);
-  }
-  return frases;
-}
+/// Clave de una grabación en assets/rosario/indice.json: quién la dice y lo que dice
+String claveDeAudio(String texto, Voz voz) => '${voz.name}|${comoSeLee(texto)}';
