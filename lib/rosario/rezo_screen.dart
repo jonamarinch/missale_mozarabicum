@@ -1,0 +1,454 @@
+// El rezo: una cuenta cada vez, siempre con el rosario entero a la vista para no perderse
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:missale_mozarabicum/providers/liturgical_text_scale_provider.dart';
+import 'package:missale_mozarabicum/rosario/dibujo_rosario.dart';
+import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
+import 'package:missale_mozarabicum/rosario/rosario_screen.dart';
+import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
+import 'package:missale_mozarabicum/widgets/settings_botton.dart';
+
+class RezoScreen extends ConsumerStatefulWidget {
+  final SerieMisterios serie;
+  final int inicio;
+  final bool femenino;
+
+  const RezoScreen({super.key, required this.serie, this.inicio = 0, this.femenino = false});
+
+  @override
+  ConsumerState<RezoScreen> createState() => _RezoScreenState();
+}
+
+class _RezoScreenState extends ConsumerState<RezoScreen> {
+  late final List<Paso> _pasos = pasosDe(widget.serie);
+  late int _i = widget.inicio;
+
+  Paso get _paso => _pasos[_i];
+  bool get _ultimo => _i == _pasos.length - 1;
+
+  @override
+  void initState() {
+    super.initState();
+    // Que la pantalla no se apague mientras se reza (si el navegador lo permite)
+    unawaited(WakelockPlus.enable().catchError((_) {}));
+  }
+
+  @override
+  void dispose() {
+    unawaited(WakelockPlus.disable().catchError((_) {}));
+    super.dispose();
+  }
+
+  void _ir(int i) {
+    if (i < 0 || i >= _pasos.length || i == _i) return;
+    // Un toque leve en cada cuenta y más fuerte al cambiar de oración
+    _pasos[i].clase == ClasePaso.jesus && _paso.clase == ClasePaso.jesus
+        ? HapticFeedback.selectionClick()
+        : HapticFeedback.mediumImpact();
+    setState(() => _i = i);
+    unawaited(RosarioGuardado.guardar(widget.serie, i));
+  }
+
+  void _siguiente() {
+    if (!_ultimo) return _ir(_i + 1);
+    unawaited(RosarioGuardado.borrar());
+    Navigator.pop(context);
+  }
+
+  void _anterior() => _ir(_i - 1);
+
+  Future<void> _elegirParte() async {
+    // Primer paso de cada parte
+    final partes = <int>[
+      for (var i = 0; i < _pasos.length; i++)
+        if (i == 0 || _pasos[i].parte != _pasos[i - 1].parte || _pasos[i].misterio == 6) i,
+    ];
+    final ahora = partes.lastWhere((p) => p <= _i);
+    final elegido = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      constraints: BoxConstraints(maxWidth: 560, maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+      builder: (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          for (final i in partes)
+            ListTile(
+              selected: i == ahora,
+              leading: Icon(i == ahora ? Icons.radio_button_checked : i < _i ? Icons.check : Icons.circle_outlined),
+              title: Text(switch (_pasos[i]) {
+                Paso(misterio: 0) => 'Invocación',
+                Paso(misterio: 6, clase: ClasePaso.letania, :final titulo) => 'Letanías: $titulo',
+                Paso(misterio: 6, :final titulo) => titulo,
+                Paso(:final parte, :final titulo) => '$parte: $titulo',
+              }, style: const TextStyle(fontFamily: 'Cardo', fontSize: 17)),
+              onTap: () => Navigator.pop(context, i),
+            ),
+        ],
+      ),
+    );
+    if (elegido != null) _ir(elegido);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final paso = _paso;
+    final color = Color.lerp(colorDeSerie(widget.serie), Colors.black, 0.08)!;
+    // Las cuentas se ven al rezarlas; en las lecturas y las oraciones largas se deja sitio al texto
+    final conCuentas = const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.jesus, ClasePaso.gloria}
+        .contains(paso.clase);
+
+    return CallbackShortcuts(
+      // También los mandos de presentaciones, que envían Av Pág y Re Pág
+      bindings: {
+        for (final t in [LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.pageDown, LogicalKeyboardKey.space])
+          SingleActivator(t): _siguiente,
+        for (final t in [LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.pageUp]) SingleActivator(t): _anterior,
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: color,
+            foregroundColor: Colors.white,
+            centerTitle: true,
+            title: Text(widget.serie.nombre,
+                style: const TextStyle(
+                    fontFamily: 'Cardo', fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white)),
+            actions: [
+              IconButton(icon: const Icon(Icons.list), tooltip: 'Ir a otra parte', onPressed: _elegirParte),
+              const SettingsAppBarButton(),
+            ],
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(5),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: (_i + 1) / _pasos.length),
+                duration: const Duration(milliseconds: 300),
+                builder: (_, v, __) => LinearProgressIndicator(
+                    value: v, minHeight: 5, color: const Color(0xFFFFD98A), backgroundColor: Colors.white24),
+              ),
+            ),
+          ),
+          body: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onHorizontalDragEnd: (d) {
+              final v = d.primaryVelocity ?? 0;
+              if (v < -250) _siguiente();
+              if (v > 250) _anterior();
+            },
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final ancha = c.maxWidth > 820 && c.maxWidth > c.maxHeight;
+                final texto = _Texto(
+                  key: ValueKey(paso.clase == ClasePaso.jesus ? 'jesus ${paso.misterio}' : _i),
+                  paso: paso,
+                  femenino: widget.femenino,
+                  grande: ancha ? (c.maxHeight / 430).clamp(1.0, 1.9) : 1,
+                );
+                final animado = AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: texto);
+
+                // Ordenador o proyector: el rosario a un lado, siempre a la vista, y el texto al otro
+                if (ancha) {
+                  return Row(
+                    children: [
+                      SizedBox(
+                        width: c.maxWidth * 0.40,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Center(
+                            child: SizedBox(
+                              height: math.min(c.maxHeight * 0.8, c.maxWidth * 0.36),
+                              child: _Rosario(paso: paso),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            if (conCuentas)
+                              SizedBox(
+                                height: 96,
+                                child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(0, 16, 24, 0), child: TiraCuentas(paso: paso)),
+                              ),
+                            Expanded(child: animado),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Column(
+                  children: [
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 250),
+                      alignment: Alignment.topCenter,
+                      child: conCuentas
+                          ? Column(children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: SizedBox(
+                                  height: (c.maxHeight * 0.34).clamp(130, 250),
+                                  child: _Rosario(paso: paso),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                child: SizedBox(height: 62, child: TiraCuentas(paso: paso)),
+                              ),
+                            ])
+                          : const SizedBox(width: double.infinity),
+                    ),
+                    Expanded(child: animado),
+                  ],
+                );
+              },
+            ),
+          ),
+          bottomNavigationBar: _Botones(
+            color: color,
+            texto: _textoBoton(),
+            onAnterior: _i == 0 ? null : _anterior,
+            onSiguiente: _siguiente,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// El botón dice lo que viene, para que nadie se pierda
+  String _textoBoton() {
+    if (_ultimo) return 'Terminar';
+    final sig = _pasos[_i + 1];
+    return switch (sig.clase) {
+      ClasePaso.jesus when sig.numero! > 1 => 'Siguiente cuenta',
+      ClasePaso.lectura => '${sig.parte}: ${sig.titulo}',
+      ClasePaso.letania when sig.numero == 1 => 'Las letanías',
+      _ => sig.titulo,
+    };
+  }
+}
+
+/// El rosario entero con el número de la cuenta en el centro
+class _Rosario extends StatelessWidget {
+  final Paso paso;
+  const _Rosario({required this.paso});
+
+  @override
+  Widget build(BuildContext context) {
+    final tinta = Theme.of(context).colorScheme.onSurface;
+    return RosarioEntero(
+      rezadas: paso.rezadas,
+      actual: paso.cuenta,
+      centro: Semantics(
+        liveRegion: true,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(paso.misterio == 6 ? 'Oraciones finales' : paso.parte,
+                  style: TextStyle(fontFamily: 'Cardo', fontSize: 16, color: tinta.withValues(alpha: 0.75))),
+              if (paso.clase == ClasePaso.jesus)
+                Text.rich(
+                  TextSpan(children: [
+                    TextSpan(
+                        text: '${paso.numero}',
+                        style: const TextStyle(fontSize: 46, height: 1.1, fontWeight: FontWeight.w700)),
+                    TextSpan(
+                        text: ' de ${paso.de}', style: TextStyle(fontSize: 18, color: tinta.withValues(alpha: 0.7))),
+                  ]),
+                  style: TextStyle(fontFamily: 'Cardo', color: tinta),
+                )
+              else
+                Text(paso.titulo,
+                    style: TextStyle(
+                        fontFamily: 'Cardo', fontSize: 22, height: 1.3, fontWeight: FontWeight.w700, color: tinta)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Botones extends StatelessWidget {
+  final Color color;
+  final String texto;
+  final VoidCallback? onAnterior;
+  final VoidCallback onSiguiente;
+
+  const _Botones({required this.color, required this.texto, required this.onAnterior, required this.onSiguiente});
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Row(
+                children: [
+                  IconButton.outlined(
+                    onPressed: onAnterior,
+                    icon: const Icon(Icons.arrow_back),
+                    tooltip: 'Anterior',
+                    style: IconButton.styleFrom(minimumSize: const Size(60, 60)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: color,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(60),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        textStyle: const TextStyle(fontFamily: 'Cardo', fontSize: 18, fontWeight: FontWeight.w700),
+                      ),
+                      onPressed: onSiguiente,
+                      child: Text(texto, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
+/// Lo que se reza en este paso
+class _Texto extends ConsumerWidget {
+  final Paso paso;
+  final bool femenino;
+  final double grande;
+
+  const _Texto({super.key, required this.paso, required this.femenino, required this.grande});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final oscuro = Theme.of(context).brightness == Brightness.dark;
+    final rojo = oscuro ? const Color(0xFFFF6B6B) : const Color(0xFFB00020);
+    final tinta = oscuro ? Colors.white : Colors.black87;
+    final escala = ref.watch(liturgicalTextScaleProvider) * grande;
+    final base = TextStyle(fontFamily: 'Cardo', fontSize: 18.5 * escala, height: 1.45, color: tinta);
+
+    /// Las cruces, en rojo
+    List<InlineSpan> conCruces(String s) => [
+          for (final (i, t) in s.split('✠').indexed) ...[
+            if (i > 0) TextSpan(text: '✠', style: TextStyle(color: rojo, fontWeight: FontWeight.w400)),
+            TextSpan(text: t),
+          ],
+        ];
+
+    /// «C:» en rojo y letra normal; «P:» en negrita, como en las presentaciones
+    Widget linea(Voz voz, String texto, {double aumento = 1}) => Padding(
+          padding: EdgeInsets.only(bottom: 14 * escala),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                  text: voz == Voz.c ? 'C: ' : 'P: ',
+                  style: TextStyle(color: voz == Voz.c ? rojo : null, fontWeight: FontWeight.w700)),
+              ...conCruces(texto),
+            ]),
+            style: base.copyWith(
+                fontSize: base.fontSize! * aumento, fontWeight: voz == Voz.p ? FontWeight.w700 : FontWeight.w400),
+          ),
+        );
+
+    Widget titulo(String s) => Padding(
+          padding: EdgeInsets.only(bottom: 12 * escala),
+          child: Text(s.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: base.copyWith(
+                  fontSize: 19 * escala, height: 1.25, letterSpacing: 0.8, fontWeight: FontWeight.w700, color: rojo)),
+        );
+
+    Widget rubrica(String s, {TextAlign align = TextAlign.center}) => Padding(
+          padding: EdgeInsets.only(bottom: 12 * escala),
+          child: Text(s, textAlign: align, style: base.copyWith(fontStyle: FontStyle.italic, color: rojo)),
+        );
+
+    final lectura = paso.lectura;
+    final letania = paso.letania;
+    final contenido = <Widget>[
+      if (lectura != null) ...[
+        Text(paso.parte,
+            textAlign: TextAlign.center, style: base.copyWith(fontSize: 17 * escala, fontStyle: FontStyle.italic)),
+        titulo(lectura.titulo),
+        Text(lectura.cita,
+            textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
+        SizedBox(height: 10 * escala),
+        Text(lectura.lectura, style: base),
+        SizedBox(height: 18 * escala),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: oscuro ? const Color(0xFF2A2420) : const Color(0xFFFBF0DE),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: 'Para meditar. ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
+              TextSpan(text: lectura.meditacion, style: const TextStyle(fontStyle: FontStyle.italic)),
+            ]),
+            style: base,
+          ),
+        ),
+      ] else if (letania != null) ...[
+        titulo(letania.nombre),
+        for (final (c, p) in letania.invocaciones)
+          Padding(
+            padding: EdgeInsets.only(bottom: 10 * escala),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text.rich(TextSpan(children: [
+                  TextSpan(text: 'C: ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
+                  TextSpan(text: c),
+                ]), style: base.copyWith(height: 1.3)),
+                Padding(
+                  padding: const EdgeInsets.only(left: 18),
+                  child: Text('P: $p', style: base.copyWith(height: 1.3, fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+          ),
+      ] else ...[
+        if (paso.clase == ClasePaso.cruz) rubrica('Se toma el crucifijo y se besa.'),
+        if (paso.clase == ClasePaso.credo) titulo('Credo Apostólico'),
+        if (paso.clase == ClasePaso.magnificat) ...[
+          titulo('Magníficat'),
+          Text('Lucas 1:46-55',
+              textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
+          SizedBox(height: 10 * escala),
+        ],
+        if (paso.clase == ClasePaso.bendicion) titulo('Bendición'),
+        for (final l in paso.lineas)
+          linea(
+            l.voz,
+            paso.clase == ClasePaso.jesus && femenino ? l.texto.replaceAll('pecador.', 'pecadora.') : l.texto,
+            // La oración que se repite, más grande
+            aumento: paso.clase == ClasePaso.jesus ? 1.28 : 1,
+          ),
+      ],
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: contenido),
+        ),
+      ),
+    );
+  }
+}

@@ -13,20 +13,22 @@ const Color colorMartires = Color(0xFFB22222);
 DateTime _dia(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
-/// del usuario, 14/11/2026), la Natividad (21/11/2026) y san Esteban (30/11/2026). El cálculo del
+/// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
+/// y san Juan (12/12/2026). El cálculo del
 /// resto de fiestas está por revisar.
 Map<DateTime, String> celebracionesCercaDe(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
         ...LiturgicalCalendar.domingosAdviento(y),
         DateTime(y, 12, 25): 'nav1',
         DateTime(y, 12, 26): 'nav_esteban',
+        DateTime(y, 12, 27): 'nav_juan',
       },
     };
 
 /// Código de la celebración de un día; null si no hay ninguna cargada
 String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 
-/// Violeta para el Adviento; dorado para la Navidad; rojo para san Esteban, mártir
+/// Violeta para el Adviento; dorado para la Navidad y san Juan, que no fue mártir; rojo para san Esteban, mártir
 Color colorDeCodigo(String codigo) {
   if (codigo == 'nav_esteban') return colorMartires;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;

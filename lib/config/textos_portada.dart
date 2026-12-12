@@ -1,6 +1,6 @@
 /// Rótulos de la portada en cada idioma
 class TextosPortada {
-  final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, catecismo;
+  final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, rosarioDetalle, catecismo;
   final String pronto, prontoAviso, hoy, manana, proxima, verMisa, verLecturas, sinConexion;
 
   const TextosPortada({
@@ -10,6 +10,7 @@ class TextosPortada {
     required this.lecturas,
     required this.lecturasDetalle,
     required this.rosario,
+    required this.rosarioDetalle,
     required this.catecismo,
     required this.pronto,
     required this.prontoAviso,
@@ -29,6 +30,7 @@ const _es = TextosPortada(
   lecturas: 'Lecturas',
   lecturasDetalle: 'Profecía, Salmo, Apóstol y Evangelio',
   rosario: 'Santo Rosario de Jesús',
+  rosarioDetalle: 'Para rezar cuenta a cuenta',
   catecismo: 'Catecismo',
   pronto: 'Próximamente',
   prontoAviso: 'Pronto lo tendremos',
@@ -47,6 +49,7 @@ const _en = TextosPortada(
   lecturas: 'Readings',
   lecturasDetalle: 'Prophecy, Psalm, Apostle and Gospel',
   rosario: 'Holy Rosary of Jesus',
+  rosarioDetalle: 'Bead by bead, in Spanish',
   catecismo: 'Catechism',
   pronto: 'Coming soon',
   prontoAviso: 'We will have it soon',
@@ -65,6 +68,7 @@ const _la = TextosPortada(
   lecturas: 'Lectiones',
   lecturasDetalle: 'Prophetia, Psallendo, Apostolus et Evangelium',
   rosario: 'Sacrum Rosarium Iesu',
+  rosarioDetalle: 'Hispanice',
   catecismo: 'Catechismus',
   pronto: 'Mox',
   prontoAviso: 'Mox aderit',

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
+import 'package:missale_mozarabicum/rosario/rosario_screen.dart';
 import 'package:missale_mozarabicum/screens/calendario_screen.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
@@ -53,9 +54,8 @@ class PortadaScreen extends ConsumerWidget {
       _Tarjeta(
         icono: Icons.blur_circular,
         titulo: t.rosario,
-        detalle: t.pronto,
-        pronto: true,
-        onTap: () => pronto(t.rosario),
+        detalle: t.rosarioDetalle,
+        onTap: () => abrir(const RosarioScreen()),
       ),
       _Tarjeta(
         icono: Icons.school_outlined,
