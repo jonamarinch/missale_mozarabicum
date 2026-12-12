@@ -16,9 +16,8 @@ import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 class RezoScreen extends ConsumerStatefulWidget {
   final SerieMisterios serie;
   final int inicio;
-  final bool femenino;
 
-  const RezoScreen({super.key, required this.serie, this.inicio = 0, this.femenino = false});
+  const RezoScreen({super.key, required this.serie, this.inicio = 0});
 
   @override
   ConsumerState<RezoScreen> createState() => _RezoScreenState();
@@ -83,7 +82,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
               leading: Icon(i == ahora ? Icons.radio_button_checked : i < _i ? Icons.check : Icons.circle_outlined),
               title: Text(switch (_pasos[i]) {
                 Paso(misterio: 0) => 'Invocación',
-                Paso(misterio: 6, clase: ClasePaso.letania, :final titulo) => 'Letanías: $titulo',
+                Paso(clase: ClasePaso.letania, :final titulo, :final numero, :final de) => '$titulo ($numero de $de)',
                 Paso(misterio: 6, :final titulo) => titulo,
                 Paso(:final parte, :final titulo) => '$parte: $titulo',
               }, style: const TextStyle(fontFamily: 'Cardo', fontSize: 17)),
@@ -147,7 +146,6 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
                 final texto = _Texto(
                   key: ValueKey(paso.clase == ClasePaso.jesus ? 'jesus ${paso.misterio}' : _i),
                   paso: paso,
-                  femenino: widget.femenino,
                   grande: ancha ? (c.maxHeight / 430).clamp(1.0, 1.9) : 1,
                 );
                 final animado = AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: texto);
@@ -229,7 +227,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     return switch (sig.clase) {
       ClasePaso.jesus when sig.numero! > 1 => 'Siguiente cuenta',
       ClasePaso.lectura => '${sig.parte}: ${sig.titulo}',
-      ClasePaso.letania when sig.numero == 1 => 'Las letanías',
+      ClasePaso.letania => '${sig.titulo} (${sig.numero} de ${sig.de})',
       _ => sig.titulo,
     };
   }
@@ -253,7 +251,8 @@ class _Rosario extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(paso.misterio == 6 ? 'Oraciones finales' : paso.parte,
+              if (paso.parte != paso.titulo)
+                Text(paso.parte,
                   style: TextStyle(fontFamily: 'Cardo', fontSize: 16, color: tinta.withValues(alpha: 0.75))),
               if (paso.clase == ClasePaso.jesus)
                 Text.rich(
@@ -327,10 +326,9 @@ class _Botones extends StatelessWidget {
 /// Lo que se reza en este paso
 class _Texto extends ConsumerWidget {
   final Paso paso;
-  final bool femenino;
   final double grande;
 
-  const _Texto({super.key, required this.paso, required this.femenino, required this.grande});
+  const _Texto({super.key, required this.paso, required this.grande});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -387,24 +385,9 @@ class _Texto extends ConsumerWidget {
             textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
         SizedBox(height: 10 * escala),
         Text(lectura.lectura, style: base),
-        SizedBox(height: 18 * escala),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: oscuro ? const Color(0xFF2A2420) : const Color(0xFFFBF0DE),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Text.rich(
-            TextSpan(children: [
-              TextSpan(text: 'Para meditar. ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
-              TextSpan(text: lectura.meditacion, style: const TextStyle(fontStyle: FontStyle.italic)),
-            ]),
-            style: base,
-          ),
-        ),
       ] else if (letania != null) ...[
-        titulo(letania.nombre),
-        for (final (c, p) in letania.invocaciones)
+        titulo(paso.titulo),
+        for (final (c, p) in letania)
           Padding(
             padding: EdgeInsets.only(bottom: 10 * escala),
             child: Column(
@@ -422,7 +405,7 @@ class _Texto extends ConsumerWidget {
             ),
           ),
       ] else ...[
-        if (paso.clase == ClasePaso.cruz) rubrica('Se toma el crucifijo y se besa.'),
+        if (paso.clase == ClasePaso.cruz) rubrica('Agarrando el Crucifijo se besa'),
         if (paso.clase == ClasePaso.credo) titulo('Credo Apostólico'),
         if (paso.clase == ClasePaso.magnificat) ...[
           titulo('Magníficat'),
@@ -434,7 +417,7 @@ class _Texto extends ConsumerWidget {
         for (final l in paso.lineas)
           linea(
             l.voz,
-            paso.clase == ClasePaso.jesus && femenino ? l.texto.replaceAll('pecador.', 'pecadora.') : l.texto,
+            l.texto,
             // La oración que se repite, más grande
             aumento: paso.clase == ClasePaso.jesus ? 1.28 : 1,
           ),

@@ -1,4 +1,4 @@
-// Santo Rosario de Jesús: cuentas, turnos, textos y misterios del día
+// Santo Rosario de Jesús: cuentas, turnos y textos
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
@@ -34,17 +34,5 @@ void main() {
     expect(texto, contains('creo en el espíritu santo'));
     expect(texto, isNot(contains('procede')));
     expect(texto, isNot(contains('y del hijo')));
-  });
-
-  test('misterios del día', () {
-    String serie(int a, int m, int d) => serieDelDia(DateTime(a, m, d)).codigo;
-    expect(serie(2026, 12, 12), 'gloriosos'); // sábado
-    expect(serie(2026, 12, 14), 'gozosos'); // lunes
-    expect(serie(2026, 12, 15), 'dolorosos'); // martes
-    expect(serie(2026, 12, 13), 'gozosos'); // domingo de Adviento
-    expect(serie(2027, 1, 3), 'gozosos'); // domingo de Navidad
-    expect(serie(2027, 1, 10), 'gloriosos');
-    expect(serie(2027, 2, 14), 'dolorosos'); // domingo de Cuaresma
-    expect(serie(2027, 3, 28), 'gloriosos'); // Pascua
   });
 }

@@ -149,9 +149,13 @@ class _ProximaCelebracion extends ConsumerWidget {
           MaterialPageRoute(builder: (_) => FiestaScreen(fiesta: f, soloLecturas: lecturas)),
         );
 
+    // En las celebraciones de blanco, tarjeta blanca con letra oscura
+    final blanco = colorDeCodigo(codigo) == colorBlanco;
+    final letra = blanco ? const Color(0xFF3A3531) : Colors.white;
+
     final boton = OutlinedButton.styleFrom(
-      foregroundColor: Colors.white,
-      side: const BorderSide(color: Colors.white70),
+      foregroundColor: letra,
+      side: BorderSide(color: letra.withValues(alpha: 0.7)),
       padding: const EdgeInsets.symmetric(vertical: 12),
       textStyle: _cardo.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
     );
@@ -160,22 +164,23 @@ class _ProximaCelebracion extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         // Un poco más oscuro que el del calendario, para que se lea bien la letra blanca
-        color: Color.lerp(colorDeCodigo(codigo), Colors.black, 0.28),
+        color: blanco ? colorBlanco : Color.lerp(colorDeCodigo(codigo), Colors.black, 0.28),
+        border: blanco ? Border.all(color: const Color(0xFFB08D57), width: 1.5) : null,
         borderRadius: BorderRadius.circular(18),
       ),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('$cuando · $dia', style: _cardo.copyWith(fontSize: 15, color: Colors.white.withValues(alpha: 0.9))),
+          Text('$cuando · $dia', style: _cardo.copyWith(fontSize: 15, color: letra.withValues(alpha: 0.9))),
           const SizedBox(height: 4),
           fiesta.when(
             data: (f) => Text(
               f?.getNombreForLanguage(idioma) ?? textos.sinConexion,
-              style: _cardo.copyWith(fontSize: 22, height: 1.2, fontWeight: FontWeight.w700, color: Colors.white),
+              style: _cardo.copyWith(fontSize: 22, height: 1.2, fontWeight: FontWeight.w700, color: letra),
             ),
             loading: () => const SizedBox(height: 27),
-            error: (_, __) => Text(textos.sinConexion, style: _cardo.copyWith(color: Colors.white)),
+            error: (_, __) => Text(textos.sinConexion, style: _cardo.copyWith(color: letra)),
           ),
           const SizedBox(height: 14),
           Row(

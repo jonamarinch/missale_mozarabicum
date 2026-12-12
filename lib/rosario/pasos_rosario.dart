@@ -1,6 +1,5 @@
 // El rosario, paso a paso: qué se reza y en qué cuenta. Sigue las presentaciones de la parroquia.
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
-import 'package:missale_mozarabicum/services/liturgical_calendar.dart';
 
 /// Cuentas del rosario en el orden en que se rezan. La 0 es la cruz; de la 1 a la 5, las de entrada
 /// (grande, tres pequeñas, grande); después, las cinco decenas, separadas por una cuenta grande.
@@ -36,7 +35,7 @@ class Paso {
 
   final List<Linea> lineas;
   final Misterio? lectura;
-  final ParteLetania? letania;
+  final List<(String, String)>? letania;
 
   const Paso({
     required this.clase,
@@ -71,7 +70,7 @@ List<Paso> pasosDe(SerieMisterios serie) {
     for (var n = 1; n <= 3; n++)
       Paso(
           clase: ClasePaso.jesus, parte: inicio, titulo: 'Oración de Jesús', misterio: 0, cuenta: 1 + n, rezadas: 1 + n,
-          numero: n, de: 3, lineas: oracionDeJesus),
+          numero: n, de: 3, lineas: oracionDeJesusInvocacion),
     const Paso(clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, rezadas: 5, lineas: gloria),
   ];
 
@@ -97,38 +96,17 @@ List<Paso> pasosDe(SerieMisterios serie) {
     ]);
   }
 
-  const fin = 'Oraciones finales';
   pasos.addAll([
     const Paso(
-        clase: ClasePaso.magnificat, parte: fin, titulo: 'Magníficat', misterio: 6, rezadas: numeroDeCuentas,
+        clase: ClasePaso.magnificat, parte: 'Magníficat', titulo: 'Magníficat', misterio: 6, rezadas: numeroDeCuentas,
         lineas: magnificat),
     for (var i = 0; i < letanias.length; i++)
       Paso(
-          clase: ClasePaso.letania, parte: 'Las letanías', titulo: letanias[i].nombre, misterio: 6,
+          clase: ClasePaso.letania, parte: 'Las letanías', titulo: 'Las letanías', misterio: 6,
           rezadas: numeroDeCuentas, numero: i + 1, de: letanias.length, letania: letanias[i]),
     const Paso(
-        clase: ClasePaso.bendicion, parte: fin, titulo: 'Bendición', misterio: 6, rezadas: numeroDeCuentas,
+        clase: ClasePaso.bendicion, parte: 'Bendición', titulo: 'Bendición', misterio: 6, rezadas: numeroDeCuentas,
         lineas: bendicion),
   ]);
   return pasos;
-}
-
-/// Misterios del día, según la costumbre: gozosos, lunes y jueves; dolorosos, martes y viernes;
-/// gloriosos, miércoles y sábado. El domingo, según el tiempo: gozosos en Adviento y Navidad,
-/// dolorosos en Cuaresma y gloriosos el resto del año.
-SerieMisterios serieDelDia(DateTime fecha) {
-  final dia = DateTime(fecha.year, fecha.month, fecha.day);
-  switch (dia.weekday) {
-    case DateTime.monday || DateTime.thursday:
-      return gozosos;
-    case DateTime.tuesday || DateTime.friday:
-      return dolorosos;
-    case DateTime.wednesday || DateTime.saturday:
-      return gloriosos;
-  }
-  final adviento = LiturgicalCalendar.domingosAdviento(dia.year).keys.first;
-  if (!dia.isBefore(adviento) || dia.isBefore(DateTime(dia.year, 1, 7))) return gozosos;
-  final pascua = LiturgicalCalendar.pascua(dia.year);
-  final cuaresma = DateTime(pascua.year, pascua.month, pascua.day - 42);
-  return !dia.isBefore(cuaresma) && dia.isBefore(pascua) ? dolorosos : gloriosos;
 }

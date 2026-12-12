@@ -21,9 +21,6 @@ class LiturgicalCalendar {
     return DateTime(year, month, day);
   }
 
-  /// Domingo de Pascua de un año
-  static DateTime pascua(int year) => _easterDate(year);
-
   /// Genera un mapa con fechas clave y códigos de fiestas
   static Map<DateTime, String> generarCalendario(int year) {
     debugPrint('🔵 [LiturgicalCalendar] Generando calendario para el año $year');

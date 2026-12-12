@@ -10,6 +10,9 @@ const Color colorNavidad = Color(0xFFB8860B);
 /// Color de los mártires (rojo): san Esteban, el 26 de diciembre
 const Color colorMartires = Color(0xFFB22222);
 
+/// Blanco: san Juan, que no murió mártir (decisión del usuario, 12/12/2026)
+const Color colorBlanco = Color(0xFFFFFFFF);
+
 DateTime _dia(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
@@ -28,9 +31,10 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
 /// Código de la celebración de un día; null si no hay ninguna cargada
 String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 
-/// Violeta para el Adviento; dorado para la Navidad y san Juan, que no fue mártir; rojo para san Esteban, mártir
+/// Violeta para el Adviento; dorado para la Navidad; rojo para san Esteban, mártir; blanco para san Juan
 Color colorDeCodigo(String codigo) {
   if (codigo == 'nav_esteban') return colorMartires;
+  if (codigo == 'nav_juan') return colorBlanco;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;
 }
 

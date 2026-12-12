@@ -111,32 +111,8 @@ class CalendarioScreen extends ConsumerWidget {
                       ),
                       calendarBuilders: CalendarBuilders(
                         // El día elegido, relleno con el color de su tiempo
-                        selectedBuilder: (context, day, focusedDay) => Center(
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(color: colorDeFecha(day), shape: BoxShape.circle),
-                            child: Text('${day.day}',
-                                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-                          ),
-                        ),
-                        defaultBuilder: (context, day, focusedDay) {
-                          if (!esElegible(day)) return null;
-                          return Center(
-                            child: Container(
-                              width: 36,
-                              height: 36,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: colorDeFecha(day), width: 2),
-                              ),
-                              child: Text('${day.day}',
-                                  style: TextStyle(color: colorDeFecha(day), fontWeight: FontWeight.w700)),
-                            ),
-                          );
-                        },
+                        selectedBuilder: (context, day, focusedDay) => _Dia(dia: day, elegido: true),
+                        defaultBuilder: (context, day, focusedDay) => esElegible(day) ? _Dia(dia: day) : null,
                       ),
                     ),
 
@@ -227,5 +203,42 @@ class CalendarioScreen extends ConsumerWidget {
       default:
         return 'No se ha podido conectar. Comprueba la conexión y vuelve a intentarlo.';
     }
+  }
+}
+
+/// Día que se puede elegir: un aro del color de su celebración, relleno si es el elegido.
+/// El blanco lleva borde gris para que se vea sobre el fondo claro.
+class _Dia extends StatelessWidget {
+  final DateTime dia;
+  final bool elegido;
+
+  const _Dia({required this.dia, this.elegido = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = colorDeFecha(dia);
+    final blanco = color == colorBlanco;
+    final claro = Theme.of(context).brightness == Brightness.light;
+    final Color borde, letra;
+    if (blanco && claro) {
+      borde = elegido ? const Color(0xFF5A534D) : const Color(0xFFB5AFA8);
+      letra = const Color(0xFF3A3531);
+    } else {
+      borde = color;
+      letra = elegido ? (blanco ? Colors.black : Colors.white) : color;
+    }
+    return Center(
+      child: Container(
+        width: 36,
+        height: 36,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: elegido || (blanco && claro) ? color : null,
+          border: Border.all(color: borde, width: blanco && claro && elegido ? 3 : 2),
+        ),
+        child: Text('${dia.day}', style: TextStyle(color: letra, fontWeight: FontWeight.w700)),
+      ),
+    );
   }
 }

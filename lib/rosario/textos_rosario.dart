@@ -1,7 +1,7 @@
 // Textos del Santo Rosario de Jesús, de las presentaciones de la parroquia (12/12/2026).
 // En lugar del avemaría se reza la oración de Jesús. El Credo es el Apostólico.
-// Añadido a las presentaciones: «Para meditar» de cada misterio, el versículo 38 de la Anunciación
-// (la cita ya lo incluía) y, en las letanías, las súplicas y el final tradicionales.
+// Solo lleva lo que traen las presentaciones (decisión del usuario): no añadir textos propios.
+// Únicamente se han corregido erratas y puesto comillas.
 
 /// Quién dice cada línea: C dirige, P responde. En los misterios pares se cambian los papeles.
 enum Voz { c, p }
@@ -9,8 +9,8 @@ enum Voz { c, p }
 typedef Linea = ({Voz voz, String texto});
 
 class Misterio {
-  final String titulo, cita, lectura, meditacion;
-  const Misterio(this.titulo, this.cita, this.lectura, this.meditacion);
+  final String titulo, cita, lectura;
+  const Misterio(this.titulo, this.cita, this.lectura);
 }
 
 class SerieMisterios {
@@ -56,7 +56,13 @@ const padreNuestro = <Linea>[
 
 const oracionDeJesus = <Linea>[
   (voz: Voz.c, texto: 'Señor Jesucristo, Hijo de Dios,'),
-  (voz: Voz.p, texto: 'ten piedad de mí, pecador.'),
+  (voz: Voz.p, texto: 'Ten piedad de mí, pecador.'),
+];
+
+/// En la invocación, las presentaciones dicen «pecador/a»
+const oracionDeJesusInvocacion = <Linea>[
+  (voz: Voz.c, texto: 'Señor Jesucristo, Hijo de Dios,'),
+  (voz: Voz.p, texto: 'Ten piedad de mí, pecador/a.'),
 ];
 
 const gloria = <Linea>[
@@ -87,85 +93,50 @@ const magnificat = <Linea>[
   ),
 ];
 
-/// Letanías: invocación y respuesta, por partes
-typedef ParteLetania = ({String nombre, List<(String, String)> invocaciones});
-
-const _libranos = 'Líbranos, buen Señor.';
-const _auxilianos = 'Auxílianos, buen Señor.';
-const _oyenos = 'Te rogamos, óyenos.';
-
-const letanias = <ParteLetania>[
-  (
-    nombre: 'Invocación',
-    invocaciones: [
-      ('Señor, ten piedad de nosotros.', 'Señor, ten piedad de nosotros.'),
-      ('Cristo, ten piedad de nosotros.', 'Cristo, ten piedad de nosotros.'),
-      ('Señor, ten piedad de nosotros.', 'Señor, ten piedad de nosotros.'),
-      ('¡Oh Cristo, óyenos!', '¡Oh Cristo, óyenos!'),
-      ('¡Oh Dios, Padre Celestial!', 'Ten piedad de nosotros.'),
-      ('¡Oh Dios, Hijo, Redentor del mundo!', 'Ten piedad de nosotros.'),
-      ('¡Oh Dios, Espíritu Santo!', 'Ten piedad de nosotros.'),
-    ],
-  ),
-  (
-    nombre: 'Líbranos, buen Señor',
-    invocaciones: [
-      ('Sé propicio a nosotros.', 'Perdónanos, buen Señor.'),
-      ('Sé propicio a nosotros.', 'Ayúdanos, buen Señor.'),
-      ('De todo pecado.', _libranos),
-      ('De todo error.', _libranos),
-      ('De todo mal.', _libranos),
-      ('De las astucias y los asaltos del diablo.', _libranos),
-      ('De una muerte en pecado o desesperación.', _libranos),
-      ('De epidemia y hambre.', _libranos),
-      ('De plagas y de guerras.', _libranos),
-      ('De sedición y rebelión.', _libranos),
-      ('De inseguridad económica y social.', _libranos),
-      ('De rayos y tempestades.', _libranos),
-      ('De sequías y terremotos.', _libranos),
-      ('De toda calamidad por fuego y agua.', _libranos),
-      ('Y de la muerte eterna.', _libranos),
-    ],
-  ),
-  (
-    nombre: 'Auxílianos, buen Señor',
-    invocaciones: [
-      ('Por el misterio de tu santa encarnación.', _auxilianos),
-      ('Por tu santa natividad.', _auxilianos),
-      ('Por tu bautismo, ayuno y tentación.', _auxilianos),
-      ('Por tu agonía y sudor de sangre.', _auxilianos),
-      ('Por tu preciosa muerte y sepultura.', _auxilianos),
-      ('Por tu gloriosa resurrección y ascensión.', _auxilianos),
-      ('Y por la venida del Espíritu Santo.', _auxilianos),
-      ('En todo tiempo de tribulación.', _auxilianos),
-      ('En todo tiempo de prosperidad.', _auxilianos),
-      ('En la hora de nuestra muerte.', _auxilianos),
-      ('Y en el día de nuestro juicio.', _auxilianos),
-      ('Nosotros pobres pecadores te suplicamos.', 'Que nos oigas, buen Señor.'),
-    ],
-  ),
-  (
-    nombre: 'Súplicas',
-    invocaciones: [
-      ('Que guíes y gobiernes a tu santa Iglesia.', _oyenos),
-      ('Que guardes a sus pastores en la sana doctrina y en santidad de vida.', _oyenos),
-      ('Que levantes a los caídos y fortalezcas a los que están en pie.', _oyenos),
-      ('Que des a todos los pueblos paz y concordia.', _oyenos),
-      ('Que consueles a los afligidos y a los que están en peligro.', _oyenos),
-      ('Que cuides de los niños, de los enfermos y de los que están solos.', _oyenos),
-      ('Que perdones a nuestros enemigos y conviertas su corazón.', _oyenos),
-      ('Que nos des los frutos de la tierra.', _oyenos),
-      ('Y que tengas misericordia de todos.', _oyenos),
-    ],
-  ),
-  (
-    nombre: 'Cordero de Dios',
-    invocaciones: [
-      ('Cordero de Dios, que quitas el pecado del mundo.', 'Ten piedad de nosotros.'),
-      ('Cordero de Dios, que quitas el pecado del mundo.', 'Ten piedad de nosotros.'),
-      ('Cordero de Dios, que quitas el pecado del mundo.', 'Danos tu paz.'),
-    ],
-  ),
+/// Letanías: invocación y respuesta, repartidas como en las presentaciones
+const letanias = <List<(String, String)>>[
+  [
+    ('Señor, ten piedad de nosotros.', 'Señor, ten piedad de nosotros.'),
+    ('Cristo, ten piedad de nosotros.', 'Cristo, ten piedad de nosotros.'),
+    ('Señor, ten piedad de nosotros.', 'Señor, ten piedad de nosotros.'),
+    ('¡Oh Cristo, óyenos!', '¡Oh Cristo, óyenos!'),
+    ('¡Oh Dios, Padre Celestial!', 'Ten piedad de nosotros.'),
+    ('¡Oh Dios, Hijo, Redentor del mundo!', 'Ten piedad de nosotros.'),
+    ('¡Oh Dios, Espíritu Santo!', 'Ten piedad de nosotros.'),
+  ],
+  [
+    ('Sé propicio a nosotros.', 'Perdónanos, buen Señor.'),
+    ('Sé propicio a nosotros.', 'Ayúdanos, buen Señor.'),
+    ('De todo pecado.', 'Líbranos, buen Señor.'),
+    ('De todo error.', 'Líbranos, buen Señor.'),
+    ('De todo mal.', 'Líbranos, buen Señor.'),
+    ('De las astucias y los asaltos del diablo.', 'Líbranos, buen Señor.'),
+    ('De una muerte en pecado o desesperación.', 'Líbranos, buen Señor.'),
+    ('De epidemia y hambre.', 'Líbranos, buen Señor.'),
+    ('De plagas y de guerras.', 'Líbranos, buen Señor.'),
+    ('De sedición y rebelión.', 'Líbranos, buen Señor.'),
+  ],
+  [
+    ('De inseguridad económica y social.', 'Líbranos, buen Señor.'),
+    ('De rayos y tempestades.', 'Líbranos, buen Señor.'),
+    ('De sequías y terremotos.', 'Líbranos, buen Señor.'),
+    ('De toda calamidad por fuego y agua.', 'Líbranos, buen Señor.'),
+    ('Y de la muerte eterna.', 'Líbranos, buen Señor.'),
+    ('Por el misterio de tu santa encarnación.', 'Auxílianos, buen Señor.'),
+    ('Por tu santa natividad.', 'Auxílianos, buen Señor.'),
+    ('Por tu bautismo, ayuno y tentación.', 'Auxílianos, buen Señor.'),
+    ('Por tu agonía y sudor de sangre.', 'Auxílianos, buen Señor.'),
+    ('Por tu preciosa muerte y sepultura.', 'Auxílianos, buen Señor.'),
+  ],
+  [
+    ('Por tu gloriosa resurrección y ascensión.', 'Auxílianos, buen Señor.'),
+    ('Y por la venida del Espíritu Santo.', 'Auxílianos, buen Señor.'),
+    ('En todo tiempo de tribulación.', 'Auxílianos, buen Señor.'),
+    ('En todo tiempo de prosperidad.', 'Auxílianos, buen Señor.'),
+    ('En la hora de nuestra muerte.', 'Auxílianos, buen Señor.'),
+    ('Y en el día de nuestro juicio.', 'Auxílianos, buen Señor.'),
+    ('Nosotros pobres pecadores te suplicamos.', 'Que nos oigas, buen Señor.'),
+  ],
 ];
 
 const bendicion = <Linea>[
@@ -186,9 +157,7 @@ const gozosos = SerieMisterios('gozosos', 'Misterios Gozosos', [
         'El ángel le dijo: «No temas, María, porque has hallado gracia delante de Dios; vas a concebir en el seno y vas '
         'a dar a luz un hijo, a quien pondrás por nombre Jesús. Él será grande y será llamado Hijo del Altísimo, y el '
         'Señor Dios le dará el trono de David, su padre; reinará sobre la casa de Jacob por los siglos y su reino no '
-        'tendrá fin».\n\n'
-        'Dijo María: «He aquí la esclava del Señor; hágase en mí según tu palabra». Y el ángel se retiró de ella.',
-    'La Palabra se hace carne. Señor, que nuestro corazón te diga que sí, como María.',
+        'tendrá fin».',
   ),
   Misterio(
     'La Visitación',
@@ -200,7 +169,6 @@ const gozosos = SerieMisterios('gozosos', 'Misterios Gozosos', [
         '«Bendita tú entre las mujeres y bendito el fruto de tu seno; y ¿de dónde a mí que la madre de mi Señor venga a '
         'mí? Porque, apenas llegó a mis oídos la voz de tu saludo, saltó de gozo el niño en mi seno. ¡Feliz la que ha '
         'creído que se cumplirían las cosas que le fueron dichas de parte del Señor!».',
-    'Donde llega Jesús, llega la alegría. Señor, haznos prontos para servir.',
   ),
   Misterio(
     'La Natividad',
@@ -212,7 +180,6 @@ const gozosos = SerieMisterios('gozosos', 'Misterios Gozosos', [
         'El ángel les dijo: «No temáis, pues os anuncio una gran alegría, que lo será para todo el pueblo: os ha nacido '
         'hoy, en la ciudad de David, un salvador, que es el Cristo Señor; y esto os servirá de señal: encontraréis un '
         'niño envuelto en pañales y acostado en un pesebre».',
-    'Dios se hace pequeño y pobre por nosotros. Señor, nace hoy en nuestra vida.',
   ),
   Misterio(
     'La Presentación',
@@ -224,7 +191,6 @@ const gozosos = SerieMisterios('gozosos', 'Misterios Gozosos', [
         'con él lo mandado en la ley, Simeón lo tomó en brazos y bendijo a Dios diciendo:\n\n'
         '«Ahora, Señor, según tu palabra, dejas libre y en paz a tu siervo, porque mis ojos han visto a tu salvador, que '
         'has dispuesto ante todos los pueblos como luz revelada a los paganos y como gloria de tu pueblo Israel».',
-    'Cristo es la luz de todos los pueblos. Señor, que nuestros ojos reconozcan tu salvación.',
   ),
   Misterio(
     'Jesús perdido y hallado en el templo',
@@ -239,7 +205,6 @@ const gozosos = SerieMisterios('gozosos', 'Misterios Gozosos', [
         'Al verlo, se quedaron desconcertados, y su madre le dijo: «Hijo, ¿por qué nos has hecho esto? Mira que tu padre '
         'y yo te buscábamos angustiados». Él replicó: «¿Por qué me buscabais? ¿No sabíais que yo debo estar en la casa '
         'de mi Padre?». Ellos no entendieron lo que les dijo.',
-    'Jesús está en la casa de su Padre. Señor, que te busquemos hasta encontrarte.',
   ),
 ]);
 
@@ -255,7 +220,6 @@ const dolorosos = SerieMisterios('dolorosos', 'Misterios Dolorosos', [
         'sudor como grandes gotas de sangre que caían hasta la tierra.\n\n'
         'Cuando se levantó de la oración, y vino a sus discípulos, los halló durmiendo a causa de la tristeza; y les '
         'dijo: «¿Por qué dormís? Levantaos, y orad para que no entréis en tentación».',
-    'Jesús ora en la angustia. Señor, enséñanos a decir: hágase tu voluntad.',
   ),
   Misterio(
     'La flagelación',
@@ -271,7 +235,6 @@ const dolorosos = SerieMisterios('dolorosos', 'Misterios Dolorosos', [
         'aún más: «¡Crucifícale!».\n\n'
         'Y Pilato, queriendo satisfacer al pueblo, les soltó a Barrabás, y entregó a Jesús, después de azotarle, para '
         'que fuese crucificado.',
-    'El inocente ocupa el lugar del culpable. Señor, por tus heridas, sánanos.',
   ),
   Misterio(
     'La coronación de espinas',
@@ -286,7 +249,6 @@ const dolorosos = SerieMisterios('dolorosos', 'Misterios Dolorosos', [
         'Pilato les respondió: «Tomadlo vosotros y crucificadlo porque yo no encuentro culpa en él».\n\n'
         'Los judíos contestaron: «Nosotros tenemos una Ley, y según la Ley debe morir porque se ha hecho Hijo de Dios». '
         'Cuando oyó Pilato estas palabras tuvo más miedo.',
-    'El Rey del cielo recibe burlas por corona. Señor, reina en nosotros con tu humildad.',
   ),
   Misterio(
     'Jesús con la cruz',
@@ -299,7 +261,6 @@ const dolorosos = SerieMisterios('dolorosos', 'Misterios Dolorosos', [
         'de la ciudad. Y estaba escrito en hebreo, en latín y en griego.\n\n'
         'Los príncipes de los sacerdotes de los judíos decían a Pilato: «No escribas: “El Rey de los judíos”, sino que '
         'él dijo: “Yo soy Rey de los judíos”». «Lo que he escrito, escrito está», contestó Pilato.',
-    'Jesús carga con la cruz. Señor, danos fuerza para seguirte con la nuestra.',
   ),
   Misterio(
     'La crucifixión',
@@ -312,7 +273,6 @@ const dolorosos = SerieMisterios('dolorosos', 'Misterios Dolorosos', [
         'sed». Y estaba allí una vasija llena de vinagre; entonces ellos empaparon en vinagre una esponja, y poniéndola '
         'en un hisopo, se la acercaron a la boca.\n\n'
         'Cuando Jesús hubo tomado el vinagre, dijo: «Consumado es». Y habiendo inclinado la cabeza, entregó el espíritu.',
-    'Todo está cumplido. Señor, acuérdate de nosotros en tu reino.',
   ),
 ]);
 
@@ -328,7 +288,6 @@ const gloriosos = SerieMisterios('gloriosos', 'Misterios Gloriosos', [
         'Pero él les dijo: «No os asustéis; buscáis a Jesús nazareno, el crucificado. Ha resucitado, no está aquí; mirad '
         'el lugar donde le pusieron. Pero id, decid a sus discípulos y a Pedro: “Él va delante de vosotros a Galilea; '
         'allí le veréis, tal como os dijo”».',
-    'La piedra está removida: Cristo vive. Señor, danos una esperanza que no muera.',
   ),
   Misterio(
     'La Ascensión',
@@ -341,7 +300,6 @@ const gloriosos = SerieMisterios('gloriosos', 'Misterios Gloriosos', [
         'Entonces los condujo fuera de la ciudad, hasta cerca de Betania, y alzando sus manos, los bendijo. Y aconteció '
         'que mientras los bendecía, se separó de ellos y fue llevado arriba al cielo. Ellos, después de adorarle, '
         'regresaron a Jerusalén con gran gozo, y estaban siempre en el templo alabando a Dios.',
-    'Cristo sube al cielo bendiciéndonos. Señor, haznos testigos tuyos.',
   ),
   Misterio(
     'Pentecostés',
@@ -356,7 +314,6 @@ const gloriosos = SerieMisterios('gloriosos', 'Misterios Gloriosos', [
         'Estupefactos y admirados decían: «¿Es que no son galileos todos estos que están hablando? Pues ¿cómo cada uno '
         'de nosotros les oímos en nuestra propia lengua nativa? Todos les oímos hablar en nuestra lengua las maravillas '
         'de Dios».',
-    'El Espíritu reúne lo que estaba disperso. Señor, enciende en nosotros el fuego de tu amor.',
   ),
   Misterio(
     'La comunión de los santos',
@@ -367,7 +324,6 @@ const gloriosos = SerieMisterios('gloriosos', 'Misterios Gloriosos', [
         'cuerpo, sino que los miembros todos se preocupen los unos por los otros.\n\n'
         'De manera que si un miembro padece, todos los miembros se duelen con él, y si un miembro recibe honra, todos '
         'los miembros con él se gozan. Vosotros, pues, sois el cuerpo de Cristo, y miembros cada uno en particular.',
-    'Somos un solo cuerpo en Cristo. Señor, que nadie sufra ni se alegre solo.',
   ),
   Misterio(
     'La Jerusalén celestial',
@@ -383,7 +339,6 @@ const gloriosos = SerieMisterios('gloriosos', 'Misterios Gloriosos', [
         'A su luz caminarán las naciones, y los reyes del mundo le llevarán sus riquezas. Sus puertas no se cerrarán de '
         'día. Noche no habrá allí. Le traerán la riqueza y el fasto de las naciones. No entrará en ella nada profano, ni '
         'depravados ni mentirosos; sólo entrarán los inscritos en el libro de la vida del Cordero.',
-    'Dios enjugará toda lágrima. Señor, llévanos a la casa de tu luz.',
   ),
 ]);
 
