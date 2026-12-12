@@ -1,8 +1,8 @@
-// Pantalla del registro dominical (solo en la app del móvil, no en la web).
-// Pide la clave del registro; solo la cuenta con el permiso `registro` ve y apunta datos.
+// Pantalla del registro dominical, en la web de administración (desde el 12/12/2026).
+// Se llega a ella con la sesión ya iniciada (admin_acceso.dart); las reglas de Firestore exigen
+// además el permiso `registro`.
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -27,187 +27,18 @@ String? _nombreDomingo(DateTime f) {
   return '${codigo.substring(3)}.º domingo de Adviento';
 }
 
-class RegistroScreen extends StatelessWidget {
-  const RegistroScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snap) {
-        if (snap.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
-        }
-        final user = snap.data;
-        if (user == null) return const _Acceso();
-        return _ComprobarPermiso(user: user);
-      },
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Inicio de sesión con una clave única (decisión del usuario, 21/11/2026): hay una sola
-// cuenta compartida, con correo fijo; solo se escribe la clave. La clave no está en el código:
-// se pone o se cambia desde el ordenador con src/clave_registro.js del importador.
-// ---------------------------------------------------------------------------
-
-const _correoRegistro = 'registro@missalemozarabicum.web.app';
-
-class _Acceso extends StatefulWidget {
-  const _Acceso();
-
-  @override
-  State<_Acceso> createState() => _AccesoState();
-}
-
-class _AccesoState extends State<_Acceso> {
-  final _clave = TextEditingController();
-  bool _ocupado = false;
-  bool _verClave = false;
-  String? _error;
-
-  Future<void> _entrar() async {
-    if (_clave.text.isEmpty) return;
-    setState(() {
-      _ocupado = true;
-      _error = null;
-    });
-    try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(email: _correoRegistro, password: _clave.text);
-    } on FirebaseAuthException catch (e) {
-      setState(() => _error = _mensajeError(e.code));
-    } finally {
-      if (mounted) setState(() => _ocupado = false);
-    }
-  }
-
-  String _mensajeError(String codigo) {
-    switch (codigo) {
-      case 'invalid-credential':
-      case 'wrong-password':
-      case 'user-not-found':
-        return 'Clave incorrecta.';
-      case 'network-request-failed':
-        return 'No hay conexión a internet.';
-      case 'too-many-requests':
-        return 'Demasiados intentos. Espera un poco y vuelve a probar.';
-      default:
-        return 'No se ha podido entrar ($codigo).';
-    }
-  }
-
-  @override
-  void dispose() {
-    _clave.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Registro dominical')),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          const Text('Estos datos son privados. Escribe la clave para verlos o apuntarlos.', textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          TextField(
-            controller: _clave,
-            obscureText: !_verClave,
-            autofocus: true,
-            decoration: InputDecoration(
-              labelText: 'Clave',
-              suffixIcon: IconButton(
-                icon: Icon(_verClave ? Icons.visibility_off : Icons.visibility),
-                tooltip: _verClave ? 'Ocultar' : 'Mostrar',
-                onPressed: () => setState(() => _verClave = !_verClave),
-              ),
-            ),
-            onSubmitted: (_) => _entrar(),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 12),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-          ],
-          const SizedBox(height: 24),
-          ElevatedButton(onPressed: _ocupado ? null : _entrar, child: const Text('Entrar')),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Permiso: la cuenta debe tener `registro: true`, que se da desde el ordenador
-// ---------------------------------------------------------------------------
-
-class _ComprobarPermiso extends StatefulWidget {
-  final User user;
-  const _ComprobarPermiso({required this.user});
-
-  @override
-  State<_ComprobarPermiso> createState() => _ComprobarPermisoState();
-}
-
-class _ComprobarPermisoState extends State<_ComprobarPermiso> {
-  late Future<bool> _permiso = _comprobar();
-
-  /// Pide un pase nuevo a Firebase para enterarse si se acaba de dar el permiso
-  Future<bool> _comprobar() async {
-    final t = await widget.user.getIdTokenResult(true);
-    return t.claims?['registro'] == true;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: _permiso,
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
-        }
-        if (snap.data == true) return const _Registro();
-        return Scaffold(
-          appBar: AppBar(title: const Text('Registro dominical')),
-          body: ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
-              Text(
-                snap.hasError
-                    ? 'No se ha podido comprobar el permiso. ¿Hay conexión a internet?'
-                    : 'Esta cuenta todavía no tiene permiso para el registro.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () => setState(() => _permiso = _comprobar()),
-                child: const Text('Comprobar de nuevo'),
-              ),
-              TextButton(
-                onPressed: () => FirebaseAuth.instance.signOut(),
-                child: const Text('Cerrar sesión'),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Lista de domingos del año
 // ---------------------------------------------------------------------------
 
-class _Registro extends StatefulWidget {
-  const _Registro();
+class RegistroScreen extends StatefulWidget {
+  const RegistroScreen({super.key});
 
   @override
-  State<_Registro> createState() => _RegistroState();
+  State<RegistroScreen> createState() => _RegistroScreenState();
 }
 
-class _RegistroState extends State<_Registro> {
+class _RegistroScreenState extends State<RegistroScreen> {
   final _servicio = RegistroService();
   int _anio = DateTime.now().year;
   int _mes = DateTime.now().month;
@@ -227,7 +58,7 @@ class _RegistroState extends State<_Registro> {
         _mes = f.month;
       });
 
-  /// Genera el informe del periodo que se está viendo y deja compartirlo, guardarlo o imprimirlo
+  /// Genera el informe del periodo que se está viendo y deja descargarlo o imprimirlo
   Future<void> _informe() async {
     final domingos = _domingos;
     if (domingos == null) return;
@@ -240,15 +71,13 @@ class _RegistroState extends State<_Registro> {
           children: [
             ListTile(title: Text('Informe en PDF · ${periodo.nombre}', style: const TextStyle(fontWeight: FontWeight.w600))),
             ListTile(
-              leading: const Icon(Icons.share),
-              title: const Text('Compartir o guardar'),
-              subtitle: const Text('WhatsApp, correo, Drive, Archivos…'),
-              onTap: () => Navigator.pop(context, 'compartir'),
+              leading: const Icon(Icons.download),
+              title: const Text('Descargar'),
+              onTap: () => Navigator.pop(context, 'descargar'),
             ),
             ListTile(
               leading: const Icon(Icons.print),
-              title: const Text('Ver e imprimir'),
-              subtitle: const Text('También permite guardarlo como PDF'),
+              title: const Text('Imprimir'),
               onTap: () => Navigator.pop(context, 'imprimir'),
             ),
           ],
@@ -264,7 +93,7 @@ class _RegistroState extends State<_Registro> {
         saldoInicialCent: _saldoInicial,
         nombreDomingo: _nombreDomingo,
       );
-      if (opcion == 'compartir') {
+      if (opcion == 'descargar') {
         await Printing.sharePdf(bytes: pdf, filename: periodo.archivo);
       } else {
         await Printing.layoutPdf(onLayout: (_) async => pdf, name: periodo.archivo);
@@ -456,16 +285,16 @@ class _RegistroState extends State<_Registro> {
           PopupMenuButton<String>(
             onSelected: (v) {
               if (v == 'saldo') _editarSaldoInicial();
-              if (v == 'salir') FirebaseAuth.instance.signOut();
             },
             itemBuilder: (_) => [
               PopupMenuItem(value: 'saldo', child: Text('Saldo inicial: ${euros(_saldoInicial)}')),
-              const PopupMenuItem(value: 'salir', child: Text('Cerrar sesión')),
             ],
           ),
         ],
       ),
-      body: cuerpo,
+      body: Center(
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: cuerpo),
+      ),
     );
   }
 }
@@ -586,13 +415,30 @@ class _EditarDomingoState extends State<_EditarDomingo> {
       gastosCent: gastos,
       ajusteCent: ajuste,
     );
-    // Sin conexión, Firestore lo guarda en el móvil y lo sube al volver la conexión:
-    // no se espera a la respuesta del servidor para cerrar.
+    final guardado = await _enviar(widget.servicio.guardar(r));
+    if (!mounted) return;
+    if (guardado) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _guardando = false);
+    }
+  }
+
+  /// Espera a que el servidor lo confirme: en el navegador, lo que no ha llegado se pierde al cerrar la página
+  Future<bool> _enviar(Future<void> cambio) async {
     final avisos = ScaffoldMessenger.of(context);
-    unawaited(widget.servicio.guardar(r).catchError((Object e) {
+    try {
+      await cambio.timeout(const Duration(seconds: 12));
+      return true;
+    } on TimeoutException {
+      avisos.showSnackBar(const SnackBar(
+        duration: Duration(seconds: 10),
+        content: Text('No hay respuesta del servidor. Comprueba la conexión y no cierres la página hasta que se guarde.'),
+      ));
+    } catch (e) {
       avisos.showSnackBar(SnackBar(content: Text('No se ha guardado: $e')));
-    }));
-    if (mounted) Navigator.pop(context);
+    }
+    return false;
   }
 
   Future<void> _borrar() async {
@@ -608,8 +454,8 @@ class _EditarDomingoState extends State<_EditarDomingo> {
       ),
     );
     if (ok == true) {
-      unawaited(widget.servicio.borrar(widget.fecha));
-      if (mounted) Navigator.pop(context);
+      final borrado = await _enviar(widget.servicio.borrar(widget.fecha));
+      if (borrado && mounted) Navigator.pop(context);
     }
   }
 

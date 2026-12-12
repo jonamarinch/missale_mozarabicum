@@ -1,0 +1,79 @@
+/// Rótulos de la portada en cada idioma
+class TextosPortada {
+  final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, catecismo;
+  final String pronto, prontoAviso, hoy, manana, proxima, verMisa, verLecturas, sinConexion;
+
+  const TextosPortada({
+    required this.subtitulo,
+    required this.liturgia,
+    required this.liturgiaDetalle,
+    required this.lecturas,
+    required this.lecturasDetalle,
+    required this.rosario,
+    required this.catecismo,
+    required this.pronto,
+    required this.prontoAviso,
+    required this.hoy,
+    required this.manana,
+    required this.proxima,
+    required this.verMisa,
+    required this.verLecturas,
+    required this.sinConexion,
+  });
+}
+
+const _es = TextosPortada(
+  subtitulo: 'Rito hispano-mozárabe',
+  liturgia: 'Liturgia',
+  liturgiaDetalle: 'La Misa completa',
+  lecturas: 'Lecturas',
+  lecturasDetalle: 'Profecía, Salmo, Apóstol y Evangelio',
+  rosario: 'Santo Rosario de Jesús',
+  catecismo: 'Catecismo',
+  pronto: 'Próximamente',
+  prontoAviso: 'Pronto lo tendremos',
+  hoy: 'Hoy',
+  manana: 'Mañana',
+  proxima: 'Próxima celebración',
+  verMisa: 'Misa',
+  verLecturas: 'Lecturas',
+  sinConexion: 'No se ha podido conectar. Comprueba la conexión y vuelve a intentarlo.',
+);
+
+const _en = TextosPortada(
+  subtitulo: 'Hispano-Mozarabic Rite',
+  liturgia: 'Liturgy',
+  liturgiaDetalle: 'The complete Mass',
+  lecturas: 'Readings',
+  lecturasDetalle: 'Prophecy, Psalm, Apostle and Gospel',
+  rosario: 'Holy Rosary of Jesus',
+  catecismo: 'Catechism',
+  pronto: 'Coming soon',
+  prontoAviso: 'We will have it soon',
+  hoy: 'Today',
+  manana: 'Tomorrow',
+  proxima: 'Next celebration',
+  verMisa: 'Mass',
+  verLecturas: 'Readings',
+  sinConexion: 'Could not connect. Check your connection and try again.',
+);
+
+const _la = TextosPortada(
+  subtitulo: 'Ritus Hispano-Mozarabicus',
+  liturgia: 'Liturgia',
+  liturgiaDetalle: 'Missa integra',
+  lecturas: 'Lectiones',
+  lecturasDetalle: 'Prophetia, Psallendo, Apostolus et Evangelium',
+  rosario: 'Sacrum Rosarium Iesu',
+  catecismo: 'Catechismus',
+  pronto: 'Mox',
+  prontoAviso: 'Mox aderit',
+  hoy: 'Hodie',
+  manana: 'Cras',
+  proxima: 'Proxima celebratio',
+  verMisa: 'Missa',
+  verLecturas: 'Lectiones',
+  sinConexion: 'Conexio deest.',
+);
+
+TextosPortada textosPortada(String idioma) => switch (idioma) { 'en' => _en, 'la' => _la, _ => _es };

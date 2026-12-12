@@ -1,0 +1,76 @@
+// Lecturas y PDF de las Misas con los textos reales, que están en el importador (carpeta de arriba, fuera de
+// este repositorio). Sin ellos, estas pruebas se saltan.
+// Con GUARDAR_PDF=carpeta se guardan los PDF y, junto a cada uno, las palabras que debe contener.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:missale_mozarabicum/models/fiesta.dart';
+import 'package:missale_mozarabicum/models/texto.dart';
+import 'package:missale_mozarabicum/services/misa_pdf.dart';
+import 'package:missale_mozarabicum/services/textos_misa.dart';
+
+final _datos = Directory('../data/3_asociar');
+
+List<Texto> _textos(String codigo) {
+  final j = jsonDecode(File('${_datos.path}/$codigo.json').readAsStringSync());
+  final fiesta = Fiesta(codigo: codigo, nombre_es: 'Fiesta $codigo', nombre_en: codigo, nombre_la: codigo, tiempo: '');
+  return ordenarConTitulo(fiesta, [
+    for (final t in j['textos'])
+      Texto.fromFirestore({
+        ...t['datos'],
+        // En Firestore, txt_la y txt_es llevan las marcas (src/fase5_subir.js)
+        'txt_la': t['datos']['marcado_la'] ?? t['datos']['txt_la'],
+        'txt_es': t['datos']['marcado_es'] ?? t['datos']['txt_es'],
+        'txt_en': t['datos']['marcado_en'] ?? t['datos']['txt_en'],
+      }),
+  ]);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final omitir = _datos.existsSync() ? null : 'sin los datos del importador';
+
+  test('cada fiesta tiene sus cuatro lecturas, en orden y con texto', () {
+    for (final f in fiestasCargadas) {
+      final l = soloLecturas(_textos(f));
+      expect([for (final t in l) if (t.tipo == 5) Texto.sinMarcas(t.txt_la)], titulosLecturas, reason: f);
+      for (final edicion in ['icae', 'original']) {
+        for (final idioma in ['es', 'la', 'en']) {
+          for (final titulo in l.where((t) => t.tipo == 5)) {
+            final largo = l
+                .where((t) => t.seccion == titulo.seccion && t.perteneceA(edicion))
+                .fold(0, (s, t) => s + t.textoPara(idioma, edicion).length);
+            expect(largo, greaterThan(100), reason: '$f $edicion $idioma ${titulo.txt_la}');
+          }
+        }
+      }
+    }
+  }, skip: omitir);
+
+  test('PDF de todas las fiestas con todas las opciones', () async {
+    final salida = Platform.environment['GUARDAR_PDF'];
+    for (final f in fiestasCargadas) {
+      final textos = _textos(f);
+      for (final contenido in ContenidoPdf.values) {
+        for (final idiomas in const [['la', 'es'], ['es'], ['la'], ['en'], ['la', 'en']]) {
+          for (final edicion in ['icae', 'original']) {
+            for (final grande in [false, true]) {
+              final o = OpcionesMisaPdf(contenido: contenido, idiomas: idiomas, edicion: edicion, letraGrande: grande);
+              final pdf = await misaPdf(textos: textos, opciones: o);
+              expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
+              if (salida == null) continue;
+              final nombre = [f, contenido.name, idiomas.join('-'), edicion, grande ? 'grande' : 'normal'].join('_');
+              File('$salida/$nombre.pdf').writeAsBytesSync(pdf);
+              File('$salida/$nombre.txt').writeAsStringSync([
+                for (final t in textosDelPdf(textos, o))
+                  for (final i in idiomas)
+                    if (Texto.laminasDe(t.textoPara(i, edicion)).isEmpty) Texto.sinMarcas(t.textoPara(i, edicion)),
+              ].join('\n'));
+            }
+          }
+        }
+      }
+    }
+  }, skip: omitir, timeout: const Timeout(Duration(minutes: 20)));
+}

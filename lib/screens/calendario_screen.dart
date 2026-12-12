@@ -1,63 +1,30 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart' as fiesta;
+import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
-import 'package:missale_mozarabicum/screens/registro_screen.dart';
-import 'package:missale_mozarabicum/services/liturgical_calendar.dart';
+import 'package:missale_mozarabicum/services/celebraciones.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/providers/calendar_locale_fallback.dart';
 
-/// Color de los domingos que se pueden elegir (violeta del Adviento)
-const Color _violeta = Color(0xFF7B5EA7);
+/// Fecha elegida en el calendario: al abrir, la próxima celebración
+final selectedDateProvider = StateProvider<DateTime>((ref) => proximaCelebracion(DateTime.now()).fecha);
 
-/// Color de la Navidad (dorado)
-const Color _dorado = Color(0xFFB8860B);
-
-/// Color de los mártires (rojo): san Esteban, el 26 de diciembre
-const Color _rojo = Color(0xFFB22222);
-
-/// En el calendario solo se pueden elegir las fiestas cargadas: los domingos de Adviento (decisión
-/// del usuario, 14/11/2026) y la Natividad, el 25 de diciembre (21/11/2026). El cálculo del resto
-/// de fiestas está por revisar. San Esteban, el 26 de diciembre (30/11/2026).
-Map<DateTime, String> _domingosAdviento(int year) => {
-      for (final y in [year - 1, year, year + 1]) ...{
-        ...LiturgicalCalendar.domingosAdviento(y),
-        DateTime(y, 12, 25): 'nav1',
-        DateTime(y, 12, 26): 'nav_esteban',
-      },
-    };
-
-/// Violeta para el Adviento; dorado para la Navidad; rojo para san Esteban, mártir
-Color _colorDe(DateTime d) {
-  final codigo = _domingosAdviento(d.year)[DateTime(d.year, d.month, d.day)] ?? '';
-  if (codigo == 'nav_esteban') return _rojo;
-  return codigo.startsWith('nav') ? _dorado : _violeta;
-}
-
-/// Primer domingo de Adviento igual o posterior a hoy
-DateTime _proximoDomingoAdviento(DateTime hoy) {
-  final dia = DateTime(hoy.year, hoy.month, hoy.day);
-  final fechas = _domingosAdviento(hoy.year).keys.where((d) => !d.isBefore(dia)).toList()..sort();
-  return fechas.first;
-}
-
-/// Fecha elegida en el calendario: al abrir, el próximo domingo de Adviento
-final selectedDateProvider = StateProvider<DateTime>((ref) => _proximoDomingoAdviento(DateTime.now()));
-
-/// Fiesta de la fecha elegida (solo domingos de Adviento)
+/// Fiesta de la fecha elegida
 final fiestaProvider = FutureProvider.autoDispose<fiesta.Fiesta?>((ref) async {
   final date = ref.watch(selectedDateProvider);
-  final codigo = _domingosAdviento(date.year)[DateTime(date.year, date.month, date.day)];
+  final codigo = codigoDeFecha(date);
   if (codigo == null) return null;
   return fiesta.getFiesta(codigo);
 });
 
-/// Pantalla principal: se elige un domingo de Adviento en el calendario
-class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+/// Se elige una celebración en el calendario y se abre su Misa o solo sus lecturas
+class CalendarioScreen extends ConsumerWidget {
+  final bool soloLecturas;
+
+  const CalendarioScreen({super.key, this.soloLecturas = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,27 +35,16 @@ class HomeScreen extends ConsumerWidget {
     rememberLastValidCalendarLocale(ref);
     final colores = Theme.of(context).colorScheme;
 
-    bool esDomingoAdviento(DateTime d) =>
-        _domingosAdviento(d.year).containsKey(DateTime(d.year, d.month, d.day));
+    bool esElegible(DateTime d) => codigoDeFecha(d) != null;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Missale Mozarabicum",
-          style: TextStyle(fontFamily: 'Cardo', fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: 1.2),
+        title: Text(
+          soloLecturas ? textosPortada(idioma).lecturas : textosPortada(idioma).liturgia,
+          style: const TextStyle(fontFamily: 'Cardo', fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: 1.2),
         ),
-        actions: [
-          // Registro dominical (datos privados): solo en la app del móvil, no en la web pública
-          if (!kIsWeb)
-            IconButton(
-              icon: const Icon(Icons.bar_chart),
-              tooltip: 'Registro dominical',
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const RegistroScreen()),
-              ),
-            ),
-          const SettingsAppBarButton(),
+        actions: const [
+          SettingsAppBarButton(),
         ],
       ),
       // Se desplaza si no cabe, y se centra si sobra espacio
@@ -122,8 +78,8 @@ class HomeScreen extends ConsumerWidget {
                       lastDay: DateTime(DateTime.now().year + 1, 12, 31),
                       focusedDay: selectedDate,
                       selectedDayPredicate: (day) => isSameDay(day, selectedDate),
-                      // Solo se pueden tocar los domingos de Adviento
-                      enabledDayPredicate: esDomingoAdviento,
+                      // Solo se pueden tocar las fiestas cargadas
+                      enabledDayPredicate: esElegible,
                       onDaySelected: (day, focusedDay) {
                         ref.read(selectedDateProvider.notifier).state = day;
                       },
@@ -160,13 +116,13 @@ class HomeScreen extends ConsumerWidget {
                             width: 36,
                             height: 36,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(color: _colorDe(day), shape: BoxShape.circle),
+                            decoration: BoxDecoration(color: colorDeFecha(day), shape: BoxShape.circle),
                             child: Text('${day.day}',
                                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
                           ),
                         ),
                         defaultBuilder: (context, day, focusedDay) {
-                          if (!esDomingoAdviento(day)) return null;
+                          if (!esElegible(day)) return null;
                           return Center(
                             child: Container(
                               width: 36,
@@ -174,10 +130,10 @@ class HomeScreen extends ConsumerWidget {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(color: _colorDe(day), width: 2),
+                                border: Border.all(color: colorDeFecha(day), width: 2),
                               ),
                               child: Text('${day.day}',
-                                  style: TextStyle(color: _colorDe(day), fontWeight: FontWeight.w700)),
+                                  style: TextStyle(color: colorDeFecha(day), fontWeight: FontWeight.w700)),
                             ),
                           );
                         },
@@ -223,7 +179,7 @@ class HomeScreen extends ConsumerWidget {
                               ? null
                               : () => Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (context) => FiestaScreen(fiesta: f)),
+                                    MaterialPageRoute(builder: (context) => FiestaScreen(fiesta: f, soloLecturas: soloLecturas)),
                                   ),
                           orElse: () => null,
                         ),

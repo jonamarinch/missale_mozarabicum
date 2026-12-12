@@ -1,30 +1,24 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+// Celebraciones de la portada y del calendario
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:missale_mozarabicum/main.dart';
+import 'package:missale_mozarabicum/services/celebraciones.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('próxima celebración', () {
+    ({DateTime fecha, String codigo}) tras(int a, int m, int d) => proximaCelebracion(DateTime(a, m, d, 18, 30));
+    expect(tras(2026, 12, 12), (fecha: DateTime(2026, 12, 13), codigo: 'adv5'));
+    expect(tras(2026, 12, 13).codigo, 'adv5'); // el mismo día, también por la tarde
+    expect(tras(2026, 12, 21).codigo, 'nav1');
+    expect(tras(2026, 12, 26).codigo, 'nav_esteban');
+    expect(tras(2026, 12, 27), (fecha: DateTime(2027, 11, 14), codigo: 'adv1'));
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('días que faltan, sin que cuente la hora ni el cambio de hora', () {
+    expect(diasHasta(DateTime(2026, 12, 12, 23, 59), DateTime(2026, 12, 13)), 1);
+    expect(diasHasta(DateTime(2026, 10, 24), DateTime(2026, 10, 26)), 2);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('solo se eligen las celebraciones cargadas', () {
+    expect(codigoDeFecha(DateTime(2026, 12, 25)), 'nav1');
+    expect(codigoDeFecha(DateTime(2026, 12, 24)), null);
   });
 }

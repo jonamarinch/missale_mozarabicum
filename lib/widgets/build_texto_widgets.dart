@@ -21,7 +21,7 @@ Widget buildTextoMarcado(
   bool recortarArriba = false,
   bool recortarAbajo = false,
 }) {
-  final lineas = _partirLineas(raw);
+  final lineas = partirLineasMarcadas(raw);
   if (!lineas.any(_elementoLista.hasMatch)) {
     return _textoMarcado(raw, cfg,
         context: context, recortarArriba: recortarArriba, recortarAbajo: recortarAbajo);
@@ -74,7 +74,7 @@ Widget buildTextoMarcado(
 }
 
 /// Parte el texto en líneas, cerrando y reabriendo las marcas que pasan de una línea a otra
-List<String> _partirLineas(String raw) {
+List<String> partirLineasMarcadas(String raw) {
   final salida = <String>[];
   String? abierta;
   for (var linea in raw.split('\n')) {
