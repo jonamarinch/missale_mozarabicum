@@ -60,3 +60,6 @@ lib/firebase_options.dart
 
 # Caché de despliegue de Firebase Hosting
 .firebase/
+
+# Textos de las misas dentro de la web: los genera el importador (node src/fase5_subir.js --exportar-web)
+assets/textos/*.json

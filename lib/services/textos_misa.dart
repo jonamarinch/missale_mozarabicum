@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:missale_mozarabicum/services/textos_incluidos.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
 
@@ -38,11 +39,17 @@ final _leidos = <String, (DateTime, List<Texto>)>{};
 const _validez = Duration(minutes: 10);
 
 /// Textos de la fiesta en orden, con su título al principio, en todas las ediciones e idiomas.
-/// Se leen de Firestore para que las correcciones se vean enseguida; la copia guardada solo se
+/// Se leen de los que van dentro de la web; si no está, de Firestore, y la copia guardada solo se
 /// usa si no se puede conectar. Vacía si no hay ni conexión ni copia.
 Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
   final leido = _leidos[fiesta.codigo];
   if (leido != null && DateTime.now().difference(leido.$1) < _validez) return leido.$2;
+  final incluida = await fiestaIncluida(fiesta.codigo);
+  if (incluida != null) {
+    final textos = ordenarConTitulo(fiesta, incluida.textos.map(Texto.fromFirestore));
+    _leidos[fiesta.codigo] = (DateTime.now(), textos);
+    return textos;
+  }
   final prefs = await SharedPreferences.getInstance();
   final clave = '${coleccionTextos}_${fiesta.codigo}';
 
@@ -77,7 +84,8 @@ List<Texto> ordenarConTitulo(Fiesta fiesta, Iterable<Texto> textos) => [
 
 /// Títulos latinos de las cuatro lecturas: Profecía, Salmo, Apóstol y Evangelio. Las Laudes
 /// («LAUDA») no se incluyen; para añadirlas basta con ponerlas aquí.
-const titulosLecturas = ['PROFECÍA', 'PSALLENDO', 'APÓSTOL', 'EVANGELIO'];
+// Las sapiencial e histórica, en lugar de la profecía, en el ayuno de la Epifanía
+const titulosLecturas = ['PROFECÍA', 'LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA', 'PSALLENDO', 'APÓSTOL', 'EVANGELIO'];
 
 /// El título de la fiesta y, de cada lectura, desde su título hasta el final de su sección
 List<Texto> soloLecturas(List<Texto> textos) {

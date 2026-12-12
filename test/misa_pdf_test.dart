@@ -35,7 +35,11 @@ void main() {
   test('cada fiesta tiene sus cuatro lecturas, en orden y con texto', () {
     for (final f in fiestasCargadas) {
       final l = soloLecturas(_textos(f));
-      expect([for (final t in l) if (t.tipo == 5) Texto.sinMarcas(t.txt_la)], titulosLecturas, reason: f);
+      expect([for (final t in l) if (t.tipo == 5) Texto.sinMarcas(t.txt_la)], [
+        // El ayuno de la Epifanía tiene lectura sapiencial e histórica en lugar de profecía
+        if (f == 'nav_ayuno') ...['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'] else 'PROFECÍA',
+        'PSALLENDO', 'APÓSTOL', 'EVANGELIO',
+      ], reason: f);
       for (final edicion in ['icae', 'original']) {
         for (final idioma in ['es', 'la', 'en']) {
           for (final titulo in l.where((t) => t.tipo == 5)) {
@@ -54,7 +58,8 @@ void main() {
       final t = _textos(f);
       final partes = [for (final p in ParteMisa.values) textosDeParte(t, p).skip(1).toList()];
       expect([t.first, for (final p in partes) ...p], t, reason: f);
-      expect(partes[0].length, 52);
+      // La Anunciación y la Epifanía llevan además una rúbrica del usuario
+      expect(partes[0].length, const {'san_anunciacion', 'nav4'}.contains(f) ? 53 : 52, reason: f);
       expect(partes[0].first.txt_es, contains('PREPARACIÓN PARA LA MISA'));
       expect(Texto.sinMarcas(partes[1].first.txt_la), startsWith('Ad Missam Officium'));
       expect(partes[2].first.txt_es, 'COMIENZA LA MISA DE LOS FIELES');

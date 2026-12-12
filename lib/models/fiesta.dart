@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:missale_mozarabicum/services/textos_incluidos.dart';
 
 /// Fiestas cargadas y revisadas en Firestore. Las demás de Adviento se pueden abrir desde el
 /// calendario, pero la Misa avisa de que aún solo tiene los textos comunes.
 const List<String> fiestasCargadas = ['adv1', 'adv2', 'adv3', 'adv4', 'adv5', 'adv6', 'nav1', 'nav_esteban', 'nav_juan', 'nav_inocentes',
-  'san_clemente'];
+  'san_clemente', 'san_anunciacion', 'nav2', 'nav3', 'nav_ayuno', 'nav4'];
 
 // Modelo de datos para representar una fiesta litúrgica
 class Fiesta {
@@ -77,6 +78,8 @@ class Fiesta {
 // --- Nueva función para obtener una fiesta por código ---
 Future<Fiesta?> getFiesta(String? codigo) async {
   if (codigo == null || codigo.isEmpty) return null;
+  final incluida = await fiestaIncluida(codigo);
+  if (incluida != null) return Fiesta.fromFirestore(codigo, incluida.ficha);
 
   final db = FirebaseFirestore.instance;
   // Ajusta el nombre de la colección si en tu proyecto es otro

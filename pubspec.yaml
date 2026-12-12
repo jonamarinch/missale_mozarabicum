@@ -84,6 +84,7 @@ flutter:
     - assets/fonts/
     - assets/laminas/
     - assets/rosario/
+    - assets/textos/
 
   fonts:
     - family: Cardo
