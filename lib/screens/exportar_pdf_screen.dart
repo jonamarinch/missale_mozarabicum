@@ -43,15 +43,18 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
     try {
       final textos = await cargarTextosMisa(fiesta);
       if (textos.isEmpty) throw 'no hay conexión';
-      final pdf = await misaPdf(
-        textos: textos,
-        opciones: OpcionesMisaPdf(
-          contenido: _contenido,
-          idiomas: _idioma.split(','),
-          edicion: _edicion,
-          letraGrande: _letraGrande,
-        ),
+      final opciones = OpcionesMisaPdf(
+        contenido: _contenido,
+        idiomas: _idioma.split(','),
+        edicion: _edicion,
+        letraGrande: _letraGrande,
       );
+      // Todas las lenguas elegidas tienen que tener texto (la preparación solo está en latín y español)
+      final salen = textosDelPdf(textos, opciones).where((t) => !esTituloFiesta(t));
+      for (final i in opciones.idiomas) {
+        if (!salen.any((t) => t.textoPara(i, _edicion).trim().isNotEmpty)) throw 'no hay texto en ese idioma y edición';
+      }
+      final pdf = await misaPdf(textos: textos, opciones: opciones);
       final nombre = [
         fiesta.nombre_es.replaceAll(RegExp(r'[\\/:*?"<>|]'), ''),
         if (_contenido.archivo.isNotEmpty) _contenido.archivo,

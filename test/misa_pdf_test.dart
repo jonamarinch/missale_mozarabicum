@@ -15,8 +15,9 @@ final _datos = Directory('../data/3_asociar');
 List<Texto> _textos(String codigo) {
   final j = jsonDecode(File('${_datos.path}/$codigo.json').readAsStringSync());
   final fiesta = Fiesta(codigo: codigo, nombre_es: 'Fiesta $codigo', nombre_en: codigo, nombre_la: codigo, tiempo: '');
+  final prep = jsonDecode(File('../data/4_comparar/preparacion.json').readAsStringSync());
   return ordenarConTitulo(fiesta, [
-    for (final t in j['textos'])
+    for (final t in [...prep['textos'], ...j['textos']])
       Texto.fromFirestore({
         ...t['datos'],
         // En Firestore, txt_la y txt_es llevan las marcas (src/fase5_subir.js)
@@ -45,6 +46,19 @@ void main() {
           }
         }
       }
+    }
+  }, skip: omitir);
+
+  test('las tres partes forman la misa entera, sin repetir ni perder nada', () {
+    for (final f in fiestasCargadas) {
+      final t = _textos(f);
+      final partes = [for (final p in ParteMisa.values) textosDeParte(t, p).skip(1).toList()];
+      expect([t.first, for (final p in partes) ...p], t, reason: f);
+      expect(partes[0].length, 52);
+      expect(partes[0].first.txt_es, contains('PREPARACIÓN PARA LA MISA'));
+      expect(Texto.sinMarcas(partes[1].first.txt_la), startsWith('Ad Missam Officium'));
+      expect(partes[2].first.txt_es, 'COMIENZA LA MISA DE LOS FIELES');
+      expect(partes[2].length, greaterThan(200));
     }
   }, skip: omitir);
 

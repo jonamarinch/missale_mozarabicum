@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/models/app_settings.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
@@ -11,12 +12,15 @@ import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 /// Color de la barra de desplazamiento, acorde con el botón de la portada
 const Color _colorBarra = Color(0xFFB8AAA1);
 
-/// Pantalla que muestra los textos de una fiesta: la Misa entera o solo las lecturas
+/// Pantalla que muestra los textos de una fiesta: una parte de la Misa o solo las lecturas
 class FiestaScreen extends ConsumerStatefulWidget {
   final Fiesta fiesta;
   final bool soloLecturas;
 
-  const FiestaScreen({super.key, required this.fiesta, this.soloLecturas = false});
+  /// Parte de la Misa que se muestra; null, entera
+  final ParteMisa? parte;
+
+  const FiestaScreen({super.key, required this.fiesta, this.soloLecturas = false, this.parte});
 
   @override
   ConsumerState<FiestaScreen> createState() => _FiestaScreenState();
@@ -45,7 +49,12 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
     final textos = await cargarTextosMisa(widget.fiesta);
     if (!mounted) return;
     setState(() {
-      _textos = widget.soloLecturas ? soloLecturas(textos) : textos;
+      final parte = widget.parte;
+      _textos = widget.soloLecturas
+          ? soloLecturas(textos)
+          : parte != null
+              ? textosDeParte(textos, parte)
+              : textos;
       _isLoading = false;
     });
   }
@@ -87,12 +96,16 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
     final idiomaElegido = ref.watch(localeProvider).languageCode;
     final edicion = ref.watch(edicionProvider);
 
-    // Si la edición original no tuviera traducción en este idioma, se muestra el latín
-    final sinTraduccion = edicion == edicionOriginal &&
-        idiomaElegido != 'la' &&
+    // Si no hubiera traducción a este idioma, se muestra el latín
+    final sinTraduccion = idiomaElegido != 'la' &&
+        _textos.length > 1 &&
         !_textos.any((t) => t.perteneceA(edicion) && t.ediciones.isNotEmpty &&
             t.textoPara(idiomaElegido, edicion).trim().isNotEmpty);
     final idioma = sinTraduccion ? 'la' : idiomaElegido;
+
+    final parte = widget.parte;
+    final partes = partesDe(widget.fiesta);
+    final siguiente = parte == null || parte == partes.last ? null : partes[partes.indexOf(parte) + 1];
 
     // Solo lo que pertenece a la edición y tiene texto en este idioma
     final visibles = _textos
@@ -101,6 +114,14 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
+        title: parte == null
+            ? null
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(nombreParte(parte, idiomaElegido).titulo,
+                    style: const TextStyle(fontFamily: 'Cardo', fontSize: 19, fontWeight: FontWeight.w700)),
+              ),
         actions: [
           if (visibles.isNotEmpty)
             IconButton(
@@ -143,8 +164,8 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
                             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                             child: Text(
                               idiomaElegido == 'en'
-                                  ? 'The English translation of the original edition is in preparation. Meanwhile the Latin text is shown.'
-                                  : 'La traducción de la edición original está en preparación. Mientras tanto se muestra el texto latino.',
+                                  ? 'The English translation is in preparation. Meanwhile the Latin text is shown.'
+                                  : 'La traducción está en preparación. Mientras tanto se muestra el texto latino.',
                               style: TextStyle(fontSize: 13, color: Theme.of(context).hintColor),
                               textAlign: TextAlign.center,
                             ),
@@ -165,6 +186,30 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
                                   visibles[i].seccion != null &&
                                   visibles[i - 1].seccion != null &&
                                   visibles[i].seccion != visibles[i - 1].seccion,
+                            ),
+                          ),
+                        // Al acabar una parte se pasa a la siguiente sin volver atrás
+                        if (siguiente != null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(24, 48, 16, 0),
+                            child: Center(
+                              child: FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: const Color(0xFFA32A2A),
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                                  textStyle: const TextStyle(
+                                      fontFamily: 'Cardo', fontSize: 18, fontWeight: FontWeight.w700),
+                                ),
+                                iconAlignment: IconAlignment.end,
+                                icon: const Icon(Icons.arrow_forward),
+                                label: Text(nombreParte(siguiente, idiomaElegido).titulo),
+                                onPressed: () => Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => FiestaScreen(fiesta: widget.fiesta, parte: siguiente)),
+                                ),
+                              ),
                             ),
                           ),
                         // Espacio al final para leer cómodamente lo último

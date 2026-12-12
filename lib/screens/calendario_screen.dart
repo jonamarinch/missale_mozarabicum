@@ -4,6 +4,7 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart' as fiesta;
 import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
+import 'package:missale_mozarabicum/screens/partes_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
@@ -155,7 +156,10 @@ class CalendarioScreen extends ConsumerWidget {
                               ? null
                               : () => Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (context) => FiestaScreen(fiesta: f, soloLecturas: soloLecturas)),
+                                    MaterialPageRoute(
+                                        builder: (_) => soloLecturas
+                                            ? FiestaScreen(fiesta: f, soloLecturas: true)
+                                            : PartesScreen(fiesta: f)),
                                   ),
                           orElse: () => null,
                         ),

@@ -7,6 +7,7 @@ import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/rosario/rosario_screen.dart';
 import 'package:missale_mozarabicum/screens/calendario_screen.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
+import 'package:missale_mozarabicum/screens/partes_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
 import 'package:missale_mozarabicum/widgets/arco_herradura.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
@@ -146,7 +147,8 @@ class _ProximaCelebracion extends ConsumerWidget {
 
     void abrir(Fiesta f, {bool lecturas = false}) => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => FiestaScreen(fiesta: f, soloLecturas: lecturas)),
+          MaterialPageRoute(
+              builder: (_) => lecturas ? FiestaScreen(fiesta: f, soloLecturas: true) : PartesScreen(fiesta: f)),
         );
 
     // En las celebraciones de blanco, tarjeta blanca con letra oscura

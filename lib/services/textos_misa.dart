@@ -9,10 +9,40 @@ import 'package:missale_mozarabicum/models/texto.dart';
 /// Colección de textos revisados a partir de los Word
 const String coleccionTextos = 'textos_v2';
 
+/// Partes de la misa, cada una en su recuadro (petición del usuario, 12/12/2026)
+enum ParteMisa { preparacion, palabra, fieles }
+
+/// Título latino con el que empieza la misa de los fieles, igual en todas las misas
+const _inicioFieles = 'INCIPIT MISSA FIDELIUM';
+
+/// Partes que tiene una misa: las diarias no llevan preparación
+List<ParteMisa> partesDe(Fiesta fiesta) =>
+    [for (final p in ParteMisa.values) if (p != ParteMisa.preparacion || !fiesta.diaria) p];
+
+/// El título de la fiesta y los textos de una parte. Entre las tres está la misa entera.
+List<Texto> textosDeParte(List<Texto> textos, ParteMisa parte) {
+  final corte = textos
+      .where((t) => !t.preparacion && Texto.sinMarcas(t.txt_la).trim() == _inicioFieles)
+      .map((t) => t.orden)
+      .firstOrNull;
+  ParteMisa parteDe(Texto t) => t.preparacion
+      ? ParteMisa.preparacion
+      : corte != null && t.orden >= corte
+          ? ParteMisa.fieles
+          : ParteMisa.palabra;
+  return [for (final t in textos) if (esTituloFiesta(t) || parteDe(t) == parte) t];
+}
+
+/// Textos ya leídos en esta visita: al pasar de una parte a otra no se vuelven a pedir
+final _leidos = <String, (DateTime, List<Texto>)>{};
+const _validez = Duration(minutes: 10);
+
 /// Textos de la fiesta en orden, con su título al principio, en todas las ediciones e idiomas.
 /// Se leen de Firestore para que las correcciones se vean enseguida; la copia guardada solo se
 /// usa si no se puede conectar. Vacía si no hay ni conexión ni copia.
 Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
+  final leido = _leidos[fiesta.codigo];
+  if (leido != null && DateTime.now().difference(leido.$1) < _validez) return leido.$2;
   final prefs = await SharedPreferences.getInstance();
   final clave = '${coleccionTextos}_${fiesta.codigo}';
 
@@ -20,7 +50,7 @@ Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
   try {
     datos = await FirebaseFirestore.instance
         .collection(coleccionTextos)
-        .where('asoc', arrayContainsAny: [fiesta.codigo, fiesta.tiempo])
+        .where('asoc', arrayContainsAny: [fiesta.codigo, fiesta.tiempo, if (!fiesta.diaria) 'preparacion'])
         .get();
   } catch (e) {
     final copia = prefs.getString(clave);
@@ -29,6 +59,7 @@ Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
   }
 
   final textos = ordenarConTitulo(fiesta, datos.docs.map((d) => Texto.fromFirestore(d.data())));
+  _leidos[fiesta.codigo] = (DateTime.now(), textos);
   await prefs.setString(clave, jsonEncode(textos.map((t) => t.toJson()).toList()));
   return textos;
 }

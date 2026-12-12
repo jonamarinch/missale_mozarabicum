@@ -16,6 +16,8 @@ class Fiesta {
   final String nombre_la;
   /// Tiempo litúrgico al que pertenece (ej: 'cua', 'adv')
   final String tiempo;
+  /// Misa diaria: no lleva la preparación antes de la misa (aún no hay ninguna cargada)
+  final bool diaria;
   /// Constructor de la clase Fiesta
   Fiesta({
     required this.codigo,
@@ -23,6 +25,7 @@ class Fiesta {
     required this.nombre_en,
     required this.nombre_la,
     required this.tiempo,
+    this.diaria = false,
   });
   /// Método para obtener el nombre según el idioma
   String getNombreForLanguage(String languageCode) {
@@ -45,6 +48,7 @@ class Fiesta {
       nombre_en: data['nom_en'] ?? '',
       nombre_la: data['nom_la'] ?? '',
       tiempo: data['tiempo'] ?? '',
+      diaria: data['diaria'] == true,
     );
   }
   /// Convierte el objeto Fiesta en un mapa JSON (para guardar en caché)
@@ -54,6 +58,7 @@ class Fiesta {
     'nombre_en': nombre_en,
     'nombre_la': nombre_la,
     'tiempo': tiempo,
+    'diaria': diaria,
   };
   /// Crea una Fiesta a partir de un mapa JSON (al leer de caché local)
   factory Fiesta.fromJson(Map<String, dynamic> json) {
@@ -63,6 +68,7 @@ class Fiesta {
       nombre_en: json['nombre_en'] ?? '',
       nombre_la: json['nombre_la'] ?? '',
       tiempo: json['tiempo'],
+      diaria: json['diaria'] == true,
     );
   }
 }

@@ -28,6 +28,9 @@ class Texto {
   /// Español e inglés que muestra cada versión en lugar del suyo, en la ICAE
   final Map<String, Map<String, String>> sustituirEn;
 
+  /// De la preparación antes de la misa: un solo texto para todas las misas
+  final bool preparacion;
+
   // Constructor con todos los campos requeridos para garantizar inmutabilidad.
   Texto({
     required this.orden,
@@ -47,6 +50,7 @@ class Texto {
     this.huecoLa = 0,
     this.ocultarEn = const [],
     this.sustituirEn = const {},
+    this.preparacion = false,
   });
 
   // Constructor para títulos
@@ -133,6 +137,7 @@ class Texto {
     'hueco_la': huecoLa,
     'ocultar_en': ocultarEn,
     'sustituir_en': sustituirEn,
+    'preparacion': preparacion,
   };
 
   // Fábrica para crear un Texto a partir de un documento de Firestore
@@ -153,6 +158,8 @@ class Texto {
       originalEn: data['original_en'] ?? '',
       hueco: (data['hueco'] as num?)?.toInt() ?? 0,
       huecoLa: (data['hueco_la'] as num?)?.toInt() ?? 0,
+      // En Firestore se reconoce por su asociación; en la copia guardada, por el campo
+      preparacion: data['preparacion'] == true || ((data['asoc'] as List?)?.contains('preparacion') ?? false),
       ocultarEn: List<String>.from(data['ocultar_en'] ?? []),
       sustituirEn: {
         for (final e in ((data['sustituir_en'] as Map?) ?? {}).entries)

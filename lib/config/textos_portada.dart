@@ -1,3 +1,5 @@
+import 'package:missale_mozarabicum/services/textos_misa.dart';
+
 /// Rótulos de la portada en cada idioma
 class TextosPortada {
   final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, rosarioDetalle, catecismo;
@@ -81,3 +83,16 @@ const _la = TextosPortada(
 );
 
 TextosPortada textosPortada(String idioma) => switch (idioma) { 'en' => _en, 'la' => _la, _ => _es };
+
+/// Nombre de cada parte de la misa y, entre paréntesis en español, el que le da el usuario
+({String titulo, String detalle}) nombreParte(ParteMisa parte, String idioma) => switch ((idioma, parte)) {
+      ('en', ParteMisa.preparacion) => (titulo: 'Preparation before Mass', detalle: ''),
+      ('en', ParteMisa.palabra) => (titulo: 'Office of the Mass', detalle: 'Liturgy of the Word'),
+      ('en', ParteMisa.fieles) => (titulo: 'Mass of the Faithful', detalle: 'Liturgy of the Eucharist'),
+      ('la', ParteMisa.preparacion) => (titulo: 'Preparatio Misse', detalle: ''),
+      ('la', ParteMisa.palabra) => (titulo: 'Ad Missam Officium', detalle: ''),
+      ('la', ParteMisa.fieles) => (titulo: 'Missa Fidelium', detalle: ''),
+      (_, ParteMisa.preparacion) => (titulo: 'Preparación antes de la Misa', detalle: ''),
+      (_, ParteMisa.palabra) => (titulo: 'Oficio de la Misa', detalle: 'Liturgia de la Palabra'),
+      (_, ParteMisa.fieles) => (titulo: 'Misa de los Fieles', detalle: 'Liturgia Eucarística'),
+    };

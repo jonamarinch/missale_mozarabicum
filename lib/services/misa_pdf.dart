@@ -12,6 +12,7 @@ import 'package:missale_mozarabicum/widgets/build_texto_widgets.dart' show parti
 
 enum ContenidoPdf {
   misa('Misa completa', ''),
+  preparacion('Preparación antes de la misa', 'preparación'),
   propios('Solo los propios', 'propios'),
   lecturas('Solo las lecturas', 'lecturas');
 
@@ -71,7 +72,8 @@ _Estilo _estiloDe(int tipo) => switch (tipo) {
 /// Los textos que salen en el PDF con esas opciones
 List<Texto> textosDelPdf(List<Texto> textos, OpcionesMisaPdf opciones) {
   final elegidos = switch (opciones.contenido) {
-    ContenidoPdf.misa => textos,
+    ContenidoPdf.misa => [for (final t in textos) if (!t.preparacion) t],
+    ContenidoPdf.preparacion => textosDeParte(textos, ParteMisa.preparacion),
     ContenidoPdf.propios => soloPropios(textos),
     ContenidoPdf.lecturas => soloLecturas(textos),
   };
