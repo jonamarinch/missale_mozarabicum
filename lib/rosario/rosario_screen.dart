@@ -64,6 +64,7 @@ class _RosarioScreenState extends State<RosarioScreen> {
   Widget build(BuildContext context) {
     final tinta = Theme.of(context).colorScheme.onSurface;
     final marca = _marca;
+    final hoy = serieDelDia(DateTime.now());
 
     return Scaffold(
       appBar: AppBar(actions: const [SettingsAppBarButton()]),
@@ -81,11 +82,14 @@ class _RosarioScreenState extends State<RosarioScreen> {
                     textAlign: TextAlign.center,
                     style: _cardo.copyWith(fontSize: 28, height: 1.15, fontWeight: FontWeight.w700, color: tinta)),
                 const SizedBox(height: 22),
+                // El que corresponde a hoy, arriba del todo
+                _Serie(serie: hoy, hoy: true, onTap: () => _rezar(hoy)),
+                const SizedBox(height: 14),
                 if (marca != null) ...[
                   _Seguir(marca: marca, onTap: () => _rezar(marca.serie, marca.paso)),
                   const SizedBox(height: 14),
                 ],
-                for (final s in series) ...[
+                for (final s in series.where((s) => s != hoy)) ...[
                   _Serie(serie: s, onTap: () => _rezar(s)),
                   const SizedBox(height: 14),
                 ],
@@ -115,19 +119,24 @@ Color colorDeSerie(SerieMisterios s) => switch (s.codigo) {
 
 class _Serie extends StatelessWidget {
   final SerieMisterios serie;
+
+  /// Los que corresponden al día de hoy: en su color; los demás, solo con el borde
+  final bool hoy;
   final VoidCallback onTap;
 
-  const _Serie({required this.serie, required this.onTap});
+  const _Serie({required this.serie, required this.onTap, this.hoy = false});
 
   @override
   Widget build(BuildContext context) {
     final color = colorDeSerie(serie);
     final borde = BorderRadius.circular(18);
-    const letra = Colors.white;
+    final claro = Theme.of(context).brightness == Brightness.light;
+    final letra = hoy ? Colors.white : Theme.of(context).colorScheme.onSurface;
     return Material(
-      color: color,
+      color: hoy ? color : (claro ? Colors.white : const Color(0xFF221E1C)),
       shape: RoundedRectangleBorder(
         borderRadius: borde,
+        side: hoy ? BorderSide.none : BorderSide(color: color.withValues(alpha: claro ? 0.6 : 1), width: 1.3),
       ),
       child: InkWell(
         borderRadius: borde,
@@ -140,6 +149,15 @@ class _Serie extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (hoy)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Row(children: [
+                          const Icon(Icons.star, size: 17, color: Color(0xFFFFD98A)),
+                          const SizedBox(width: 6),
+                          Text('Recomendado para hoy', style: _cardo.copyWith(fontSize: 15, color: letra)),
+                        ]),
+                      ),
                     Text(serie.nombre,
                         style: _cardo.copyWith(fontSize: 21, fontWeight: FontWeight.w700, color: letra)),
                     const SizedBox(height: 4),

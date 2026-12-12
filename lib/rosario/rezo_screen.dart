@@ -11,6 +11,7 @@ import 'package:missale_mozarabicum/rosario/dibujo_rosario.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/rosario_screen.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
+import 'package:missale_mozarabicum/rosario/voz.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 
 class RezoScreen extends ConsumerStatefulWidget {
@@ -30,6 +31,14 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
   Paso get _paso => _pasos[_i];
   bool get _ultimo => _i == _pasos.length - 1;
 
+  // Audio: lee el paso y avanza solo. Cada vez que se cambia de paso o se para, empieza un turno nuevo.
+  final Locutor _locutor = crearLocutor();
+  bool _sonando = false;
+  int _turno = 0;
+
+  /// Trozo que se está leyendo, para resaltarlo
+  int? _trozo;
+
   @override
   void initState() {
     super.initState();
@@ -39,18 +48,71 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
 
   @override
   void dispose() {
+    _turno++;
+    _locutor.callar();
     unawaited(WakelockPlus.disable().catchError((_) {}));
     super.dispose();
   }
 
-  void _ir(int i) {
+  void _ir(int i, {bool porVoz = false}) {
     if (i < 0 || i >= _pasos.length || i == _i) return;
     // Un toque leve en cada cuenta y más fuerte al cambiar de oración
     _pasos[i].clase == ClasePaso.jesus && _paso.clase == ClasePaso.jesus
         ? HapticFeedback.selectionClick()
         : HapticFeedback.mediumImpact();
-    setState(() => _i = i);
+    setState(() {
+      _i = i;
+      _trozo = null;
+    });
     unawaited(RosarioGuardado.guardar(widget.serie, i));
+    if (_sonando && !porVoz) unawaited(_leer());
+  }
+
+  Future<void> _escuchar() async {
+    if (_sonando) return _parar();
+    setState(() => _sonando = true);
+    final turno = ++_turno;
+    final hayVoz = await _locutor.preparar();
+    if (!mounted || turno != _turno) return;
+    if (!hayVoz) {
+      _parar();
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Este navegador no tiene ninguna voz en español.')));
+      return;
+    }
+    await _leer();
+  }
+
+  void _parar() {
+    _turno++;
+    _locutor.callar();
+    setState(() {
+      _sonando = false;
+      _trozo = null;
+    });
+  }
+
+  /// Lee desde el paso actual hasta el final, pasando las cuentas
+  Future<void> _leer() async {
+    final turno = ++_turno;
+    _locutor.callar();
+    bool sigue() => mounted && turno == _turno;
+    // Una pausa corta: también deja al navegador callar lo anterior
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    while (sigue()) {
+      for (final (k, t) in trozosDe(_paso).indexed) {
+        if (!sigue()) return;
+        setState(() => _trozo = k);
+        await _locutor.decir(t.texto, t.voz);
+        if (!sigue()) return;
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+      if (!sigue()) return;
+      if (_ultimo) return _parar();
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (!sigue()) return;
+      _ir(_i + 1, porVoz: true);
+    }
   }
 
   void _siguiente() {
@@ -101,6 +163,8 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     // Las cuentas se ven al rezarlas; en las lecturas y las oraciones largas se deja sitio al texto
     final conCuentas = const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.jesus, ClasePaso.gloria}
         .contains(paso.clase);
+    // En el Credo, que es largo, solo la cruz con las cuentas de entrada, como en las presentaciones
+    final conTira = conCuentas || paso.clase == ClasePaso.credo;
 
     return CallbackShortcuts(
       // También los mandos de presentaciones, que envían Av Pág y Re Pág
@@ -146,6 +210,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
                 final texto = _Texto(
                   key: ValueKey(paso.clase == ClasePaso.jesus ? 'jesus ${paso.misterio}' : _i),
                   paso: paso,
+                  trozo: _trozo,
                   grande: ancha ? (c.maxHeight / 430).clamp(1.0, 1.9) : 1,
                 );
                 final animado = AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: texto);
@@ -169,7 +234,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
                       Expanded(
                         child: Column(
                           children: [
-                            if (conCuentas)
+                            if (conTira)
                               SizedBox(
                                 height: 96,
                                 child: Padding(
@@ -187,17 +252,18 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
                     AnimatedSize(
                       duration: const Duration(milliseconds: 250),
                       alignment: Alignment.topCenter,
-                      child: conCuentas
+                      child: conTira
                           ? Column(children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: SizedBox(
-                                  height: (c.maxHeight * 0.34).clamp(130, 250),
-                                  child: _Rosario(paso: paso),
+                              if (conCuentas)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: SizedBox(
+                                    height: (c.maxHeight * 0.34).clamp(130, 250),
+                                    child: _Rosario(paso: paso),
+                                  ),
                                 ),
-                              ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                padding: EdgeInsets.fromLTRB(12, conCuentas ? 0 : 10, 12, conCuentas ? 0 : 12),
                                 child: SizedBox(height: 62, child: TiraCuentas(paso: paso)),
                               ),
                             ])
@@ -214,6 +280,8 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
             texto: _textoBoton(),
             onAnterior: _i == 0 ? null : _anterior,
             onSiguiente: _siguiente,
+            sonando: _sonando,
+            onEscuchar: _escuchar,
           ),
         ),
       ),
@@ -282,8 +350,17 @@ class _Botones extends StatelessWidget {
   final String texto;
   final VoidCallback? onAnterior;
   final VoidCallback onSiguiente;
+  final bool sonando;
+  final VoidCallback onEscuchar;
 
-  const _Botones({required this.color, required this.texto, required this.onAnterior, required this.onSiguiente});
+  const _Botones({
+    required this.color,
+    required this.texto,
+    required this.onAnterior,
+    required this.onSiguiente,
+    required this.sonando,
+    required this.onEscuchar,
+  });
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -315,6 +392,17 @@ class _Botones extends StatelessWidget {
                       child: Text(texto, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
                     ),
                   ),
+                  const SizedBox(width: 12),
+                  IconButton.filled(
+                    onPressed: onEscuchar,
+                    icon: Icon(sonando ? Icons.pause : Icons.volume_up),
+                    tooltip: sonando ? 'Parar' : 'Escuchar',
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(60, 60),
+                      backgroundColor: sonando ? const Color(0xFFFFD98A) : color,
+                      foregroundColor: sonando ? Colors.black87 : Colors.white,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -324,14 +412,61 @@ class _Botones extends StatelessWidget {
 }
 
 /// Lo que se reza en este paso
-class _Texto extends ConsumerWidget {
+class _Texto extends ConsumerStatefulWidget {
   final Paso paso;
   final double grande;
 
-  const _Texto({super.key, required this.paso, required this.grande});
+  /// Trozo que se está leyendo en voz alta (ver `trozosDe`)
+  final int? trozo;
+
+  const _Texto({super.key, required this.paso, required this.grande, this.trozo});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Texto> createState() => _TextoState();
+}
+
+class _TextoState extends ConsumerState<_Texto> {
+  final Map<int, GlobalKey> _claves = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _seguir();
+  }
+
+  @override
+  void didUpdateWidget(_Texto anterior) {
+    super.didUpdateWidget(anterior);
+    if (anterior.trozo != widget.trozo) _seguir();
+  }
+
+  /// Desplaza el texto para que siempre se vea lo que se lee
+  void _seguir() {
+    final trozo = widget.trozo;
+    if (trozo == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final contexto = mounted ? _claves[trozo]?.currentContext : null;
+      if (contexto == null) return;
+      Scrollable.ensureVisible(contexto, alignment: 0.25, duration: const Duration(milliseconds: 350));
+    });
+  }
+
+  /// Un trozo del texto, resaltado mientras se lee
+  Widget _marcar(int k, Widget hijo) => AnimatedContainer(
+        key: _claves.putIfAbsent(k, GlobalKey.new),
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF2B84B).withValues(alpha: k == widget.trozo ? 0.24 : 0),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: hijo,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final paso = widget.paso;
+    final grande = widget.grande;
     final oscuro = Theme.of(context).brightness == Brightness.dark;
     final rojo = oscuro ? const Color(0xFFFF6B6B) : const Color(0xFFB00020);
     final tinta = oscuro ? Colors.white : Colors.black87;
@@ -347,18 +482,19 @@ class _Texto extends ConsumerWidget {
         ];
 
     /// «C:» en rojo y letra normal; «P:» en negrita, como en las presentaciones
-    Widget linea(Voz voz, String texto, {double aumento = 1}) => Padding(
-          padding: EdgeInsets.only(bottom: 14 * escala),
-          child: Text.rich(
+    Widget linea(int k, Voz voz, String texto, {double aumento = 1, bool primera = true}) => Padding(
+          padding: EdgeInsets.only(bottom: 8 * escala),
+          child: _marcar(k, Text.rich(
             TextSpan(children: [
-              TextSpan(
-                  text: voz == Voz.c ? 'C: ' : 'P: ',
-                  style: TextStyle(color: voz == Voz.c ? rojo : null, fontWeight: FontWeight.w700)),
+              if (primera)
+                TextSpan(
+                    text: voz == Voz.c ? 'C: ' : 'P: ',
+                    style: TextStyle(color: voz == Voz.c ? rojo : null, fontWeight: FontWeight.w700)),
               ...conCruces(texto),
             ]),
             style: base.copyWith(
                 fontSize: base.fontSize! * aumento, fontWeight: voz == Voz.p ? FontWeight.w700 : FontWeight.w400),
-          ),
+          )),
         );
 
     Widget titulo(String s) => Padding(
@@ -378,28 +514,35 @@ class _Texto extends ConsumerWidget {
     final letania = paso.letania;
     final contenido = <Widget>[
       if (lectura != null) ...[
-        Text(paso.parte,
-            textAlign: TextAlign.center, style: base.copyWith(fontSize: 17 * escala, fontStyle: FontStyle.italic)),
-        titulo(lectura.titulo),
+        _marcar(
+          0,
+          Column(children: [
+            Text(paso.parte,
+                textAlign: TextAlign.center, style: base.copyWith(fontSize: 17 * escala, fontStyle: FontStyle.italic)),
+            titulo(lectura.titulo),
+          ]),
+        ),
         Text(lectura.cita,
             textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
         SizedBox(height: 10 * escala),
-        Text(lectura.lectura, style: base),
+        for (final (k, p) in lectura.lectura.split('\n\n').indexed)
+          Padding(padding: EdgeInsets.only(bottom: 12 * escala), child: _marcar(k + 1, Text(p, style: base))),
       ] else if (letania != null) ...[
         titulo(paso.titulo),
-        for (final (c, p) in letania)
+        for (final (k, (c, p)) in letania.indexed)
           Padding(
-            padding: EdgeInsets.only(bottom: 10 * escala),
+            padding: EdgeInsets.only(bottom: 4 * escala),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text.rich(TextSpan(children: [
+                _marcar(2 * k, Text.rich(TextSpan(children: [
                   TextSpan(text: 'C: ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
                   TextSpan(text: c),
-                ]), style: base.copyWith(height: 1.3)),
+                ]), style: base.copyWith(height: 1.3))),
                 Padding(
                   padding: const EdgeInsets.only(left: 18),
-                  child: Text('P: $p', style: base.copyWith(height: 1.3, fontWeight: FontWeight.w700)),
+                  child: _marcar(
+                      2 * k + 1, Text('P: $p', style: base.copyWith(height: 1.3, fontWeight: FontWeight.w700))),
                 ),
               ],
             ),
@@ -414,18 +557,21 @@ class _Texto extends ConsumerWidget {
           SizedBox(height: 10 * escala),
         ],
         if (paso.clase == ClasePaso.bendicion) titulo('Bendición'),
-        for (final l in paso.lineas)
+        for (final (k, l) in trozosDe(paso).indexed)
           linea(
+            k,
             l.voz,
             l.texto,
             // La oración que se repite, más grande
             aumento: paso.clase == ClasePaso.jesus ? 1.28 : 1,
+            // El Credo tiene varios párrafos de la misma voz: solo el primero lleva «C:»
+            primera: paso.clase != ClasePaso.credo || k == 0 || l.voz == Voz.p,
           ),
       ],
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+      padding: const EdgeInsets.fromLTRB(14, 16, 14, 18),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),

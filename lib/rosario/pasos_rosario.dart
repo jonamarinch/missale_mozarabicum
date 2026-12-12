@@ -5,6 +5,9 @@ import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
 /// (grande, tres pequeñas, grande); después, las cinco decenas, separadas por una cuenta grande.
 const numeroDeCuentas = 60;
 
+/// La medalla que une el aro con las cuentas de entrada: en ella se reza el último Gloria
+const medalla = numeroDeCuentas;
+
 bool esCuentaGrande(int i) => i == 1 || (i >= 5 && (i - 5) % 11 == 0);
 
 /// Cuenta del Padre nuestro de un misterio (del 1 al 5)
@@ -24,7 +27,8 @@ class Paso {
   /// 0 en la invocación, del 1 al 5 en los misterios, 6 en las oraciones finales
   final int misterio;
 
-  /// Cuenta que se tiene entre los dedos; null si se está en la cadena o no se usan las cuentas
+  /// Cuenta que se tiene entre los dedos; null si no se usan las cuentas. El Gloria se reza en la cuenta
+  /// grande que viene después, donde luego se reza el Padre nuestro (el último, en la medalla).
   final int? cuenta;
 
   /// Cuentas ya rezadas al llegar a este paso
@@ -71,7 +75,8 @@ List<Paso> pasosDe(SerieMisterios serie) {
       Paso(
           clase: ClasePaso.jesus, parte: inicio, titulo: 'Oración de Jesús', misterio: 0, cuenta: 1 + n, rezadas: 1 + n,
           numero: n, de: 3, lineas: oracionDeJesusInvocacion),
-    const Paso(clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, rezadas: 5, lineas: gloria),
+    const Paso(clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, cuenta: 5, rezadas: 5,
+        lineas: gloria),
   ];
 
   for (var m = 1; m <= 5; m++) {
@@ -91,7 +96,7 @@ List<Paso> pasosDe(SerieMisterios serie) {
             clase: ClasePaso.jesus, parte: parte, titulo: 'Oración de Jesús', misterio: m, cuenta: grande + n,
             rezadas: grande + n, numero: n, de: 10, lineas: turno(oracionDeJesus)),
       Paso(
-          clase: ClasePaso.gloria, parte: parte, titulo: 'Gloria', misterio: m, rezadas: grande + 11,
+          clase: ClasePaso.gloria, parte: parte, titulo: 'Gloria', misterio: m, cuenta: grande + 11, rezadas: grande + 11,
           lineas: turno(gloria)),
     ]);
   }
@@ -110,3 +115,10 @@ List<Paso> pasosDe(SerieMisterios serie) {
   ]);
   return pasos;
 }
+
+/// Misterios de cada día de la semana, indicados por el usuario (12/12/2026)
+SerieMisterios serieDelDia(DateTime dia) => switch (dia.weekday) {
+      DateTime.monday || DateTime.thursday => gozosos,
+      DateTime.tuesday || DateTime.friday => dolorosos,
+      _ => gloriosos,
+    };

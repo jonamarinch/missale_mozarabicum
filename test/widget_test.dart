@@ -10,7 +10,8 @@ void main() {
     expect(tras(2026, 12, 21).codigo, 'nav1');
     expect(tras(2026, 12, 26).codigo, 'nav_esteban');
     expect(tras(2026, 12, 27).codigo, 'nav_juan');
-    expect(tras(2026, 12, 28), (fecha: DateTime(2027, 11, 14), codigo: 'adv1'));
+    expect(tras(2026, 12, 28).codigo, 'nav_inocentes');
+    expect(tras(2026, 12, 29), (fecha: DateTime(2027, 11, 14), codigo: 'adv1'));
   });
 
   test('días que faltan, sin que cuente la hora ni el cambio de hora', () {

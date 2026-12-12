@@ -46,6 +46,23 @@ void _halo(Canvas canvas, Offset c, double r, Color color) {
         ..color = color);
 }
 
+/// Medalla que une el aro con las cuentas de entrada; se ilumina en el último Gloria
+void _medalla(Canvas canvas, Offset c, double r, ColoresRosario colores, {bool actual = false}) {
+  if (actual) {
+    r *= 1.25;
+    canvas.drawCircle(c, r * 1.75, Paint()..color = colores.halo.withValues(alpha: 0.30));
+    canvas.drawCircle(
+        c,
+        r * 1.42,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(1.5, r * 0.16)
+          ..color = colores.halo);
+  }
+  canvas.drawCircle(c, r, Paint()..color = actual ? colores.grande : colores.hilo);
+  if (actual) canvas.drawCircle(c, r * 0.62, Paint()..color = colores.rezada);
+}
+
 /// Cruz de las presentaciones: latina, con los extremos redondeados
 void _cruz(Canvas canvas, Offset arriba, double alto, Color color, {bool actual = false, required Color halo}) {
   final centro = arriba + Offset(0, alto / 2);
@@ -147,7 +164,7 @@ class _PintorRosario extends CustomPainter {
 
     _cruz(canvas, Offset(medalla.dx, arribaCruz), altoCruz, colores.pequena,
         actual: actual == 0, halo: colores.halo);
-    canvas.drawCircle(medalla, r * 1.15, Paint()..color = colores.hilo);
+    _medalla(canvas, medalla, r * 1.15, colores, actual: actual == numeroDeCuentas);
 
     for (final MapEntry(key: i, value: p) in puntos.entries) {
       if (i == actual) continue;
@@ -157,7 +174,7 @@ class _PintorRosario extends CustomPainter {
     }
     // La actual, encima de todas
     final a = actual;
-    if (a != null && a > 0) {
+    if (a != null && a > 0 && a < numeroDeCuentas) {
       final p = puntos[a]!;
       _halo(canvas, p, r * 1.35, colores.halo);
       _cuenta(canvas, p, r * 1.5, colores.de(a), colores.rezada, llena: 1);
@@ -168,7 +185,7 @@ class _PintorRosario extends CustomPainter {
   bool shouldRepaint(_PintorRosario o) => o.rezadas != rezadas || o.actual != actual || o.colores.hilo != colores.hilo;
 }
 
-/// Las cuentas que se están rezando, en grande: la cruz con las de entrada, o la azul con sus diez.
+/// Las cuentas que se están rezando, en grande: la cruz con las de entrada, o la azul con sus diez y la siguiente azul.
 /// Es el dibujo de las presentaciones; cada cuenta se llena al rezarla.
 class TiraCuentas extends StatelessWidget {
   final Paso paso;
@@ -210,28 +227,36 @@ class _PintorTira extends CustomPainter {
     // (cuenta, posición): en la entrada quedan huecos alrededor de las grandes
     final sitios = entrada
         ? const [(0, 0.2), (1, 1.6), (2, 3.0), (3, 4.0), (4, 5.0), (5, 6.4)]
-        : [for (var n = 0; n <= 10; n++) (cuentaGrandeDe(paso.misterio) + n, n == 0 ? 0.0 : n + 0.5)];
+        : [
+            for (var n = 0; n <= 11; n++)
+              (cuentaGrandeDe(paso.misterio) + n, n == 0 ? 0.0 : n == 11 ? 12.0 : n + 0.5),
+          ];
     final total = sitios.last.$2;
     final radio = math.min(size.width / (total + 1.6) * 0.46, size.height * 0.30);
     final unidad = math.min((size.width - radio * 3.4) / total, radio * 3);
     final x0 = (size.width - unidad * total) / 2;
     final y = size.height / 2;
 
-    canvas.drawLine(Offset(x0, y), Offset(x0 + unidad * total, y), hilo);
+    // La cruz va con los brazos a la altura de la cuerda, que sale de la punta del brazo y no pasa por encima
+    final altoCruz = math.min(size.height * 0.72, radio * 3);
+    final xCruz = x0 + unidad * sitios.first.$2;
+    canvas.drawLine(Offset(entrada ? xCruz + altoCruz * 0.25 : x0, y), Offset(x0 + unidad * total, y), hilo);
     for (final (i, pos) in sitios) {
       final c = Offset(x0 + unidad * pos, y);
       if (i == 0) {
-        final alto = math.min(size.height * 0.86, radio * 3);
-        _cruz(canvas, c - Offset(0, alto / 2), alto, colores.pequena, actual: paso.cuenta == 0, halo: colores.halo);
+        _cruz(canvas, c - Offset(0, altoCruz * 0.34), altoCruz, colores.pequena,
+            actual: paso.cuenta == 0, halo: colores.halo);
         continue;
       }
       final actual = i == paso.cuenta;
+      if (i == medalla) {
+        _medalla(canvas, c, radio * (actual ? 0.8 : 0.9), colores, actual: actual);
+        continue;
+      }
       final r = radio * (esCuentaGrande(i) ? 1.12 : 0.95);
       if (actual) _halo(canvas, c, r * 0.86, colores.halo);
-      // En la entrada, la última cuenta espera al primer misterio
-      final tope = entrada ? math.min(lleno, 5.0) : lleno;
       _cuenta(canvas, c, actual ? r * 1.02 : r * 0.9, colores.de(i), colores.rezada,
-          llena: (tope - i).clamp(0.0, 1.0));
+          llena: (lleno - i).clamp(0.0, 1.0));
     }
   }
 

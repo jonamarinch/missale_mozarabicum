@@ -50,6 +50,7 @@ dependencies:
   # pdf 3.12 exige archive < 4.1, y image 4.6+ necesita una archive más nueva (21/11/2026)
   image: ">=4.5.0 <4.6.0"
   wakelock_plus: ^1.6.1
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
