@@ -49,7 +49,7 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
         edicion: _edicion,
         letraGrande: _letraGrande,
       );
-      // Todas las lenguas elegidas tienen que tener texto (la preparación solo está en latín y español)
+      // Todas las lenguas elegidas tienen que tener texto
       final salen = textosDelPdf(textos, opciones).where((t) => !esTituloFiesta(t));
       for (final i in opciones.idiomas) {
         if (!salen.any((t) => t.textoPara(i, _edicion).trim().isNotEmpty)) throw 'no hay texto en ese idioma y edición';
