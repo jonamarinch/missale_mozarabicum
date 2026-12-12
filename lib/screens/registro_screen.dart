@@ -3,6 +3,7 @@
 // además el permiso `registro`.
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -285,9 +286,11 @@ class _RegistroScreenState extends State<RegistroScreen> {
           PopupMenuButton<String>(
             onSelected: (v) {
               if (v == 'saldo') _editarSaldoInicial();
+              if (v == 'salir') FirebaseAuth.instance.signOut();
             },
             itemBuilder: (_) => [
               PopupMenuItem(value: 'saldo', child: Text('Saldo inicial: ${euros(_saldoInicial)}')),
+              const PopupMenuItem(value: 'salir', child: Text('Cerrar sesión')),
             ],
           ),
         ],

@@ -8,7 +8,10 @@ import 'package:missale_mozarabicum/config/tema.dart';
 import 'package:missale_mozarabicum/screens/portada_screen.dart';
 import 'package:missale_mozarabicum/firebase_options.dart';
 
-void main() async {
+void main() => iniciar(const PortadaScreen());
+
+/// Arranca la app con la pantalla inicial indicada. La usa también la web de administración (main_admin.dart).
+Future<void> iniciar(Widget inicio) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Configuración de Firebase para Android, iOS y web (lib/firebase_options.dart, generado y fuera de Git)
@@ -23,11 +26,13 @@ void main() async {
     initializeDateFormatting('en'),
   ]);
 
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(ProviderScope(child: MyApp(inicio: inicio)));
 }
 
 class MyApp extends ConsumerWidget {
-  const MyApp({super.key});
+  final Widget inicio;
+
+  const MyApp({super.key, required this.inicio});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,7 +56,7 @@ class MyApp extends ConsumerWidget {
         useSystemFont: settings.useSystemFont,
       ),
 
-      home: const PortadaScreen(),
+      home: inicio,
     );
   }
 }

@@ -15,9 +15,14 @@ final _fiestaPorCodigo = FutureProvider.autoDispose.family<Fiesta?, String>((ref
 
 const _cardo = TextStyle(fontFamily: 'Cardo');
 
+/// Parte que añade la web de administración a la portada
+typedef ParteAdicional = ({IconData icono, String titulo, String detalle, Widget pantalla});
+
 /// Portada: la próxima celebración y las partes de la app (petición del usuario, 12/12/2026)
 class PortadaScreen extends ConsumerWidget {
-  const PortadaScreen({super.key});
+  final List<ParteAdicional> adicionales;
+
+  const PortadaScreen({super.key, this.adicionales = const []});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,6 +48,8 @@ class PortadaScreen extends ConsumerWidget {
         detalle: t.lecturasDetalle,
         onTap: () => abrir(const CalendarioScreen(soloLecturas: true)),
       ),
+      for (final p in adicionales)
+        _Tarjeta(icono: p.icono, titulo: p.titulo, detalle: p.detalle, onTap: () => abrir(p.pantalla)),
       _Tarjeta(
         icono: Icons.blur_circular,
         titulo: t.rosario,

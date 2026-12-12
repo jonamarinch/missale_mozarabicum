@@ -1,85 +1,12 @@
-// Acceso a la web de administración: pide la clave y solo deja pasar a la cuenta con el permiso
-// `registro`. La sesión se cierra sola tras un rato sin uso.
-import 'dart:async';
-
+// Acceso al registro dominical: pide la clave y solo deja pasar a la cuenta con el permiso `registro`.
+// La sesión queda guardada en el navegador hasta que se cierra (decisión del usuario, 12/12/2026).
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:missale_mozarabicum/screens/admin_screen.dart';
+import 'package:missale_mozarabicum/screens/registro_screen.dart';
 import 'package:missale_mozarabicum/widgets/arco_herradura.dart';
 
-/// Tiempo sin tocar nada tras el que se cierra la sesión
-const tiempoSinUso = Duration(minutes: 15);
-
-/// Navegador de la administración: al salir se vuelve a la pantalla de la clave desde cualquier sitio
-final navegadorAdmin = GlobalKey<NavigatorState>();
-
-Future<void> cerrarSesionAdmin() async {
-  navegadorAdmin.currentState?.popUntil((r) => r.isFirst);
-  await FirebaseAuth.instance.signOut();
-}
-
-/// Cierra la sesión tras [tiempoSinUso] sin toques ni teclado
-class CierrePorInactividad extends StatefulWidget {
-  final Widget child;
-  const CierrePorInactividad({super.key, required this.child});
-
-  @override
-  State<CierrePorInactividad> createState() => _CierrePorInactividadState();
-}
-
-class _CierrePorInactividadState extends State<CierrePorInactividad> with WidgetsBindingObserver {
-  late final Timer _reloj;
-  DateTime _ultimoUso = DateTime.now();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    HardwareKeyboard.instance.addHandler(_tecla);
-    _reloj = Timer.periodic(const Duration(seconds: 30), (_) => _comprobar());
-  }
-
-  @override
-  void dispose() {
-    _reloj.cancel();
-    HardwareKeyboard.instance.removeHandler(_tecla);
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  bool _tecla(KeyEvent _) {
-    _usar();
-    return false;
-  }
-
-  /// Primero se comprueba: con la pantalla apagada los relojes se paran
-  void _usar() {
-    _comprobar();
-    _ultimoUso = DateTime.now();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _comprobar();
-  }
-
-  void _comprobar() {
-    if (DateTime.now().difference(_ultimoUso) < tiempoSinUso) return;
-    _ultimoUso = DateTime.now();
-    if (FirebaseAuth.instance.currentUser != null) cerrarSesionAdmin();
-  }
-
-  @override
-  Widget build(BuildContext context) => Listener(
-        behavior: HitTestBehavior.translucent,
-        onPointerDown: (_) => _usar(),
-        onPointerSignal: (_) => _usar(),
-        child: widget.child,
-      );
-}
-
+/// Pide la clave si hace falta y muestra el registro
 class AdminAcceso extends StatelessWidget {
   const AdminAcceso({super.key});
 
@@ -141,8 +68,8 @@ class _AccesoState extends State<_Acceso> {
       _error = null;
     });
     try {
-      // La sesión se cierra al cerrar la pestaña: puede ser un ordenador compartido
-      if (kIsWeb) await FirebaseAuth.instance.setPersistence(Persistence.SESSION);
+      // Se guarda la sesión en el navegador, no la clave: no hay que volver a escribirla
+      if (kIsWeb) await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: _correoRegistro, password: _clave.text);
     } on FirebaseAuthException catch (e) {
       setState(() => _error = _mensajeError(e.code));
@@ -175,12 +102,12 @@ class _AccesoState extends State<_Acceso> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Administración')),
+      appBar: AppBar(title: const Text('Registro dominical')),
       body: _Centrado(
         children: [
           const Center(child: ArcoHerradura(alto: 130)),
           const SizedBox(height: 20),
-          const Text('Página privada. Escribe la clave para entrar.', textAlign: TextAlign.center),
+          const Text('Estos datos son privados. Escribe la clave para entrar.', textAlign: TextAlign.center),
           const SizedBox(height: 24),
           TextField(
             controller: _clave,
@@ -202,6 +129,12 @@ class _AccesoState extends State<_Acceso> {
           ],
           const SizedBox(height: 24),
           ElevatedButton(onPressed: _ocupado ? null : _entrar, child: const Text('Entrar')),
+          const SizedBox(height: 16),
+          Text(
+            'Solo hay que escribirla una vez en este navegador. En un ordenador compartido, cierra la sesión al terminar.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Theme.of(context).hintColor),
+          ),
         ],
       ),
     );
@@ -237,15 +170,15 @@ class _ComprobarPermisoState extends State<_ComprobarPermiso> {
         if (snap.connectionState != ConnectionState.done) {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
-        if (snap.data == true) return const AdminScreen();
+        if (snap.data == true) return const RegistroScreen();
         return Scaffold(
-          appBar: AppBar(title: const Text('Administración')),
+          appBar: AppBar(title: const Text('Registro dominical')),
           body: _Centrado(
             children: [
               Text(
                 snap.hasError
                     ? 'No se ha podido comprobar el permiso. ¿Hay conexión a internet?'
-                    : 'Esta cuenta todavía no tiene permiso de administración.',
+                    : 'Esta cuenta todavía no tiene permiso para el registro.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
