@@ -23,7 +23,8 @@ void main() {
     expect(codigoDeFecha(DateTime(2026, 12, 25)), 'nav1');
     expect(codigoDeFecha(DateTime(2026, 12, 24)), null);
     expect(codigoDeFecha(DateTime(2026, 11, 23)), 'san_clemente');
-    // El 23 de noviembre de 2031 es domingo de Adviento
-    expect(codigoDeFecha(DateTime(2031, 11, 23)), startsWith('adv'));
+    // El 23 de noviembre de 2031 es domingo de Adviento: se celebra el santo
+    expect(DateTime(2031, 11, 23).weekday, DateTime.sunday);
+    expect(codigoDeFecha(DateTime(2031, 11, 23)), 'san_clemente');
   });
 }

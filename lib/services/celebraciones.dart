@@ -21,9 +21,10 @@ DateTime _dia(DateTime d) => DateTime(d.year, d.month, d.day);
 /// resto de fiestas está por revisar.
 Map<DateTime, String> celebracionesCercaDe(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
-        // Si cae en domingo, se celebra el domingo
-        DateTime(y, 11, 23): 'san_clemente',
         ...LiturgicalCalendar.domingosAdviento(y),
+        // Las fiestas van detrás: si caen en domingo, se celebra la fiesta (decisión del usuario, 12/12/2026).
+        // Cuando se carguen los domingos de Cuaresma, esos sí mandan sobre los santos.
+        DateTime(y, 11, 23): 'san_clemente',
         DateTime(y, 12, 25): 'nav1',
         DateTime(y, 12, 26): 'nav_esteban',
         DateTime(y, 12, 27): 'nav_juan',
