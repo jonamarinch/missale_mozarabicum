@@ -28,6 +28,13 @@ Map<DateTime, String> _principioDeEnero(int y) => {
       DateTime(y, 1, 6): 'nav4',
     };
 
+/// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
+/// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
+/// domingos corrientes se celebra la fiesta. Con los domingos de Cuaresma habrá que hacer lo mismo.
+DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta)
+    ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
+    : fiesta;
+
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
 /// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
 /// san Juan, los Santos Inocentes, san Clemente, la Anunciación y del 1 al 6 de enero (12/12/2026). El cálculo del
@@ -35,10 +42,8 @@ Map<DateTime, String> _principioDeEnero(int y) => {
 Map<DateTime, String> celebracionesCercaDe(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
         ...LiturgicalCalendar.domingosAdviento(y),
-        // Las fiestas van detrás: si caen en domingo, se celebra la fiesta (decisión del usuario, 12/12/2026).
-        // Cuando se carguen los domingos de Cuaresma, esos sí mandan sobre los santos.
-        DateTime(y, 11, 23): 'san_clemente',
-        DateTime(y, 12, 18): 'san_anunciacion',
+        _trasladada(DateTime(y, 11, 23)): 'san_clemente',
+        _trasladada(DateTime(y, 12, 18)): 'san_anunciacion',
         DateTime(y, 12, 25): 'nav1',
         DateTime(y, 12, 26): 'nav_esteban',
         DateTime(y, 12, 27): 'nav_juan',

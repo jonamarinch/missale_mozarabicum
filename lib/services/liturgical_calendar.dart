@@ -149,7 +149,8 @@ class LiturgicalCalendar {
 
   /// Calcula el primer domingo de Adviento (6 domingos antes de Navidad)
   static DateTime _primerDomingoAdviento(int year, navidad) {
-    final domingoNavidad = navidad.subtract(Duration(days: navidad.weekday % 7));
+    // El último domingo antes de Navidad; si Navidad es domingo, el 18 (antes contaba el mismo 25 como sexto domingo)
+    final domingoNavidad = navidad.subtract(Duration(days: navidad.weekday));
     return domingoNavidad.subtract(const Duration(days: 35));
   }
 }

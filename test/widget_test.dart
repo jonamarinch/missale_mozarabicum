@@ -23,14 +23,16 @@ void main() {
   test('solo se eligen las celebraciones cargadas', () {
     expect(codigoDeFecha(DateTime(2026, 12, 25)), 'nav1');
     expect(codigoDeFecha(DateTime(2026, 12, 18)), 'san_anunciacion');
-    // El 18 de diciembre de 2033 es domingo de Adviento: prevalece la Anunciación
+    // El 18 de diciembre de 2033 es domingo de Adviento: la Anunciación pasa al lunes
     expect(DateTime(2033, 12, 18).weekday, DateTime.sunday);
-    expect(codigoDeFecha(DateTime(2033, 12, 18)), 'san_anunciacion');
+    expect(codigoDeFecha(DateTime(2033, 12, 18)), 'adv6');
+    expect(codigoDeFecha(DateTime(2033, 12, 19)), 'san_anunciacion');
     expect(codigoDeFecha(DateTime(2026, 12, 24)), null);
     expect(codigoDeFecha(DateTime(2026, 11, 23)), 'san_clemente');
-    // El 23 de noviembre de 2031 es domingo de Adviento: se celebra el santo
+    // El 23 de noviembre de 2031 es domingo de Adviento: san Clemente pasa al lunes
     expect(DateTime(2031, 11, 23).weekday, DateTime.sunday);
-    expect(codigoDeFecha(DateTime(2031, 11, 23)), 'san_clemente');
+    expect(codigoDeFecha(DateTime(2031, 11, 23)), 'adv2');
+    expect(codigoDeFecha(DateTime(2031, 11, 24)), 'san_clemente');
   });
 
   test('del 1 al 6 de enero', () {
