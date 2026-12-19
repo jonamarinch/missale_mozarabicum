@@ -7,7 +7,8 @@ import 'package:flutter/services.dart';
 ///
 /// Así abrir una misa no gasta lecturas de Firestore: el plan gratuito permite 50.000 al día y cada
 /// misa son más de 500, de modo que un domingo con mucha gente dejaba de cargar (12/12/2026).
-/// Null si la fiesta no está: entonces se busca en Firestore.
+/// Desde el 19/12/2026 son la reserva: la misa se lee de Firestore (con copia en el navegador) y estos solo
+/// se usan si no hay conexión ni copia. Null si la fiesta no está.
 Future<({Map<String, dynamic> ficha, List<Map<String, dynamic>> textos})?> fiestaIncluida(String codigo) async {
   final String json;
   try {

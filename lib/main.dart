@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 // main.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,12 @@ Future<void> iniciar(Widget inicio) async {
 
   // Configuración de Firebase para Android, iOS y web (lib/firebase_options.dart, generado y fuera de Git)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Copia de los textos en el navegador, compartida entre pestañas (lib/services/textos_misa.dart)
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+    webPersistentTabManager: WebPersistentMultipleTabManager(),
+  );
 
 
   // Inicializar formatos de fecha para todos los idiomas que usas
