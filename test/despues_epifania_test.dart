@@ -35,5 +35,9 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 4, 4)), 'pas2');
     expect(codigoDeFecha(DateTime(2027, 5, 2)), 'pas6');
     expect(colorDeCodigo('pas3'), colorBlanco);
+    expect(codigoDeFecha(DateTime(2027, 5, 6)), 'pas7'); // Ascensión, jueves
+    expect(codigoDeFecha(DateTime(2027, 5, 9)), 'pas8');
+    expect(codigoDeFecha(DateTime(2027, 5, 16)), 'pen1');
+    expect(colorDeCodigo('pen1'), colorMartires);
   });
 }

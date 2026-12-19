@@ -56,6 +56,10 @@ Map<DateTime, String> _cuaresma(int y) => {
 /// Domingos de Pascua (Missale mixtum, págs. 194-249): el de Resurrección y los cinco siguientes
 Map<DateTime, String> _pascua(int y) => {
       for (var n = 1; n <= 6; n++) masDias(pascuaDe(y), 7 * (n - 1)): 'pas$n',
+      // Ascensión (jueves, a los 40 días), el domingo siguiente y Pentecostés (págs. 249-262)
+      masDias(pascuaDe(y), 39): 'pas7',
+      masDias(pascuaDe(y), 42): 'pas8',
+      masDias(pascuaDe(y), 49): 'pen1',
     };
 
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
@@ -101,10 +105,10 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
 /// Código de la celebración de un día; null si no hay ninguna cargada
 String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 
-/// Violeta para el Adviento; dorado para la Navidad; rojo para los mártires; blanco para san Juan,
+/// Violeta para el Adviento; dorado para la Navidad; rojo para los mártires y Pentecostés; blanco para san Juan,
 /// la Anunciación y principios de enero
 Color colorDeCodigo(String codigo) {
-  if (const {'nav_esteban', 'nav_inocentes', 'san_clemente'}.contains(codigo)) return colorMartires;
+  if (const {'nav_esteban', 'nav_inocentes', 'san_clemente', 'pen1'}.contains(codigo)) return colorMartires;
   if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo) || codigo.startsWith('pas')) {
     return colorBlanco;
   }
