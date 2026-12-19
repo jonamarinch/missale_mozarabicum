@@ -53,6 +53,11 @@ Map<DateTime, String> _cuaresma(int y) => {
       for (var n = 1; n <= 5; n++) masDias(pascuaDe(y), -7 * (7 - n)): 'cua$n',
     };
 
+/// Domingos de Pascua (Missale mixtum, págs. 194-249): el de Resurrección y los cinco siguientes
+Map<DateTime, String> _pascua(int y) => {
+      for (var n = 1; n <= 6; n++) masDias(pascuaDe(y), 7 * (n - 1)): 'pas$n',
+    };
+
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
 /// sábado 4 si el 5 es domingo. La Epifanía no se traslada nunca.
@@ -88,6 +93,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         DateTime(y, 12, 28): 'nav_inocentes',
         ..._despuesDeEpifania(y),
         ..._cuaresma(y),
+        ..._pascua(y),
         ..._principioDeEnero(y),
       },
     };
@@ -99,7 +105,9 @@ String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 /// la Anunciación y principios de enero
 Color colorDeCodigo(String codigo) {
   if (const {'nav_esteban', 'nav_inocentes', 'san_clemente'}.contains(codigo)) return colorMartires;
-  if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo)) return colorBlanco;
+  if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo) || codigo.startsWith('pas')) {
+    return colorBlanco;
+  }
   if (codigo == 'nav_ayuno' || codigo.startsWith('cua')) return colorAdviento;
   if (codigo.startsWith('dep') || codigo.startsWith('dpe')) return colorOrdinario;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;

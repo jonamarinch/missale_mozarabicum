@@ -28,4 +28,12 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 3, 21)), isNull);
     expect(colorDeCodigo('cua3'), colorAdviento);
   });
+
+  test('Domingos de Pascua', () {
+    // 2027: Pascua 28 de marzo
+    expect(codigoDeFecha(DateTime(2027, 3, 28)), 'pas1');
+    expect(codigoDeFecha(DateTime(2027, 4, 4)), 'pas2');
+    expect(codigoDeFecha(DateTime(2027, 5, 2)), 'pas6');
+    expect(colorDeCodigo('pas3'), colorBlanco);
+  });
 }
