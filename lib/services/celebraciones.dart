@@ -14,7 +14,38 @@ const Color colorMartires = Color(0xFFB22222);
 /// ayuno de la Epifanía, en morado (decisión del usuario, 12/12/2026)
 const Color colorBlanco = Color(0xFFFFFFFF);
 
+/// Verde: los domingos corrientes (después de la octava de Epifanía y después de Pentecostés)
+const Color colorOrdinario = Color(0xFF3B7A3B);
+
 DateTime _dia(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// Un día más n días de calendario (sin que el cambio de hora lo desplace)
+DateTime masDias(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
+
+/// Domingo de Pascua (cómputo gregoriano)
+DateTime pascuaDe(int y) {
+  final a = y % 19, b = y ~/ 100, c = y % 100, d = b ~/ 4, e = b % 4, f = (b + 8) ~/ 25, g = (b - f + 1) ~/ 3;
+  final h = (19 * a + b - d - g + 15) % 30, i = c ~/ 4, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  final m = (a + 11 * h + 22 * l) ~/ 451;
+  return DateTime(y, (h + l - 7 * m + 114) ~/ 31, ((h + l - 7 * m + 114) % 31) + 1);
+}
+
+/// Domingos después de la octava de Epifanía (Missale mixtum, págs. 64-88): desde el primer domingo después del
+/// 13 de enero, `dep1`, `dep2`…, hasta el domingo antes de Ceniza, que es siempre `dep9` (el misal trae ocho
+/// domingos y el de antes de Ceniza; los años cortos se omiten los últimos).
+Map<DateTime, String> _despuesDeEpifania(int y) {
+  final antesDeCeniza = masDias(pascuaDe(y), -49);
+  final r = <DateTime, String>{antesDeCeniza: 'dep9'};
+  var d = DateTime(y, 1, 14);
+  while (d.weekday != DateTime.sunday) {
+    d = DateTime(y, 1, d.day + 1);
+  }
+  for (var n = 1; n <= 8 && d.isBefore(antesDeCeniza); n++) {
+    r[d] = 'dep$n';
+    d = masDias(d, 7);
+  }
+  return r;
+}
 
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
@@ -48,6 +79,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         DateTime(y, 12, 26): 'nav_esteban',
         DateTime(y, 12, 27): 'nav_juan',
         DateTime(y, 12, 28): 'nav_inocentes',
+        ..._despuesDeEpifania(y),
         ..._principioDeEnero(y),
       },
     };
@@ -61,6 +93,7 @@ Color colorDeCodigo(String codigo) {
   if (const {'nav_esteban', 'nav_inocentes', 'san_clemente'}.contains(codigo)) return colorMartires;
   if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo)) return colorBlanco;
   if (codigo == 'nav_ayuno') return colorAdviento;
+  if (codigo.startsWith('dep') || codigo.startsWith('dpe')) return colorOrdinario;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;
 }
 

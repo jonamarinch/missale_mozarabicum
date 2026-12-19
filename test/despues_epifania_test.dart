@@ -1,0 +1,23 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:missale_mozarabicum/services/celebraciones.dart';
+
+void main() {
+  test('Pascua', () {
+    expect(pascuaDe(2026), DateTime(2026, 4, 5));
+    expect(pascuaDe(2027), DateTime(2027, 3, 28));
+    expect(pascuaDe(2038), DateTime(2038, 4, 25));
+  });
+
+  test('Domingos después de la octava de Epifanía', () {
+    // 2027: Pascua 28 de marzo, Ceniza 10 de febrero; domingo antes de Ceniza, 7 de febrero
+    expect(codigoDeFecha(DateTime(2027, 1, 17)), 'dep1');
+    expect(codigoDeFecha(DateTime(2027, 1, 24)), 'dep2');
+    expect(codigoDeFecha(DateTime(2027, 1, 31)), 'dep3');
+    expect(codigoDeFecha(DateTime(2027, 2, 7)), 'dep9');
+    expect(codigoDeFecha(DateTime(2027, 1, 10)), isNull);
+    // 2038: Pascua 25 de abril; siete domingos y el de antes de Ceniza (7 de marzo)
+    expect(codigoDeFecha(DateTime(2038, 1, 17)), 'dep1');
+    expect(codigoDeFecha(DateTime(2038, 2, 28)), 'dep7');
+    expect(codigoDeFecha(DateTime(2038, 3, 7)), 'dep9');
+  });
+}

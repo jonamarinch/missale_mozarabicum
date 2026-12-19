@@ -4,7 +4,8 @@ import 'package:missale_mozarabicum/services/textos_incluidos.dart';
 /// Fiestas cargadas y revisadas en Firestore. Las demás de Adviento se pueden abrir desde el
 /// calendario, pero la Misa avisa de que aún solo tiene los textos comunes.
 const List<String> fiestasCargadas = ['adv1', 'adv2', 'adv3', 'adv4', 'adv5', 'adv6', 'nav1', 'nav_esteban', 'nav_juan', 'nav_inocentes',
-  'san_clemente', 'san_anunciacion', 'nav2', 'nav3', 'nav_ayuno', 'nav4'];
+  'san_clemente', 'san_anunciacion', 'nav2', 'nav3', 'nav_ayuno', 'nav4',
+  'dep1', 'dep2', 'dep3', 'dep4', 'dep5', 'dep6', 'dep7', 'dep8', 'dep9'];
 
 // Modelo de datos para representar una fiesta litúrgica
 class Fiesta {
