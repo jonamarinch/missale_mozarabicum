@@ -20,4 +20,12 @@ void main() {
     expect(codigoDeFecha(DateTime(2038, 2, 28)), 'dep7');
     expect(codigoDeFecha(DateTime(2038, 3, 7)), 'dep9');
   });
+
+  test('Domingos de Cuaresma', () {
+    // 2027: Pascua 28 de marzo
+    expect(codigoDeFecha(DateTime(2027, 2, 14)), 'cua1');
+    expect(codigoDeFecha(DateTime(2027, 3, 14)), 'cua5');
+    expect(codigoDeFecha(DateTime(2027, 3, 21)), isNull);
+    expect(colorDeCodigo('cua3'), colorAdviento);
+  });
 }

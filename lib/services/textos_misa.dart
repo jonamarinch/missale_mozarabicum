@@ -121,16 +121,19 @@ List<Texto> ordenarConTitulo(Fiesta fiesta, Iterable<Texto> textos) => [
 
 /// Títulos latinos de las cuatro lecturas: Profecía, Salmo, Apóstol y Evangelio. Las Laudes
 /// («LAUDA») no se incluyen; para añadirlas basta con ponerlas aquí.
-// Las sapiencial e histórica, en lugar de la profecía, en el ayuno de la Epifanía
-const titulosLecturas = ['PROFECÍA', 'LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA', 'PSALLENDO', 'APÓSTOL', 'EVANGELIO'];
+// Las sapiencial e histórica, en lugar de la profecía, en el ayuno de la Epifanía; en Cuaresma, la segunda lectura
+// del Antiguo Testamento (LECTIO) y el tracto, que van con la profecía (las preces no son lectura)
+const titulosLecturas = ['PROFECÍA', 'LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA', 'LECTIO', 'TRACTUS', 'PSALLENDO', 'APÓSTOL',
+  'EVANGELIO'];
 
 /// El título de la fiesta y, de cada lectura, desde su título hasta el final de su sección
 List<Texto> soloLecturas(List<Texto> textos) {
-  final inicio = <int, double>{
-    for (final t in textos)
-      if (t.tipo == 5 && t.seccion != null && titulosLecturas.contains(Texto.sinMarcas(t.txt_la).trim()))
-        t.seccion!: t.orden,
-  };
+  final inicio = <int, double>{};
+  for (final t in textos) {
+    if (t.tipo == 5 && t.seccion != null && titulosLecturas.contains(Texto.sinMarcas(t.txt_la).trim())) {
+      inicio.putIfAbsent(t.seccion!, () => t.orden); // el primer título de la sección
+    }
+  }
   return [
     for (final t in textos)
       if (esTituloFiesta(t) || (inicio[t.seccion] != null && t.orden >= inicio[t.seccion]!)) t,

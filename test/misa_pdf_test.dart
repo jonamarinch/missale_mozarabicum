@@ -35,7 +35,8 @@ void main() {
   test('cada fiesta tiene sus cuatro lecturas, en orden y con texto', () {
     for (final f in fiestasCargadas) {
       final l = soloLecturas(_textos(f));
-      expect([for (final t in l) if (t.tipo == 5) Texto.sinMarcas(t.txt_la)], [
+      // En Cuaresma, la segunda lectura y el tracto van tras la profecía, y las preces tras el salmo
+      expect([for (final t in l) if (t.tipo == 5 && !const {'LECTIO', 'TRACTUS', 'PRECES'}.contains(Texto.sinMarcas(t.txt_la))) Texto.sinMarcas(t.txt_la)], [
         // El ayuno de la Epifanía tiene lectura sapiencial e histórica en lugar de profecía
         if (f == 'nav_ayuno') ...['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'] else 'PROFECÍA',
         'PSALLENDO', 'APÓSTOL', 'EVANGELIO',

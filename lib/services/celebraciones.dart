@@ -47,6 +47,12 @@ Map<DateTime, String> _despuesDeEpifania(int y) {
   return r;
 }
 
+/// Domingos de Cuaresma (Missale mixtum, págs. 94-160): del primero, seis semanas antes de Pascua, al quinto,
+/// dos semanas antes (el sexto es el de Ramos).
+Map<DateTime, String> _cuaresma(int y) => {
+      for (var n = 1; n <= 5; n++) masDias(pascuaDe(y), -7 * (7 - n)): 'cua$n',
+    };
+
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
 /// sábado 4 si el 5 es domingo. La Epifanía no se traslada nunca.
@@ -61,8 +67,9 @@ Map<DateTime, String> _principioDeEnero(int y) => {
 
 /// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
 /// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
-/// domingos corrientes se celebra la fiesta. Con los domingos de Cuaresma habrá que hacer lo mismo.
-DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta)
+/// domingos corrientes se celebra la fiesta. Igual en los domingos de Cuaresma.
+DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
+        _cuaresma(fiesta.year).containsKey(fiesta)
     ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
     : fiesta;
 
@@ -80,6 +87,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         DateTime(y, 12, 27): 'nav_juan',
         DateTime(y, 12, 28): 'nav_inocentes',
         ..._despuesDeEpifania(y),
+        ..._cuaresma(y),
         ..._principioDeEnero(y),
       },
     };
@@ -92,7 +100,7 @@ String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 Color colorDeCodigo(String codigo) {
   if (const {'nav_esteban', 'nav_inocentes', 'san_clemente'}.contains(codigo)) return colorMartires;
   if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo)) return colorBlanco;
-  if (codigo == 'nav_ayuno') return colorAdviento;
+  if (codigo == 'nav_ayuno' || codigo.startsWith('cua')) return colorAdviento;
   if (codigo.startsWith('dep') || codigo.startsWith('dpe')) return colorOrdinario;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;
 }
