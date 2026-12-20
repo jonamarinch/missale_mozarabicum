@@ -83,10 +83,11 @@ Map<DateTime, String> _principioDeEnero(int y) => {
 
 /// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
 /// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
-/// domingos corrientes se celebra la fiesta. Igual en los domingos de Cuaresma y en los de Pascua, la Ascensión y
-/// Pentecostés.
+/// domingos corrientes se celebra la fiesta. Igual en el domingo antes de Ceniza, en los de Cuaresma y en los de
+/// Pascua, la Ascensión y Pentecostés.
 DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
         _cuaresma(fiesta.year).containsKey(fiesta) ||
+        fiesta == masDias(pascuaDe(fiesta.year), -49) ||
         _pascua(fiesta.year).containsKey(fiesta)
     ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
     : fiesta;
@@ -98,15 +99,6 @@ DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fie
 Map<DateTime, String> celebracionesCercaDe(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
         ...LiturgicalCalendar.domingosAdviento(y),
-        _trasladada(DateTime(y, 11, 23)): 'san_clemente',
-        // Si San Saturnino pasa al lunes 30, que es San Andrés, pasa un día más
-        (_trasladada(DateTime(y, 11, 29)) == DateTime(y, 11, 30)
-            ? DateTime(y, 12, 1)
-            : _trasladada(DateTime(y, 11, 29))): 'san_saturnino',
-        _trasladada(DateTime(y, 11, 30)): 'san_andres',
-        _trasladada(DateTime(y, 12, 10)): 'san_eulalia',
-        _trasladada(DateTime(y, 12, 21)): 'san_tomas',
-        _trasladada(DateTime(y, 12, 18)): 'san_anunciacion',
         DateTime(y, 12, 25): 'nav1',
         DateTime(y, 12, 26): 'nav_esteban',
         DateTime(y, 12, 27): 'nav_juan',
@@ -119,6 +111,17 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         ..._principioDeEnero(y),
         // Santos del verano y el otoño: van detrás de los domingos después de Pentecostés porque, si caen en
         // domingo corriente, se celebra el santo (decisión del usuario, 12/12/2026)
+        // Santos que el misal manda decir por un común: ceden ante los santos propios (20/12/2026)
+        ..._santosPorComun(y),
+        _trasladada(DateTime(y, 11, 23)): 'san_clemente',
+        // Si San Saturnino pasa al lunes 30, que es San Andrés, pasa un día más
+        (_trasladada(DateTime(y, 11, 29)) == DateTime(y, 11, 30)
+            ? DateTime(y, 12, 1)
+            : _trasladada(DateTime(y, 11, 29))): 'san_saturnino',
+        _trasladada(DateTime(y, 11, 30)): 'san_andres',
+        _trasladada(DateTime(y, 12, 10)): 'san_eulalia',
+        _trasladada(DateTime(y, 12, 21)): 'san_tomas',
+        _trasladada(DateTime(y, 12, 18)): 'san_anunciacion',
         ..._santosDelAno(y),
       },
     };
@@ -232,7 +235,54 @@ Color colorDeCodigo(String codigo) {
     'san_luciano',
     'san_eulalia_barcelona',
     'san_fabian_sebastian',
-    'san_cristobal'
+    'san_cristobal',
+    'san_ciro_juan',
+    'san_tiburcio_valeriano',
+    'san_gordiano_epimaco',
+    'san_nereo_aquileo',
+    'san_victor_corona',
+    'san_marcelino_pedro',
+    'san_primo_feliciano',
+    'san_basilides',
+    'san_vito_modesto',
+    'san_quirico_julita',
+    'san_gervasio_protasio',
+    'san_juan_pablo',
+    'san_proceso_martiniano',
+    'san_siete_hermanos',
+    'san_nazario_celso',
+    'san_abdon_senen',
+    'san_macabeos',
+    'san_ciriaco_largo',
+    'san_felix_adaucto',
+    'san_vicente_leto',
+    'san_mauricio',
+    'san_cuatro_coronados',
+    'san_clementino_teodoro',
+    'san_vital_agricola',
+    'san_felix_pincis',
+    'san_valentin',
+    'san_eduardo',
+    'san_victor_braga',
+    'san_jorge',
+    'san_cleto',
+    'san_vital',
+    'san_pedro_martir',
+    'san_quiriaco',
+    'san_agapito',
+    'san_rufo',
+    'san_antonino',
+    'san_marcelo',
+    'san_nicomedes',
+    'san_teodoro',
+    'san_prisca',
+    'san_dorotea',
+    'san_apolonia',
+    'san_potenciana',
+    'san_margarita',
+    'san_eufemia',
+    'san_catalina',
+    'san_barbara'
   }.contains(codigo)) {
     return colorMartires;
   }
@@ -274,3 +324,111 @@ Color colorDeFecha(DateTime d) => colorDeCodigo(codigoDeFecha(d) ?? '');
 int diasHasta(DateTime desde, DateTime hasta) => DateTime.utc(hasta.year, hasta.month, hasta.day)
     .difference(DateTime.utc(desde.year, desde.month, desde.day))
     .inDays;
+
+/// Santos que el misal manda decir enteros por un común («Omnia dicantur unius Confessoris…»), generados con
+/// src/misal1755/santos_por_comun.py (20/12/2026). Se trasladan como los demás santos y ceden ante los propios; en
+/// Semana Santa y en la semana de Pascua no se celebran.
+Map<DateTime, String> _santosPorComun(int y) {
+  final corpus = masDias(pascuaDe(y), 60);
+  final ramos = masDias(pascuaDe(y), -7);
+  final finPascua = masDias(pascuaDe(y), 7);
+  DateTime dia(int m, int d) {
+    final f = _trasladada(DateTime(y, m, d));
+    return f == corpus ? DateTime(f.year, f.month, f.day + 1) : f;
+  }
+
+  final santos = <DateTime, String>{
+    dia(1, 15): 'san_pablo_ermitano',
+    dia(1, 17): 'san_antonio_abad',
+    dia(1, 27): 'san_juan_crisostomo',
+    dia(3, 7): 'san_tomas_aquino',
+    dia(3, 12): 'san_gregorio_magno',
+    dia(3, 13): 'san_leandro',
+    dia(3, 17): 'san_patricio',
+    dia(3, 19): 'san_jose',
+    dia(3, 20): 'san_cutberto',
+    dia(3, 21): 'san_benito',
+    dia(4, 4): 'san_isidoro',
+    dia(4, 16): 'san_fructuoso_braga',
+    dia(5, 2): 'san_atanasio',
+    dia(5, 9): 'san_gregorio_nacianceno',
+    dia(5, 26): 'san_agustin_canterbury',
+    dia(5, 28): 'san_german_paris',
+    dia(6, 13): 'san_antonio_padua',
+    dia(6, 14): 'san_basilio',
+    dia(6, 28): 'san_leon_papa',
+    dia(6, 30): 'san_marcial',
+    dia(7, 17): 'san_alejo',
+    dia(7, 31): 'san_german_auxerre',
+    dia(8, 2): 'san_pedro_osma',
+    dia(8, 4): 'san_domingo',
+    dia(8, 14): 'san_eusebio_presbitero',
+    dia(8, 20): 'san_bernardo',
+    dia(8, 28): 'san_agustin',
+    dia(9, 30): 'san_jeronimo',
+    dia(10, 4): 'san_francisco',
+    dia(10, 18): 'san_lucas',
+    dia(10, 25): 'san_frutos',
+    dia(11, 12): 'san_millan',
+    dia(11, 13): 'san_bricio',
+    dia(12, 1): 'san_eloy',
+    dia(12, 6): 'san_nicolas',
+    dia(1, 31): 'san_ciro_juan',
+    dia(4, 14): 'san_tiburcio_valeriano',
+    dia(5, 10): 'san_gordiano_epimaco',
+    dia(5, 12): 'san_nereo_aquileo',
+    dia(5, 14): 'san_victor_corona',
+    dia(6, 2): 'san_marcelino_pedro',
+    dia(6, 9): 'san_primo_feliciano',
+    dia(6, 12): 'san_basilides',
+    dia(6, 15): 'san_vito_modesto',
+    dia(6, 16): 'san_quirico_julita',
+    dia(6, 19): 'san_gervasio_protasio',
+    dia(6, 26): 'san_juan_pablo',
+    dia(7, 2): 'san_proceso_martiniano',
+    dia(7, 10): 'san_siete_hermanos',
+    dia(7, 28): 'san_nazario_celso',
+    dia(7, 30): 'san_abdon_senen',
+    dia(8, 1): 'san_macabeos',
+    dia(8, 8): 'san_ciriaco_largo',
+    dia(8, 30): 'san_felix_adaucto',
+    dia(9, 1): 'san_vicente_leto',
+    dia(9, 22): 'san_mauricio',
+    dia(11, 8): 'san_cuatro_coronados',
+    dia(11, 14): 'san_clementino_teodoro',
+    dia(11, 27): 'san_vital_agricola',
+    dia(1, 14): 'san_felix_pincis',
+    dia(2, 14): 'san_valentin',
+    dia(3, 18): 'san_eduardo',
+    dia(4, 12): 'san_victor_braga',
+    dia(4, 23): 'san_jorge',
+    dia(4, 26): 'san_cleto',
+    dia(4, 28): 'san_vital',
+    dia(4, 29): 'san_pedro_martir',
+    dia(5, 4): 'san_quiriaco',
+    dia(8, 18): 'san_agapito',
+    dia(8, 27): 'san_rufo',
+    dia(9, 2): 'san_antonino',
+    dia(9, 4): 'san_marcelo',
+    dia(9, 15): 'san_nicomedes',
+    dia(11, 9): 'san_teodoro',
+    dia(1, 18): 'san_prisca',
+    dia(1, 30): 'san_batilde',
+    dia(2, 6): 'san_dorotea',
+    dia(2, 9): 'san_apolonia',
+    dia(4, 2): 'san_teodosia',
+    dia(5, 7): 'san_domitila',
+    dia(5, 19): 'san_potenciana',
+    dia(6, 20): 'san_florentina',
+    dia(7, 18): 'san_marina',
+    dia(7, 20): 'san_margarita',
+    dia(7, 21): 'san_praxedes',
+    dia(8, 12): 'san_clara',
+    dia(9, 5): 'san_obdulia',
+    dia(9, 16): 'san_eufemia',
+    dia(11, 25): 'san_catalina',
+    dia(12, 4): 'san_barbara',
+  };
+  santos.removeWhere((f, _) => !f.isBefore(ramos) && f.isBefore(finPascua));
+  return santos;
+}

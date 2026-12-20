@@ -16,8 +16,14 @@ void main() {
     expect(tras(2026, 12, 30), (fecha: DateTime(2027, 1, 1), codigo: 'nav2'));
     expect(tras(2027, 1, 7), (fecha: DateTime(2027, 1, 7), codigo: 'san_julian_basilisa'));
     expect(tras(2027, 1, 8), (fecha: DateTime(2027, 1, 8), codigo: 'san_luciano'));
-    expect(tras(2027, 1, 9), (fecha: DateTime(2027, 1, 17), codigo: 'dep1'));
-    expect(tras(2027, 2, 8), (fecha: DateTime(2027, 2, 12), codigo: 'san_eulalia_barcelona'));
+    expect(tras(2027, 1, 9), (fecha: DateTime(2027, 1, 14), codigo: 'san_felix_pincis'));
+    expect(tras(2027, 1, 16), (fecha: DateTime(2027, 1, 17), codigo: 'san_antonio_abad'));
+    expect(tras(2027, 1, 18), (fecha: DateTime(2027, 1, 18), codigo: 'san_prisca'));
+    expect(tras(2027, 1, 19), (fecha: DateTime(2027, 1, 20), codigo: 'san_fabian_sebastian'));
+    expect(tras(2027, 2, 8), (fecha: DateTime(2027, 2, 9), codigo: 'san_apolonia'));
+    expect(tras(2027, 2, 10), (fecha: DateTime(2027, 2, 12), codigo: 'san_eulalia_barcelona'));
+    expect(tras(2027, 2, 14).codigo, 'cua1');
+    expect(tras(2027, 2, 15), (fecha: DateTime(2027, 2, 15), codigo: 'san_valentin'));
     expect(tras(2027, 2, 13), (fecha: DateTime(2027, 2, 14), codigo: 'cua1'));
   });
 
