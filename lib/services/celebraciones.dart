@@ -115,8 +115,24 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         ..._pascua(y),
         ..._despuesDePentecostes(y),
         ..._principioDeEnero(y),
+        // Santos del verano y el otoño: van detrás de los domingos después de Pentecostés porque, si caen en
+        // domingo corriente, se celebra el santo (decisión del usuario, 12/12/2026)
+        ..._santosDelAno(y),
       },
     };
+
+/// Santos con fecha fija fuera de Adviento y Navidad (Missale mixtum, santoral). Si uno cae el día del Corpus
+/// Christi, pasa al día siguiente.
+Map<DateTime, String> _santosDelAno(int y) {
+  final corpus = masDias(pascuaDe(y), 60);
+  DateTime dia(int m, int d) => DateTime(y, m, d) == corpus ? DateTime(y, m, d + 1) : DateTime(y, m, d);
+  return {
+    dia(6, 24): 'san_juan_bautista',
+    dia(6, 29): 'san_pedro_pablo',
+    dia(8, 15): 'san_asuncion',
+    dia(11, 1): 'san_todos_santos',
+  };
+}
 
 /// Código de la celebración de un día; null si no hay ninguna cargada
 String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
@@ -133,11 +149,22 @@ Color colorDeCodigo(String codigo) {
     'san_andres',
     'san_eulalia',
     'san_tomas',
-    'nav_santiago'
+    'nav_santiago',
+    'san_pedro_pablo'
   }.contains(codigo)) {
     return colorMartires;
   }
-  if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4', 'dpe_cc'}.contains(codigo) ||
+  if (const {
+        'nav_juan',
+        'san_anunciacion',
+        'nav2',
+        'nav3',
+        'nav4',
+        'dpe_cc',
+        'san_juan_bautista',
+        'san_asuncion',
+        'san_todos_santos'
+      }.contains(codigo) ||
       codigo.startsWith('pas')) {
     return colorBlanco;
   }

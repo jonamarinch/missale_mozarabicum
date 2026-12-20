@@ -62,4 +62,17 @@ void main() {
     expect(codigoDeFecha(DateTime(2026, 12, 1)), 'san_saturnino');
     expect(colorDeCodigo('san_tomas'), colorMartires);
   });
+
+  test('Grandes santos del año', () {
+    expect(codigoDeFecha(DateTime(2027, 6, 24)), 'san_juan_bautista');
+    expect(codigoDeFecha(DateTime(2027, 8, 15)), 'san_asuncion');
+    expect(codigoDeFecha(DateTime(2027, 11, 1)), 'san_todos_santos');
+    // En 2025 el 29 de junio es domingo (3.º después de Pentecostés): se celebra el santo
+    expect(codigoDeFecha(DateTime(2025, 6, 29)), 'san_pedro_pablo');
+    // En 2038 el Corpus cae el 24 de junio: San Juan Bautista pasa al 25
+    expect(codigoDeFecha(DateTime(2038, 6, 24)), 'dpe_cc');
+    expect(codigoDeFecha(DateTime(2038, 6, 25)), 'san_juan_bautista');
+    expect(colorDeCodigo('san_pedro_pablo'), colorMartires);
+    expect(colorDeCodigo('san_asuncion'), colorBlanco);
+  });
 }

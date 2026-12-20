@@ -3,29 +3,85 @@ import 'package:missale_mozarabicum/services/textos_incluidos.dart';
 
 /// Fiestas cargadas y revisadas en Firestore. Las demás de Adviento se pueden abrir desde el
 /// calendario, pero la Misa avisa de que aún solo tiene los textos comunes.
-const List<String> fiestasCargadas = ['adv1', 'adv2', 'adv3', 'adv4', 'adv5', 'adv6', 'nav1', 'nav_esteban', 'nav_juan', 'nav_inocentes',
-  'san_clemente', 'san_anunciacion', 'nav2', 'nav3', 'nav_ayuno', 'nav4',
-  'dep1', 'dep2', 'dep3', 'dep4', 'dep5', 'dep6', 'dep7', 'dep8', 'dep9',
-  'cua1', 'cua2', 'cua3', 'cua4', 'cua5',
-  'pas1', 'pas2', 'pas3', 'pas4', 'pas5', 'pas6',
-  'pas7', 'pas8', 'pen1',
-  'dpe1', 'dpe2', 'dpe3', 'dpe4', 'dpe5', 'dpe6', 'dpe7', 'dpe_cc',
-  'san_saturnino', 'san_andres', 'san_eulalia', 'san_tomas', 'nav_santiago'];
+const List<String> fiestasCargadas = [
+  'adv1',
+  'adv2',
+  'adv3',
+  'adv4',
+  'adv5',
+  'adv6',
+  'nav1',
+  'nav_esteban',
+  'nav_juan',
+  'nav_inocentes',
+  'san_clemente',
+  'san_anunciacion',
+  'nav2',
+  'nav3',
+  'nav_ayuno',
+  'nav4',
+  'dep1',
+  'dep2',
+  'dep3',
+  'dep4',
+  'dep5',
+  'dep6',
+  'dep7',
+  'dep8',
+  'dep9',
+  'cua1',
+  'cua2',
+  'cua3',
+  'cua4',
+  'cua5',
+  'pas1',
+  'pas2',
+  'pas3',
+  'pas4',
+  'pas5',
+  'pas6',
+  'pas7',
+  'pas8',
+  'pen1',
+  'dpe1',
+  'dpe2',
+  'dpe3',
+  'dpe4',
+  'dpe5',
+  'dpe6',
+  'dpe7',
+  'dpe_cc',
+  'san_saturnino',
+  'san_andres',
+  'san_eulalia',
+  'san_tomas',
+  'nav_santiago',
+  'san_juan_bautista',
+  'san_pedro_pablo',
+  'san_asuncion',
+  'san_todos_santos'
+];
 
 // Modelo de datos para representar una fiesta litúrgica
 class Fiesta {
   /// Código identificador único de la fiesta (ej: 'cua1', 'pas3', etc.)
   final String codigo;
+
   /// Nombre de la fiesta en español
   final String nombre_es;
+
   /// Nombre de la fiesta en inglés
   final String nombre_en;
+
   /// Nombre de la fiesta en latín
   final String nombre_la;
+
   /// Tiempo litúrgico al que pertenece (ej: 'cua', 'adv')
   final String tiempo;
+
   /// Misa diaria: no lleva la preparación antes de la misa (aún no hay ninguna cargada)
   final bool diaria;
+
   /// Constructor de la clase Fiesta
   Fiesta({
     required this.codigo,
@@ -35,6 +91,7 @@ class Fiesta {
     required this.tiempo,
     this.diaria = false,
   });
+
   /// Método para obtener el nombre según el idioma
   String getNombreForLanguage(String languageCode) {
     switch (languageCode) {
@@ -48,6 +105,7 @@ class Fiesta {
         return nombre_es; // Por defecto español
     }
   }
+
   /// Fábrica para crear una Fiesta a partir de un documento de Firestore
   factory Fiesta.fromFirestore(String id, Map<String, dynamic> data) {
     return Fiesta(
@@ -59,15 +117,17 @@ class Fiesta {
       diaria: data['diaria'] == true,
     );
   }
+
   /// Convierte el objeto Fiesta en un mapa JSON (para guardar en caché)
   Map<String, dynamic> toJson() => {
-    'codigo': codigo,
-    'nombre_es': nombre_es,
-    'nombre_en': nombre_en,
-    'nombre_la': nombre_la,
-    'tiempo': tiempo,
-    'diaria': diaria,
-  };
+        'codigo': codigo,
+        'nombre_es': nombre_es,
+        'nombre_en': nombre_en,
+        'nombre_la': nombre_la,
+        'tiempo': tiempo,
+        'diaria': diaria,
+      };
+
   /// Crea una Fiesta a partir de un mapa JSON (al leer de caché local)
   factory Fiesta.fromJson(Map<String, dynamic> json) {
     return Fiesta(
