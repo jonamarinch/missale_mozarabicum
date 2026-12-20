@@ -40,4 +40,26 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 5, 16)), 'pen1');
     expect(colorDeCodigo('pen1'), colorMartires);
   });
+
+  test('Domingos después de Pentecostés y Corpus Christi (2027: Pentecostés el 16 de mayo)', () {
+    expect(codigoDeFecha(DateTime(2027, 5, 23)), 'dpe1');
+    expect(codigoDeFecha(DateTime(2027, 5, 27)), 'dpe_cc'); // jueves
+    expect(codigoDeFecha(DateTime(2027, 5, 30)), 'dpe2');
+    expect(codigoDeFecha(DateTime(2027, 7, 4)), 'dpe7');
+    expect(codigoDeFecha(DateTime(2027, 7, 11)), isNull);
+    expect(colorDeCodigo('dpe3'), colorOrdinario);
+    expect(colorDeCodigo('dpe_cc'), colorBlanco);
+  });
+
+  test('Santos de Adviento y Navidad del Missale mixtum', () {
+    expect(codigoDeFecha(DateTime(2027, 11, 29)), 'san_saturnino'); // lunes
+    expect(codigoDeFecha(DateTime(2027, 11, 30)), 'san_andres');
+    expect(codigoDeFecha(DateTime(2027, 12, 10)), 'san_eulalia');
+    expect(codigoDeFecha(DateTime(2027, 12, 21)), 'san_tomas');
+    expect(codigoDeFecha(DateTime(2027, 12, 29)), 'nav_santiago');
+    // En 2026 el 29 de noviembre es domingo de Adviento: San Saturnino pasa al 1 de diciembre (el 30 es San Andrés)
+    expect(codigoDeFecha(DateTime(2026, 11, 30)), 'san_andres');
+    expect(codigoDeFecha(DateTime(2026, 12, 1)), 'san_saturnino');
+    expect(colorDeCodigo('san_tomas'), colorMartires);
+  });
 }

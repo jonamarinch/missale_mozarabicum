@@ -7,11 +7,13 @@ void main() {
     ({DateTime fecha, String codigo}) tras(int a, int m, int d) => proximaCelebracion(DateTime(a, m, d, 18, 30));
     expect(tras(2026, 12, 12), (fecha: DateTime(2026, 12, 13), codigo: 'adv5'));
     expect(tras(2026, 12, 13).codigo, 'adv5'); // el mismo día, también por la tarde
-    expect(tras(2026, 12, 21).codigo, 'nav1');
+    expect(tras(2026, 12, 21).codigo, 'san_tomas');
+    expect(tras(2026, 12, 22).codigo, 'nav1');
     expect(tras(2026, 12, 26).codigo, 'nav_esteban');
     expect(tras(2026, 12, 27).codigo, 'nav_juan');
     expect(tras(2026, 12, 28).codigo, 'nav_inocentes');
-    expect(tras(2026, 12, 29), (fecha: DateTime(2027, 1, 1), codigo: 'nav2'));
+    expect(tras(2026, 12, 29).codigo, 'nav_santiago');
+    expect(tras(2026, 12, 30), (fecha: DateTime(2027, 1, 1), codigo: 'nav2'));
     expect(tras(2027, 1, 7), (fecha: DateTime(2027, 1, 17), codigo: 'dep1'));
     expect(tras(2027, 2, 8), (fecha: DateTime(2027, 2, 14), codigo: 'cua1'));
   });

@@ -62,6 +62,13 @@ Map<DateTime, String> _pascua(int y) => {
       masDias(pascuaDe(y), 49): 'pen1',
     };
 
+/// Domingos después de Pentecostés (Missale mixtum, págs. 262-280): del primero al séptimo, y el Corpus Christi
+/// (jueves después de la Santísima Trinidad, a los 60 días de Pascua)
+Map<DateTime, String> _despuesDePentecostes(int y) => {
+      for (var n = 1; n <= 7; n++) masDias(pascuaDe(y), 49 + 7 * n): 'dpe$n',
+      masDias(pascuaDe(y), 60): 'dpe_cc',
+    };
+
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
 /// sábado 4 si el 5 es domingo. La Epifanía no se traslada nunca.
@@ -77,10 +84,10 @@ Map<DateTime, String> _principioDeEnero(int y) => {
 /// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
 /// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
 /// domingos corrientes se celebra la fiesta. Igual en los domingos de Cuaresma.
-DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
-        _cuaresma(fiesta.year).containsKey(fiesta)
-    ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
-    : fiesta;
+DateTime _trasladada(DateTime fiesta) =>
+    LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) || _cuaresma(fiesta.year).containsKey(fiesta)
+        ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
+        : fiesta;
 
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
 /// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
@@ -90,14 +97,23 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
       for (final y in [year - 1, year, year + 1]) ...{
         ...LiturgicalCalendar.domingosAdviento(y),
         _trasladada(DateTime(y, 11, 23)): 'san_clemente',
+        // Si San Saturnino pasa al lunes 30, que es San Andrés, pasa un día más
+        (_trasladada(DateTime(y, 11, 29)) == DateTime(y, 11, 30)
+            ? DateTime(y, 12, 1)
+            : _trasladada(DateTime(y, 11, 29))): 'san_saturnino',
+        _trasladada(DateTime(y, 11, 30)): 'san_andres',
+        _trasladada(DateTime(y, 12, 10)): 'san_eulalia',
+        _trasladada(DateTime(y, 12, 21)): 'san_tomas',
         _trasladada(DateTime(y, 12, 18)): 'san_anunciacion',
         DateTime(y, 12, 25): 'nav1',
         DateTime(y, 12, 26): 'nav_esteban',
         DateTime(y, 12, 27): 'nav_juan',
         DateTime(y, 12, 28): 'nav_inocentes',
+        DateTime(y, 12, 29): 'nav_santiago',
         ..._despuesDeEpifania(y),
         ..._cuaresma(y),
         ..._pascua(y),
+        ..._despuesDePentecostes(y),
         ..._principioDeEnero(y),
       },
     };
@@ -108,8 +124,21 @@ String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 /// Violeta para el Adviento; dorado para la Navidad; rojo para los mártires y Pentecostés; blanco para san Juan,
 /// la Anunciación y principios de enero
 Color colorDeCodigo(String codigo) {
-  if (const {'nav_esteban', 'nav_inocentes', 'san_clemente', 'pen1'}.contains(codigo)) return colorMartires;
-  if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4'}.contains(codigo) || codigo.startsWith('pas')) {
+  if (const {
+    'nav_esteban',
+    'nav_inocentes',
+    'san_clemente',
+    'pen1',
+    'san_saturnino',
+    'san_andres',
+    'san_eulalia',
+    'san_tomas',
+    'nav_santiago'
+  }.contains(codigo)) {
+    return colorMartires;
+  }
+  if (const {'nav_juan', 'san_anunciacion', 'nav2', 'nav3', 'nav4', 'dpe_cc'}.contains(codigo) ||
+      codigo.startsWith('pas')) {
     return colorBlanco;
   }
   if (codigo == 'nav_ayuno' || codigo.startsWith('cua')) return colorAdviento;
@@ -128,5 +157,6 @@ Color colorDeFecha(DateTime d) => colorDeCodigo(codigoDeFecha(d) ?? '');
 }
 
 /// Días de calendario entre dos fechas (sin que el cambio de hora descuente uno)
-int diasHasta(DateTime desde, DateTime hasta) =>
-    DateTime.utc(hasta.year, hasta.month, hasta.day).difference(DateTime.utc(desde.year, desde.month, desde.day)).inDays;
+int diasHasta(DateTime desde, DateTime hasta) => DateTime.utc(hasta.year, hasta.month, hasta.day)
+    .difference(DateTime.utc(desde.year, desde.month, desde.day))
+    .inDays;

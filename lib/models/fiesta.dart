@@ -8,7 +8,9 @@ const List<String> fiestasCargadas = ['adv1', 'adv2', 'adv3', 'adv4', 'adv5', 'a
   'dep1', 'dep2', 'dep3', 'dep4', 'dep5', 'dep6', 'dep7', 'dep8', 'dep9',
   'cua1', 'cua2', 'cua3', 'cua4', 'cua5',
   'pas1', 'pas2', 'pas3', 'pas4', 'pas5', 'pas6',
-  'pas7', 'pas8', 'pen1'];
+  'pas7', 'pas8', 'pen1',
+  'dpe1', 'dpe2', 'dpe3', 'dpe4', 'dpe5', 'dpe6', 'dpe7', 'dpe_cc',
+  'san_saturnino', 'san_andres', 'san_eulalia', 'san_tomas', 'nav_santiago'];
 
 // Modelo de datos para representar una fiesta litúrgica
 class Fiesta {
