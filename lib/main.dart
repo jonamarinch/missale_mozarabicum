@@ -24,7 +24,6 @@ Future<void> iniciar(Widget inicio) async {
     webPersistentTabManager: WebPersistentMultipleTabManager(),
   );
 
-
   // Inicializar formatos de fecha para todos los idiomas que usas
   await Future.wait([
     initializeDateFormatting('es_ES'),

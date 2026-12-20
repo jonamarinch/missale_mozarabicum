@@ -106,8 +106,8 @@ class _CruzCentro extends StatelessWidget {
   const _CruzCentro();
 
   @override
-  Widget build(BuildContext context) => const FittedBox(
-      child: Text('✠', style: TextStyle(fontSize: 46, color: Color(0xFFC0392B))));
+  Widget build(BuildContext context) =>
+      const FittedBox(child: Text('✠', style: TextStyle(fontSize: 46, color: Color(0xFFC0392B))));
 }
 
 /// Fondo de cada serie: el color de lo que se contempla
@@ -158,8 +158,7 @@ class _Serie extends StatelessWidget {
                           Text('Recomendado para hoy', style: _cardo.copyWith(fontSize: 15, color: letra)),
                         ]),
                       ),
-                    Text(serie.nombre,
-                        style: _cardo.copyWith(fontSize: 21, fontWeight: FontWeight.w700, color: letra)),
+                    Text(serie.nombre, style: _cardo.copyWith(fontSize: 21, fontWeight: FontWeight.w700, color: letra)),
                     const SizedBox(height: 4),
                     Text(
                       serie.misterios.map((m) => m.titulo).join(' · '),
@@ -189,7 +188,9 @@ class _Seguir extends StatelessWidget {
     final paso = pasosDe(marca.serie)[marca.paso];
     final donde = paso.numero != null
         ? '${paso.parte}, ${paso.numero} de ${paso.de}'
-        : paso.parte == paso.titulo ? paso.titulo : '${paso.parte}, ${paso.titulo}';
+        : paso.parte == paso.titulo
+            ? paso.titulo
+            : '${paso.parte}, ${paso.titulo}';
     return OutlinedButton.icon(
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

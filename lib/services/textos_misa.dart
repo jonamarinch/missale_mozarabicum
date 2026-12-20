@@ -16,8 +16,10 @@ enum ParteMisa { preparacion, palabra, fieles }
 const _inicioFieles = 'INCIPIT MISSA FIDELIUM';
 
 /// Partes que tiene una misa: las diarias no llevan preparación
-List<ParteMisa> partesDe(Fiesta fiesta) =>
-    [for (final p in ParteMisa.values) if (p != ParteMisa.preparacion || !fiesta.diaria) p];
+List<ParteMisa> partesDe(Fiesta fiesta) => [
+      for (final p in ParteMisa.values)
+        if (p != ParteMisa.preparacion || !fiesta.diaria) p
+    ];
 
 /// El título de la fiesta y los textos de una parte. Entre las tres está la misa entera.
 List<Texto> textosDeParte(List<Texto> textos, ParteMisa parte) {
@@ -30,7 +32,10 @@ List<Texto> textosDeParte(List<Texto> textos, ParteMisa parte) {
       : corte != null && t.orden >= corte
           ? ParteMisa.fieles
           : ParteMisa.palabra;
-  return [for (final t in textos) if (esTituloFiesta(t) || parteDe(t) == parte) t];
+  return [
+    for (final t in textos)
+      if (esTituloFiesta(t) || parteDe(t) == parte) t
+  ];
 }
 
 /// Textos ya leídos en esta visita: al pasar de una parte a otra no se vuelven a pedir
@@ -78,7 +83,8 @@ Future<List<Map<String, dynamic>>?> _deFirestore(Fiesta fiesta) async {
   final String? version;
   final int? numero;
   try {
-    final ficha = (await db.collection('fiestas').doc(fiesta.codigo).get(const GetOptions(source: Source.server))).data();
+    final ficha =
+        (await db.collection('fiestas').doc(fiesta.codigo).get(const GetOptions(source: Source.server))).data();
     version = ficha?['version_textos'] as String?;
     numero = (ficha?['num_textos'] as num?)?.toInt();
   } catch (_) {
@@ -123,8 +129,16 @@ List<Texto> ordenarConTitulo(Fiesta fiesta, Iterable<Texto> textos) => [
 /// («LAUDA») no se incluyen; para añadirlas basta con ponerlas aquí.
 // Las sapiencial e histórica, en lugar de la profecía, en el ayuno de la Epifanía; en Cuaresma, la segunda lectura
 // del Antiguo Testamento (LECTIO) y el tracto, que van con la profecía (las preces no son lectura)
-const titulosLecturas = ['PROFECÍA', 'LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA', 'LECTIO', 'TRACTUS', 'PSALLENDO', 'APÓSTOL',
-  'EVANGELIO'];
+const titulosLecturas = [
+  'PROFECÍA',
+  'LECTIO SAPIENTIALIS',
+  'LECTURA HISTÓRICA',
+  'LECTIO',
+  'TRACTUS',
+  'PSALLENDO',
+  'APÓSTOL',
+  'EVANGELIO'
+];
 
 /// El título de la fiesta y, de cada lectura, desde su título hasta el final de su sección
 List<Texto> soloLecturas(List<Texto> textos) {
@@ -141,7 +155,10 @@ List<Texto> soloLecturas(List<Texto> textos) {
 }
 
 /// Los textos propios de la fiesta o de su tiempo (violeta en el Word)
-List<Texto> soloPropios(List<Texto> textos) => [for (final t in textos) if (!t.ordinario) t];
+List<Texto> soloPropios(List<Texto> textos) => [
+      for (final t in textos)
+        if (!t.ordinario) t
+    ];
 
 /// El título de la fiesta lo añade la app: no tiene edición
 bool esTituloFiesta(Texto t) => t.tipo == 8 && t.ediciones.isEmpty;

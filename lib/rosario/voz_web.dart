@@ -31,7 +31,8 @@ class _Grabaciones implements Locutor {
       _audio.src = _silencio;
       // El silencio puede cortarse al poner la primera grabación: no importa
       unawaited(_audio.play().toDart.then((_) {}, onError: (_) {}));
-      _indice ??= Map<String, String>.from(jsonDecode(await rootBundle.loadString('assets/rosario/indice.json')) as Map);
+      _indice ??=
+          Map<String, String>.from(jsonDecode(await rootBundle.loadString('assets/rosario/indice.json')) as Map);
       return true;
     } catch (_) {
       return false;

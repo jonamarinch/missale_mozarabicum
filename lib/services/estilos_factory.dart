@@ -7,11 +7,11 @@ import 'package:missale_mozarabicum/services/tipo_texto_style.dart';
 
 /// Construye los estilos de texto de la app adaptándose al tema actual
 AppTextStyles buildAppTextStyles(
-    TextTheme base, {
-      bool isDarkMode = false,
-      bool useSystemFont = false,
-      double textScale = 1.0,
-    }) {
+  TextTheme base, {
+  bool isDarkMode = false,
+  bool useSystemFont = false,
+  double textScale = 1.0,
+}) {
   // Función para aplicar fuente según configuración
   TextStyle f(TextStyle s) {
     if (useSystemFont) {
@@ -97,10 +97,10 @@ AppTextStyles buildAppTextStyles(
 /// Provider que construye los estilos con la configuración actual
 /// Debe ser usado en lugar de buildAppTextStylesAuto
 AppTextStyles buildAppTextStylesWithSettings(
-    BuildContext context, {
-      required bool useSystemFont,
-      required double textScale,
-    }) {
+  BuildContext context, {
+  required bool useSystemFont,
+  required double textScale,
+}) {
   final brightness = Theme.of(context).brightness;
   final textTheme = Theme.of(context).textTheme;
   return buildAppTextStyles(

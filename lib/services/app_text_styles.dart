@@ -11,14 +11,13 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
   TipoTextoStyle byTipo(TipoTexto tipo) => estilos[tipo]!;
 
   @override
-  AppTextStyles copyWith({Map<TipoTexto, TipoTextoStyle>? estilos}) =>
-      AppTextStyles(estilos ?? this.estilos);
+  AppTextStyles copyWith({Map<TipoTexto, TipoTextoStyle>? estilos}) => AppTextStyles(estilos ?? this.estilos);
 
   @override
   ThemeExtension<AppTextStyles> lerp(
-      covariant ThemeExtension<AppTextStyles>? other,
-      double t,
-      ) {
+    covariant ThemeExtension<AppTextStyles>? other,
+    double t,
+  ) {
     if (other is! AppTextStyles) return this;
     return this; // no interpolamos estilos
   }

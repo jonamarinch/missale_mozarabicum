@@ -51,23 +51,22 @@ class AppSettings {
   }
 
   Map<String, dynamic> toMap() => {
-    'locale': {
-      'languageCode': locale.languageCode,
-      'countryCode': locale.countryCode,
-    },
-    'themeMode': themeMode.index,
-    'textScale': textScale,
-    'useSystemFont': useSystemFont,
-    'edicion': edicion,
-  };
+        'locale': {
+          'languageCode': locale.languageCode,
+          'countryCode': locale.countryCode,
+        },
+        'themeMode': themeMode.index,
+        'textScale': textScale,
+        'useSystemFont': useSystemFont,
+        'edicion': edicion,
+      };
 
   factory AppSettings.fromMap(Map<String, dynamic>? map) {
     if (map == null) return const AppSettings();
     final loc = (map['locale'] as Map?)?.cast<String, dynamic>();
     return AppSettings(
       locale: _idiomaDisponible(loc?['languageCode'] as String?, loc?['countryCode'] as String?),
-      themeMode: ThemeMode
-          .values[(map['themeMode'] as num?)?.toInt() ?? ThemeMode.system.index],
+      themeMode: ThemeMode.values[(map['themeMode'] as num?)?.toInt() ?? ThemeMode.system.index],
       textScale: escalaTextoValida((map['textScale'] as num?)?.toDouble() ?? 1.0),
       useSystemFont: map['useSystemFont'] as bool? ?? true,
       edicion: map['edicion'] == edicionOriginal ? edicionOriginal : edicionIcae,
@@ -76,16 +75,13 @@ class AppSettings {
 
   String toJson() => jsonEncode(toMap());
   factory AppSettings.fromJson(String? source) =>
-      AppSettings.fromMap(source == null
-          ? null
-          : jsonDecode(source) as Map<String, dynamic>);
+      AppSettings.fromMap(source == null ? null : jsonDecode(source) as Map<String, dynamic>);
 }
 
 /// -------- Persistencia + Provider --------
 const _kPrefsKey = 'app_settings_v1';
 
-final settingsProvider =
-AsyncNotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
+final settingsProvider = AsyncNotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
 
 class SettingsNotifier extends AsyncNotifier<AppSettings> {
   late SharedPreferences _prefs;
@@ -128,23 +124,18 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   }
 
   // ---- Mutadores públicos ----
-  Future<void> setLocale(Locale locale) =>
-      _update((s) => s.copyWith(locale: locale));
+  Future<void> setLocale(Locale locale) => _update((s) => s.copyWith(locale: locale));
 
-  Future<void> setEdicion(String edicion) =>
-      _update((s) => s.copyWith(edicion: edicion));
+  Future<void> setEdicion(String edicion) => _update((s) => s.copyWith(edicion: edicion));
 
-  Future<void> setThemeMode(ThemeMode mode) =>
-      _update((s) => s.copyWith(themeMode: mode));
+  Future<void> setThemeMode(ThemeMode mode) => _update((s) => s.copyWith(themeMode: mode));
 
   /// Tamaño del texto litúrgico, del 50 % al 200 % en pasos del 1 %.
   /// Mientras se arrastra la barra se aplica sin guardar (`guardar: false`), para que vaya fluido.
-  Future<void> setTextScale(double scale, {bool guardar = true}) => _update(
-      (s) => s.copyWith(textScale: escalaTextoValida(scale)),
-      guardar: guardar);
+  Future<void> setTextScale(double scale, {bool guardar = true}) =>
+      _update((s) => s.copyWith(textScale: escalaTextoValida(scale)), guardar: guardar);
 
-  Future<void> setUseSystemFont(bool value) =>
-      _update((s) => s.copyWith(useSystemFont: value));
+  Future<void> setUseSystemFont(bool value) => _update((s) => s.copyWith(useSystemFont: value));
 
   Future<void> reset() async {
     state = const AsyncData(AppSettings());

@@ -72,7 +72,10 @@ _Estilo _estiloDe(int tipo) => switch (tipo) {
 /// Los textos que salen en el PDF con esas opciones
 List<Texto> textosDelPdf(List<Texto> textos, OpcionesMisaPdf opciones) {
   final elegidos = switch (opciones.contenido) {
-    ContenidoPdf.misa => [for (final t in textos) if (!t.preparacion) t],
+    ContenidoPdf.misa => [
+        for (final t in textos)
+          if (!t.preparacion) t
+      ],
     ContenidoPdf.preparacion => textosDeParte(textos, ParteMisa.preparacion),
     ContenidoPdf.propios => soloPropios(textos),
     ContenidoPdf.lecturas => soloLecturas(textos),
@@ -276,8 +279,7 @@ class _Maquetador {
   /// Alto aproximado, para decidir dónde partir
   double _alto(List<String> lineas) {
     final porLinea = _anchoColumna / (_cuerpo * 0.44);
-    return lineas.fold(
-        0.0, (s, l) => s + (Texto.sinMarcas(l).length / porLinea).ceil().clamp(1, 999) * _cuerpo * 1.45);
+    return lineas.fold(0.0, (s, l) => s + (Texto.sinMarcas(l).length / porLinea).ceil().clamp(1, 999) * _cuerpo * 1.45);
   }
 
   // --- Una línea con sus marcas ---------------------------------------------

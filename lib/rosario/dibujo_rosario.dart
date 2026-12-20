@@ -146,8 +146,7 @@ class _PintorRosario extends CustomPainter {
     canvas.drawPath(camino, hilo);
 
     final puntos = <int, Offset>{
-      for (var i = 6; i < numeroDeCuentas; i++)
-        i: medida.getTangentForOffset(sitios[i - 6] * unidad)!.position,
+      for (var i = 6; i < numeroDeCuentas; i++) i: medida.getTangentForOffset(sitios[i - 6] * unidad)!.position,
     };
 
     // Cuentas de entrada, colgando de la medalla hasta la cruz
@@ -162,8 +161,7 @@ class _PintorRosario extends CustomPainter {
     canvas.drawLine(medalla, Offset(medalla.dx, arribaCruz), hilo);
     final rColgante = math.min(r, paso * 0.5);
 
-    _cruz(canvas, Offset(medalla.dx, arribaCruz), altoCruz, colores.pequena,
-        actual: actual == 0, halo: colores.halo);
+    _cruz(canvas, Offset(medalla.dx, arribaCruz), altoCruz, colores.pequena, actual: actual == 0, halo: colores.halo);
     _medalla(canvas, medalla, r * 1.15, colores, actual: actual == numeroDeCuentas);
 
     for (final MapEntry(key: i, value: p) in puntos.entries) {
@@ -229,7 +227,14 @@ class _PintorTira extends CustomPainter {
         ? const [(0, 0.2), (1, 1.6), (2, 3.0), (3, 4.0), (4, 5.0), (5, 6.4)]
         : [
             for (var n = 0; n <= 11; n++)
-              (cuentaGrandeDe(paso.misterio) + n, n == 0 ? 0.0 : n == 11 ? 12.0 : n + 0.5),
+              (
+                cuentaGrandeDe(paso.misterio) + n,
+                n == 0
+                    ? 0.0
+                    : n == 11
+                        ? 12.0
+                        : n + 0.5
+              ),
           ];
     final total = sitios.last.$2;
     final radio = math.min(size.width / (total + 1.6) * 0.46, size.height * 0.30);

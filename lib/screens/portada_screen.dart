@@ -141,7 +141,11 @@ class _ProximaCelebracion extends ConsumerWidget {
     final (:fecha, :codigo) = proximaCelebracion(hoy);
     final fiesta = ref.watch(_fiestaPorCodigo(codigo));
     final dias = diasHasta(hoy, fecha);
-    final cuando = dias == 0 ? textos.hoy : dias == 1 ? textos.manana : textos.proxima;
+    final cuando = dias == 0
+        ? textos.hoy
+        : dias == 1
+            ? textos.manana
+            : textos.proxima;
     // Con más de medio año por delante, también el año
     final dia = _fechaLarga(fecha, idioma) + (idioma != 'la' && dias > 180 ? ' ${fecha.year}' : '');
 
@@ -237,7 +241,8 @@ class _Tarjeta extends StatelessWidget {
       color: pronto ? Colors.transparent : (oscuro ? const Color(0xFF221E1C) : Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: borde,
-        side: BorderSide(color: (oscuro ? const Color(0xFF8A7767) : const Color(0xFFB08D57)).withValues(alpha: pronto ? 0.35 : 0.7)),
+        side: BorderSide(
+            color: (oscuro ? const Color(0xFF8A7767) : const Color(0xFFB08D57)).withValues(alpha: pronto ? 0.35 : 0.7)),
       ),
       child: InkWell(
         borderRadius: borde,

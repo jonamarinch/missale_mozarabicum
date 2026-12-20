@@ -46,8 +46,7 @@ Future<Uint8List> informePdf({
   final negrita = pw.Font.ttf(await rootBundle.load('assets/fonts/Cardo-Bold.ttf'));
   final tema = pw.ThemeData.withFont(base: normal, bold: negrita);
 
-  final delPeriodo =
-      todos.where((r) => !r.fecha.isBefore(periodo.inicio) && !r.fecha.isAfter(periodo.fin)).toList();
+  final delPeriodo = todos.where((r) => !r.fecha.isBefore(periodo.inicio) && !r.fecha.isAfter(periodo.fin)).toList();
   final fondosAntes = fondosEnFecha(todos, saldoInicialCent, periodo.inicio.subtract(const Duration(days: 1)));
   final fondosDespues = fondosEnFecha(todos, saldoInicialCent, periodo.fin);
   final recibido = _suma(delPeriodo.map((r) => r.recibidoCent));
@@ -59,7 +58,8 @@ Future<Uint8List> informePdf({
   final estiloCabecera = pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9);
   const estiloCelda = pw.TextStyle(fontSize: 9);
 
-  pw.Widget tabla(List<String> cabecera, List<List<String>> filas, {List<String>? total}) => pw.TableHelper.fromTextArray(
+  pw.Widget tabla(List<String> cabecera, List<List<String>> filas, {List<String>? total}) =>
+      pw.TableHelper.fromTextArray(
         headers: cabecera,
         data: [...filas, if (total != null) total],
         headerStyle: estiloCabecera,
@@ -122,11 +122,13 @@ Future<Uint8List> informePdf({
     margin: const pw.EdgeInsets.all(36),
     header: (c) => c.pageNumber == 1
         ? pw.SizedBox()
-        : pw.Text('Registro dominical · ${periodo.nombre}', style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
+        : pw.Text('Registro dominical · ${periodo.nombre}',
+            style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
     footer: (c) => pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
       pw.Text('Generado el ${DateFormat("d 'de' MMMM 'de' y", 'es').format(DateTime.now())}',
           style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
-      pw.Text('Página ${c.pageNumber} de ${c.pagesCount}', style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
+      pw.Text('Página ${c.pageNumber} de ${c.pagesCount}',
+          style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
     ]),
     build: (c) => [
       pw.Text('Registro dominical', style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold)),
@@ -153,7 +155,8 @@ Future<Uint8List> informePdf({
         pw.SizedBox(height: 16),
         pw.Text('Mes a mes', style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 6),
-        tabla(['Mes', 'Domingos', 'Media asist.', 'Media comulg.', 'Recibido', 'Gastos', 'Fondos a fin de mes'], filasMeses),
+        tabla(['Mes', 'Domingos', 'Media asist.', 'Media comulg.', 'Recibido', 'Gastos', 'Fondos a fin de mes'],
+            filasMeses),
       ],
       pw.SizedBox(height: 16),
       pw.Text('Domingo a domingo', style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold)),

@@ -99,8 +99,8 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
     // Si no hubiera traducción a este idioma, se muestra el latín
     final sinTraduccion = idiomaElegido != 'la' &&
         _textos.length > 1 &&
-        !_textos.any((t) => t.perteneceA(edicion) && t.ediciones.isNotEmpty &&
-            t.textoPara(idiomaElegido, edicion).trim().isNotEmpty);
+        !_textos.any((t) =>
+            t.perteneceA(edicion) && t.ediciones.isNotEmpty && t.textoPara(idiomaElegido, edicion).trim().isNotEmpty);
     final idioma = sinTraduccion ? 'la' : idiomaElegido;
 
     final parte = widget.parte;
@@ -108,9 +108,8 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
     final siguiente = parte == null || parte == partes.last ? null : partes[partes.indexOf(parte) + 1];
 
     // Solo lo que pertenece a la edición y tiene texto en este idioma
-    final visibles = _textos
-        .where((t) => t.perteneceA(edicion) && t.textoPara(idioma, edicion).trim().isNotEmpty)
-        .toList();
+    final visibles =
+        _textos.where((t) => t.perteneceA(edicion) && t.textoPara(idioma, edicion).trim().isNotEmpty).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -198,8 +197,8 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
                                   backgroundColor: const Color(0xFFA32A2A),
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
-                                  textStyle: const TextStyle(
-                                      fontFamily: 'Cardo', fontSize: 18, fontWeight: FontWeight.w700),
+                                  textStyle:
+                                      const TextStyle(fontFamily: 'Cardo', fontSize: 18, fontWeight: FontWeight.w700),
                                 ),
                                 iconAlignment: IconAlignment.end,
                                 icon: const Icon(Icons.arrow_forward),

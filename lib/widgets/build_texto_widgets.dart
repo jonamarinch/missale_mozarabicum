@@ -23,8 +23,7 @@ Widget buildTextoMarcado(
 }) {
   final lineas = partirLineasMarcadas(raw);
   if (!lineas.any(_elementoLista.hasMatch)) {
-    return _textoMarcado(raw, cfg,
-        context: context, recortarArriba: recortarArriba, recortarAbajo: recortarAbajo);
+    return _textoMarcado(raw, cfg, context: context, recortarArriba: recortarArriba, recortarAbajo: recortarAbajo);
   }
 
   // Sangrías del Word: la viñeta de cada nivel va donde empieza el texto del nivel anterior
@@ -56,13 +55,15 @@ Widget buildTextoMarcado(
             width: paso,
             child: _textoMarcado(
               apertura.isEmpty ? m.group(2)! : '$apertura${m.group(2)!}</>',
-              cfg, context: context,
+              cfg,
+              context: context,
             ),
           ),
           Expanded(
             child: _textoMarcado(
               apertura.isNotEmpty && resto == apertura ? '' : _cerrarSiAbierta(resto),
-              cfg, context: context,
+              cfg,
+              context: context,
             ),
           ),
         ],

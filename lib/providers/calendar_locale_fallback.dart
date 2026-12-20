@@ -21,8 +21,7 @@ String _safeInitialCalendarLocale() {
 }
 
 // Valor inicial basado en el sistema (mejor que 'es_ES' fijo)
-final previousCalendarLocaleProvider =
-StateProvider<String>((_) => _safeInitialCalendarLocale());
+final previousCalendarLocaleProvider = StateProvider<String>((_) => _safeInitialCalendarLocale());
 
 final calendarLocaleForTableCalendarProvider = Provider<String>((ref) {
   final current = ref.watch(localeProvider);

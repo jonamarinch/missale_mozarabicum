@@ -21,8 +21,13 @@ Widget renderTextoFiesta({
   bool nuevaSeccion = false,
 }) {
   final hijo = _renderTexto(
-    context: context, ref: ref, texto: texto, index: index, textos: textos,
-    languageCode: languageCode, edicion: edicion,
+    context: context,
+    ref: ref,
+    texto: texto,
+    index: index,
+    textos: textos,
+    languageCode: languageCode,
+    edicion: edicion,
   );
   // Espacio como en el Word: una línea en blanco donde el Word la tiene, o al cambiar de sección
   final hueco = texto.huecoPara(languageCode) > 0 || nuevaSeccion;
@@ -149,11 +154,7 @@ Widget _renderTexto({
   // Tipo 3: Semirrubrica
   else if (tipo == 3) {
     final cfg3 = cfg.copyWith(
-      style: cfg.style.copyWith(
-          color: Theme.of(context).brightness == Brightness.dark
-              ? Colors.white
-              : Colors.black
-      ),
+      style: cfg.style.copyWith(color: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
     );
     return Padding(
       padding: const EdgeInsets.only(
@@ -175,8 +176,11 @@ Widget _renderTexto({
         right: 16,
       ),
       child: buildTextoMarcado(
-        text, cfg, context: context,
-        recortarArriba: pegadaArriba, recortarAbajo: pegadaAbajo,
+        text,
+        cfg,
+        context: context,
+        recortarArriba: pegadaArriba,
+        recortarAbajo: pegadaAbajo,
       ),
     );
   }
@@ -185,17 +189,17 @@ Widget _renderTexto({
     return Padding(
       padding: tipo == 7
           ? const EdgeInsets.only(
-        left: 30,
-        right: 16,
-        top: _minVerticalSpacing,
-        bottom: _minVerticalSpacing,
-      )
+              left: 30,
+              right: 16,
+              top: _minVerticalSpacing,
+              bottom: _minVerticalSpacing,
+            )
           : EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: _minVerticalSpacing,
-        bottom: _minVerticalSpacing,
-      ),
+              left: 16,
+              right: 16,
+              top: _minVerticalSpacing,
+              bottom: _minVerticalSpacing,
+            ),
       child: buildTextoMarcado(text, cfg, context: context),
     );
   }

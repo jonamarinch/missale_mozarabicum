@@ -32,13 +32,9 @@ ThemeData construirTema({
   // TextTheme base
   TextTheme textTheme;
   if (useSystemFont) {
-    textTheme = brightness == Brightness.dark
-        ? ThemeData.dark().textTheme
-        : ThemeData.light().textTheme;
+    textTheme = brightness == Brightness.dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme;
   } else {
-    final baseTheme = brightness == Brightness.dark
-        ? ThemeData.dark()
-        : ThemeData.light();
+    final baseTheme = brightness == Brightness.dark ? ThemeData.dark() : ThemeData.light();
     textTheme = GoogleFonts.cardoTextTheme(baseTheme.textTheme);
   }
 

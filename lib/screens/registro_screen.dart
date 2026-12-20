@@ -70,7 +70,8 @@ class _RegistroScreenState extends State<RegistroScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(title: Text('Informe en PDF · ${periodo.nombre}', style: const TextStyle(fontWeight: FontWeight.w600))),
+            ListTile(
+                title: Text('Informe en PDF · ${periodo.nombre}', style: const TextStyle(fontWeight: FontWeight.w600))),
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Descargar'),
@@ -318,7 +319,8 @@ class _Resumen extends StatelessWidget {
 
     Widget fila(String a, String b) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(children: [Expanded(child: Text(a)), Text(b, style: const TextStyle(fontWeight: FontWeight.w600))]),
+          child:
+              Row(children: [Expanded(child: Text(a)), Text(b, style: const TextStyle(fontWeight: FontWeight.w600))]),
         );
 
     return Column(
@@ -436,7 +438,8 @@ class _EditarDomingoState extends State<_EditarDomingo> {
     } on TimeoutException {
       avisos.showSnackBar(const SnackBar(
         duration: Duration(seconds: 10),
-        content: Text('No hay respuesta del servidor. Comprueba la conexión y no cierres la página hasta que se guarde.'),
+        content:
+            Text('No hay respuesta del servidor. Comprueba la conexión y no cierres la página hasta que se guarde.'),
       ));
     } catch (e) {
       avisos.showSnackBar(SnackBar(content: Text('No se ha guardado: $e')));

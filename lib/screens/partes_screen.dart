@@ -37,7 +37,8 @@ class PartesScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('✠', textAlign: TextAlign.center, style: TextStyle(fontSize: 32, color: Color(0xFFC00000))),
+                    const Text('✠',
+                        textAlign: TextAlign.center, style: TextStyle(fontSize: 32, color: Color(0xFFC00000))),
                     const SizedBox(height: 8),
                     Text(
                       fiesta.getNombreForLanguage(idioma),
@@ -104,7 +105,11 @@ class _Parte extends StatelessWidget {
                       Text(
                         nombre.titulo.toUpperCase(),
                         style: _cardo.copyWith(
-                            fontSize: 18.5, height: 1.25, letterSpacing: 0.5, fontWeight: FontWeight.w700, color: tinta),
+                            fontSize: 18.5,
+                            height: 1.25,
+                            letterSpacing: 0.5,
+                            fontWeight: FontWeight.w700,
+                            color: tinta),
                       ),
                       if (nombre.detalle.isNotEmpty) ...[
                         const SizedBox(height: 4),

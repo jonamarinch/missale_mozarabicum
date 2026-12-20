@@ -4,15 +4,25 @@ import 'package:missale_mozarabicum/config/variante.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
 
 Texto texto(Map<String, dynamic> extra) => Texto.fromFirestore({
-      'orden': 2890, 'tipo': 2, 'txt_es': 'Rúbrica', 'txt_en': 'Rubric', 'txt_la': 'Hic',
-      'ediciones': ['original', 'icae'], 'original_es': 'Aquí', ...extra,
+      'orden': 2890,
+      'tipo': 2,
+      'txt_es': 'Rúbrica',
+      'txt_en': 'Rubric',
+      'txt_la': 'Hic',
+      'ediciones': ['original', 'icae'],
+      'original_es': 'Aquí',
+      ...extra,
     });
 
 void main() {
   final variante = kVariante == 'mozarabic';
-  final oculto = texto({'ocultar_en': ['mozarabic']});
+  final oculto = texto({
+    'ocultar_en': ['mozarabic']
+  });
   final sustituido = texto({
-    'sustituir_en': {'mozarabic': {'txt_es': 'Dichas estas palabras', 'txt_en': 'Having said'}},
+    'sustituir_en': {
+      'mozarabic': {'txt_es': 'Dichas estas palabras', 'txt_en': 'Having said'}
+    },
   });
 
   test('oculta el texto solo en la ICAE de la versión', () {

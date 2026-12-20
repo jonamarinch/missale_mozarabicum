@@ -75,4 +75,40 @@ void main() {
     expect(colorDeCodigo('san_pedro_pablo'), colorMartires);
     expect(colorDeCodigo('san_asuncion'), colorBlanco);
   });
+
+  test('Santos de febrero, mayo y septiembre', () {
+    expect(codigoDeFecha(DateTime(2027, 2, 2)), 'san_purificacion');
+    expect(codigoDeFecha(DateTime(2027, 2, 22)), 'san_catedra_pedro');
+    expect(codigoDeFecha(DateTime(2027, 5, 3)), 'san_cruz_mayo');
+    expect(codigoDeFecha(DateTime(2027, 8, 10)), 'san_lorenzo');
+    expect(codigoDeFecha(DateTime(2027, 9, 8)), 'san_natividad_virgen');
+    expect(codigoDeFecha(DateTime(2027, 9, 29)), 'san_miguel');
+    // En 2026 el 22 de febrero es el 1.er domingo de Cuaresma: la Cátedra pasa al lunes
+    expect(codigoDeFecha(DateTime(2026, 2, 22)), 'cua1');
+    expect(codigoDeFecha(DateTime(2026, 2, 23)), 'san_catedra_pedro');
+    // En 2026 el 3 de mayo es el 5.º domingo de Pascua: la Invención de la Cruz pasa al lunes
+    expect(codigoDeFecha(DateTime(2026, 5, 3)), 'pas5');
+    expect(codigoDeFecha(DateTime(2026, 5, 4)), 'san_cruz_mayo');
+    expect(colorDeCodigo('san_lorenzo'), colorMartires);
+    expect(colorDeCodigo('san_miguel'), colorBlanco);
+  });
+
+  test('Apóstoles', () {
+    expect(codigoDeFecha(DateTime(2027, 2, 24)), 'san_matias');
+    expect(codigoDeFecha(DateTime(2027, 8, 24)), 'san_bartolome');
+    expect(codigoDeFecha(DateTime(2027, 9, 21)), 'san_mateo');
+    expect(codigoDeFecha(DateTime(2027, 10, 28)), 'san_simon_judas');
+    expect(colorDeCodigo('san_mateo'), colorMartires);
+  });
+
+  test('Santas de julio y noviembre y Degollación del Bautista', () {
+    expect(codigoDeFecha(DateTime(2027, 7, 19)), 'san_justa_rufina');
+    expect(codigoDeFecha(DateTime(2027, 7, 22)), 'san_magdalena');
+    expect(codigoDeFecha(DateTime(2027, 8, 29)), 'san_degollacion');
+    expect(colorDeCodigo('san_magdalena'), colorBlanco);
+    expect(colorDeCodigo('san_cecilia'), colorMartires);
+    // 2026: el 22 de noviembre es domingo de Adviento; el 23 es San Clemente, así que Santa Cecilia pasa al 24
+    expect(codigoDeFecha(DateTime(2026, 11, 23)), 'san_clemente');
+    expect(codigoDeFecha(DateTime(2026, 11, 24)), 'san_cecilia');
+  });
 }

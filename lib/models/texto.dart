@@ -10,21 +10,29 @@ class Texto {
   final String txt_la;
   final List<String> fiestas;
   final List<String> tiempos;
+
   /// Ediciones en las que aparece ('original', 'adaptada'). Vacía: en todas (el título).
   final List<String> ediciones;
+
   /// Tipo del latín, solo si difiere del tipo general
   final int? tipoLa;
+
   /// Fila de la tabla del Word: al cambiar de sección se deja un espacio
   final int? seccion;
+
   /// Traducción al español de la edición original
   final String originalEs;
+
   /// Traducción al inglés de la edición original (equivalente a su español)
   final String originalEn;
+
   /// Líneas en blanco que hay antes del texto en el Word (español y latín)
   final int hueco;
   final int huecoLa;
+
   /// Versiones de la app que no muestran este texto en la ICAE (ver config/variante.dart)
   final List<String> ocultarEn;
+
   /// Español e inglés que muestra cada versión en lugar del suyo, en la ICAE
   final Map<String, Map<String, String>> sustituirEn;
 
@@ -73,7 +81,11 @@ class Texto {
     if (languageCode == 'la') return txt_la;
     // El título de la fiesta no tiene edición: vale para todas
     if (edicion == 'original' && ediciones.isNotEmpty) {
-      return languageCode == 'es' ? originalEs : languageCode == 'en' ? originalEn : '';
+      return languageCode == 'es'
+          ? originalEs
+          : languageCode == 'en'
+              ? originalEn
+              : '';
     }
     final sustituto = sustituirEn[kVariante]?['txt_$languageCode'];
     if (kVariante.isNotEmpty && sustituto != null) return sustituto;
@@ -120,25 +132,25 @@ class Texto {
 
   /// Convierte el objeto Texto en un mapa JSON (para guardar en caché)
   Map<String, dynamic> toJson() => {
-    'orden': orden,
-    'ordinario': ordinario,
-    'tipo': tipo,
-    'txt_es': txt_es,
-    'txt_en': txt_en,
-    'txt_la': txt_la,
-    'fiestas': fiestas,
-    'tiempos': tiempos,
-    'ediciones': ediciones,
-    'tipo_la': tipoLa,
-    'seccion': seccion,
-    'original_es': originalEs,
-    'original_en': originalEn,
-    'hueco': hueco,
-    'hueco_la': huecoLa,
-    'ocultar_en': ocultarEn,
-    'sustituir_en': sustituirEn,
-    'preparacion': preparacion,
-  };
+        'orden': orden,
+        'ordinario': ordinario,
+        'tipo': tipo,
+        'txt_es': txt_es,
+        'txt_en': txt_en,
+        'txt_la': txt_la,
+        'fiestas': fiestas,
+        'tiempos': tiempos,
+        'ediciones': ediciones,
+        'tipo_la': tipoLa,
+        'seccion': seccion,
+        'original_es': originalEs,
+        'original_en': originalEn,
+        'hueco': hueco,
+        'hueco_la': huecoLa,
+        'ocultar_en': ocultarEn,
+        'sustituir_en': sustituirEn,
+        'preparacion': preparacion,
+      };
 
   // Fábrica para crear un Texto a partir de un documento de Firestore
   factory Texto.fromFirestore(Map<String, dynamic> data) {

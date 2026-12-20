@@ -63,20 +63,42 @@ List<Paso> pasosDe(SerieMisterios serie) {
   const inicio = 'Invocación';
   final pasos = <Paso>[
     const Paso(
-        clase: ClasePaso.cruz, parte: inicio, titulo: 'Señal de la cruz', misterio: 0, cuenta: 0, rezadas: 0,
+        clase: ClasePaso.cruz,
+        parte: inicio,
+        titulo: 'Señal de la cruz',
+        misterio: 0,
+        cuenta: 0,
+        rezadas: 0,
         lineas: senalDeLaCruz),
     const Paso(
-        clase: ClasePaso.credo, parte: inicio, titulo: 'Credo Apostólico', misterio: 0, cuenta: 0, rezadas: 0,
+        clase: ClasePaso.credo,
+        parte: inicio,
+        titulo: 'Credo Apostólico',
+        misterio: 0,
+        cuenta: 0,
+        rezadas: 0,
         lineas: credo),
     const Paso(
-        clase: ClasePaso.padreNuestro, parte: inicio, titulo: 'Padre nuestro', misterio: 0, cuenta: 1, rezadas: 1,
+        clase: ClasePaso.padreNuestro,
+        parte: inicio,
+        titulo: 'Padre nuestro',
+        misterio: 0,
+        cuenta: 1,
+        rezadas: 1,
         lineas: padreNuestro),
     for (var n = 1; n <= 3; n++)
       Paso(
-          clase: ClasePaso.jesus, parte: inicio, titulo: 'Oración de Jesús', misterio: 0, cuenta: 1 + n, rezadas: 1 + n,
-          numero: n, de: 3, lineas: oracionDeJesusInvocacion),
-    const Paso(clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, cuenta: 5, rezadas: 5,
-        lineas: gloria),
+          clase: ClasePaso.jesus,
+          parte: inicio,
+          titulo: 'Oración de Jesús',
+          misterio: 0,
+          cuenta: 1 + n,
+          rezadas: 1 + n,
+          numero: n,
+          de: 3,
+          lineas: oracionDeJesusInvocacion),
+    const Paso(
+        clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, cuenta: 5, rezadas: 5, lineas: gloria),
   ];
 
   for (var m = 1; m <= 5; m++) {
@@ -86,31 +108,66 @@ List<Paso> pasosDe(SerieMisterios serie) {
     List<Linea> turno(List<Linea> l) => m.isEven ? _alReves(l) : l;
     pasos.addAll([
       Paso(
-          clase: ClasePaso.lectura, parte: parte, titulo: misterio.titulo, misterio: m, rezadas: grande,
+          clase: ClasePaso.lectura,
+          parte: parte,
+          titulo: misterio.titulo,
+          misterio: m,
+          rezadas: grande,
           lectura: misterio),
       Paso(
-          clase: ClasePaso.padreNuestro, parte: parte, titulo: 'Padre nuestro', misterio: m, cuenta: grande,
-          rezadas: grande, lineas: turno(padreNuestro)),
+          clase: ClasePaso.padreNuestro,
+          parte: parte,
+          titulo: 'Padre nuestro',
+          misterio: m,
+          cuenta: grande,
+          rezadas: grande,
+          lineas: turno(padreNuestro)),
       for (var n = 1; n <= 10; n++)
         Paso(
-            clase: ClasePaso.jesus, parte: parte, titulo: 'Oración de Jesús', misterio: m, cuenta: grande + n,
-            rezadas: grande + n, numero: n, de: 10, lineas: turno(oracionDeJesus)),
+            clase: ClasePaso.jesus,
+            parte: parte,
+            titulo: 'Oración de Jesús',
+            misterio: m,
+            cuenta: grande + n,
+            rezadas: grande + n,
+            numero: n,
+            de: 10,
+            lineas: turno(oracionDeJesus)),
       Paso(
-          clase: ClasePaso.gloria, parte: parte, titulo: 'Gloria', misterio: m, cuenta: grande + 11, rezadas: grande + 11,
+          clase: ClasePaso.gloria,
+          parte: parte,
+          titulo: 'Gloria',
+          misterio: m,
+          cuenta: grande + 11,
+          rezadas: grande + 11,
           lineas: turno(gloria)),
     ]);
   }
 
   pasos.addAll([
     const Paso(
-        clase: ClasePaso.magnificat, parte: 'Magníficat', titulo: 'Magníficat', misterio: 6, rezadas: numeroDeCuentas,
+        clase: ClasePaso.magnificat,
+        parte: 'Magníficat',
+        titulo: 'Magníficat',
+        misterio: 6,
+        rezadas: numeroDeCuentas,
         lineas: magnificat),
     for (var i = 0; i < letanias.length; i++)
       Paso(
-          clase: ClasePaso.letania, parte: 'Las letanías', titulo: 'Las letanías', misterio: 6,
-          rezadas: numeroDeCuentas, numero: i + 1, de: letanias.length, letania: letanias[i]),
+          clase: ClasePaso.letania,
+          parte: 'Las letanías',
+          titulo: 'Las letanías',
+          misterio: 6,
+          rezadas: numeroDeCuentas,
+          numero: i + 1,
+          de: letanias.length,
+          letania: letanias[i]),
     const Paso(
-        clase: ClasePaso.bendicion, parte: 'Bendición', titulo: 'Bendición', misterio: 6, rezadas: numeroDeCuentas,
+        clase: ClasePaso.bendicion,
+        parte: 'Bendición',
+        titulo: 'Bendición',
+        misterio: 6,
+        rezadas: numeroDeCuentas,
         lineas: bendicion),
   ]);
   return pasos;

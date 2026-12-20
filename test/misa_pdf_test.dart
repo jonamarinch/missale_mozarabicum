@@ -36,7 +36,11 @@ void main() {
     for (final f in fiestasCargadas) {
       final l = soloLecturas(_textos(f));
       // En Cuaresma, la segunda lectura y el tracto van tras la profecía, y las preces tras el salmo
-      expect([for (final t in l) if (t.tipo == 5 && !const {'LECTIO', 'TRACTUS', 'PRECES'}.contains(Texto.sinMarcas(t.txt_la))) Texto.sinMarcas(t.txt_la)], [
+      expect([
+        for (final t in l)
+          if (t.tipo == 5 && !const {'LECTIO', 'TRACTUS', 'PRECES'}.contains(Texto.sinMarcas(t.txt_la)))
+            Texto.sinMarcas(t.txt_la)
+      ], [
         // El ayuno de la Epifanía tiene lectura sapiencial e histórica en lugar de profecía
         if (f == 'nav_ayuno') ...['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'] else 'PROFECÍA',
         'PSALLENDO', 'APÓSTOL', 'EVANGELIO',
@@ -73,7 +77,13 @@ void main() {
     for (final f in fiestasCargadas) {
       final textos = _textos(f);
       for (final contenido in ContenidoPdf.values) {
-        for (final idiomas in const [['la', 'es'], ['es'], ['la'], ['en'], ['la', 'en']]) {
+        for (final idiomas in const [
+          ['la', 'es'],
+          ['es'],
+          ['la'],
+          ['en'],
+          ['la', 'en']
+        ]) {
           for (final edicion in ['icae', 'original']) {
             for (final grande in [false, true]) {
               final o = OpcionesMisaPdf(contenido: contenido, idiomas: idiomas, edicion: edicion, letraGrande: grande);

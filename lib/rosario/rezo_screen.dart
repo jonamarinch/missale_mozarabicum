@@ -80,8 +80,8 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
 
   void _sinAudio() {
     _parar();
-    ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No se ha podido cargar el audio. Comprueba la conexión.')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('No se ha podido cargar el audio. Comprueba la conexión.')));
   }
 
   void _parar() {
@@ -106,7 +106,11 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
         if (!sigue()) return;
         setState(() => _trozo = k);
         final dicho = _locutor.decir(t.texto, t.voz);
-        final sig = k + 1 < trozos.length ? trozos[k + 1] : _ultimo ? null : trozosDe(_pasos[_i + 1]).first;
+        final sig = k + 1 < trozos.length
+            ? trozos[k + 1]
+            : _ultimo
+                ? null
+                : trozosDe(_pasos[_i + 1]).first;
         if (sig != null) _locutor.adelantar(sig.texto, sig.voz);
         final bien = await dicho;
         if (!sigue()) return;
@@ -147,13 +151,20 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
           for (final i in partes)
             ListTile(
               selected: i == ahora,
-              leading: Icon(i == ahora ? Icons.radio_button_checked : i < _i ? Icons.check : Icons.circle_outlined),
-              title: Text(switch (_pasos[i]) {
-                Paso(misterio: 0) => 'Invocación',
-                Paso(clase: ClasePaso.letania, :final titulo, :final numero, :final de) => '$titulo ($numero de $de)',
-                Paso(misterio: 6, :final titulo) => titulo,
-                Paso(:final parte, :final titulo) => '$parte: $titulo',
-              }, style: const TextStyle(fontFamily: 'Cardo', fontSize: 17)),
+              leading: Icon(i == ahora
+                  ? Icons.radio_button_checked
+                  : i < _i
+                      ? Icons.check
+                      : Icons.circle_outlined),
+              title: Text(
+                  switch (_pasos[i]) {
+                    Paso(misterio: 0) => 'Invocación',
+                    Paso(clase: ClasePaso.letania, :final titulo, :final numero, :final de) =>
+                      '$titulo ($numero de $de)',
+                    Paso(misterio: 6, :final titulo) => titulo,
+                    Paso(:final parte, :final titulo) => '$parte: $titulo',
+                  },
+                  style: const TextStyle(fontFamily: 'Cardo', fontSize: 17)),
               onTap: () => Navigator.pop(context, i),
             ),
         ],
@@ -167,8 +178,8 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     final paso = _paso;
     final color = Color.lerp(colorDeSerie(widget.serie), Colors.black, 0.08)!;
     // Las cuentas se ven al rezarlas; en las lecturas y las oraciones largas se deja sitio al texto
-    final conCuentas = const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.jesus, ClasePaso.gloria}
-        .contains(paso.clase);
+    final conCuentas =
+        const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.jesus, ClasePaso.gloria}.contains(paso.clase);
     // En el Credo, que es largo, solo la cruz con las cuentas de entrada, como en las presentaciones
     final conTira = conCuentas || paso.clase == ClasePaso.credo;
 
@@ -327,7 +338,7 @@ class _Rosario extends StatelessWidget {
             children: [
               if (paso.parte != paso.titulo)
                 Text(paso.parte,
-                  style: TextStyle(fontFamily: 'Cardo', fontSize: 16, color: tinta.withValues(alpha: 0.75))),
+                    style: TextStyle(fontFamily: 'Cardo', fontSize: 16, color: tinta.withValues(alpha: 0.75))),
               if (paso.clase == ClasePaso.jesus)
                 Text.rich(
                   TextSpan(children: [
@@ -490,17 +501,19 @@ class _TextoState extends ConsumerState<_Texto> {
     /// «C:» en rojo y letra normal; «P:» en negrita, como en las presentaciones
     Widget linea(int k, Voz voz, String texto, {double aumento = 1, bool primera = true}) => Padding(
           padding: EdgeInsets.only(bottom: 8 * escala),
-          child: _marcar(k, Text.rich(
-            TextSpan(children: [
-              if (primera)
-                TextSpan(
-                    text: voz == Voz.c ? 'C: ' : 'P: ',
-                    style: TextStyle(color: voz == Voz.c ? rojo : null, fontWeight: FontWeight.w700)),
-              ...conCruces(texto),
-            ]),
-            style: base.copyWith(
-                fontSize: base.fontSize! * aumento, fontWeight: voz == Voz.p ? FontWeight.w700 : FontWeight.w400),
-          )),
+          child: _marcar(
+              k,
+              Text.rich(
+                TextSpan(children: [
+                  if (primera)
+                    TextSpan(
+                        text: voz == Voz.c ? 'C: ' : 'P: ',
+                        style: TextStyle(color: voz == Voz.c ? rojo : null, fontWeight: FontWeight.w700)),
+                  ...conCruces(texto),
+                ]),
+                style: base.copyWith(
+                    fontSize: base.fontSize! * aumento, fontWeight: voz == Voz.p ? FontWeight.w700 : FontWeight.w400),
+              )),
         );
 
     Widget titulo(String s) => Padding(
@@ -528,8 +541,7 @@ class _TextoState extends ConsumerState<_Texto> {
             titulo(lectura.titulo),
           ]),
         ),
-        Text(lectura.cita,
-            textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
+        Text(lectura.cita, textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
         SizedBox(height: 10 * escala),
         for (final (k, p) in lectura.lectura.split('\n\n').indexed)
           Padding(padding: EdgeInsets.only(bottom: 12 * escala), child: _marcar(k + 1, Text(p, style: base))),
@@ -541,14 +553,18 @@ class _TextoState extends ConsumerState<_Texto> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _marcar(2 * k, Text.rich(TextSpan(children: [
-                  TextSpan(text: 'C: ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
-                  TextSpan(text: c),
-                ]), style: base.copyWith(height: 1.3))),
+                _marcar(
+                    2 * k,
+                    Text.rich(
+                        TextSpan(children: [
+                          TextSpan(text: 'C: ', style: TextStyle(color: rojo, fontWeight: FontWeight.w700)),
+                          TextSpan(text: c),
+                        ]),
+                        style: base.copyWith(height: 1.3))),
                 Padding(
                   padding: const EdgeInsets.only(left: 18),
-                  child: _marcar(
-                      2 * k + 1, Text('P: $p', style: base.copyWith(height: 1.3, fontWeight: FontWeight.w700))),
+                  child:
+                      _marcar(2 * k + 1, Text('P: $p', style: base.copyWith(height: 1.3, fontWeight: FontWeight.w700))),
                 ),
               ],
             ),

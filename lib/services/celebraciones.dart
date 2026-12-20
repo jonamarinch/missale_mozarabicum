@@ -83,11 +83,13 @@ Map<DateTime, String> _principioDeEnero(int y) => {
 
 /// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
 /// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
-/// domingos corrientes se celebra la fiesta. Igual en los domingos de Cuaresma.
-DateTime _trasladada(DateTime fiesta) =>
-    LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) || _cuaresma(fiesta.year).containsKey(fiesta)
-        ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
-        : fiesta;
+/// domingos corrientes se celebra la fiesta. Igual en los domingos de Cuaresma y en los de Pascua, la Ascensión y
+/// Pentecostés.
+DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
+        _cuaresma(fiesta.year).containsKey(fiesta) ||
+        _pascua(fiesta.year).containsKey(fiesta)
+    ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
+    : fiesta;
 
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
 /// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
@@ -121,16 +123,35 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
       },
     };
 
-/// Santos con fecha fija fuera de Adviento y Navidad (Missale mixtum, santoral). Si uno cae el día del Corpus
-/// Christi, pasa al día siguiente.
+/// Santos con fecha fija fuera de Adviento y Navidad (Missale mixtum, santoral). Si uno cae en domingo de Cuaresma o
+/// de Pascua, en la Ascensión o el día del Corpus Christi, pasa al día siguiente.
 Map<DateTime, String> _santosDelAno(int y) {
   final corpus = masDias(pascuaDe(y), 60);
-  DateTime dia(int m, int d) => DateTime(y, m, d) == corpus ? DateTime(y, m, d + 1) : DateTime(y, m, d);
+  DateTime dia(int m, int d) {
+    final f = _trasladada(DateTime(y, m, d));
+    return f == corpus ? DateTime(f.year, f.month, f.day + 1) : f;
+  }
+
   return {
+    dia(2, 2): 'san_purificacion',
+    dia(2, 22): 'san_catedra_pedro',
+    dia(2, 24): 'san_matias',
+    dia(5, 3): 'san_cruz_mayo',
     dia(6, 24): 'san_juan_bautista',
     dia(6, 29): 'san_pedro_pablo',
+    dia(7, 19): 'san_justa_rufina',
+    dia(7, 22): 'san_magdalena',
+    dia(8, 10): 'san_lorenzo',
     dia(8, 15): 'san_asuncion',
+    dia(8, 24): 'san_bartolome',
+    dia(8, 29): 'san_degollacion',
+    dia(9, 8): 'san_natividad_virgen',
+    dia(9, 21): 'san_mateo',
+    dia(9, 29): 'san_miguel',
+    dia(10, 28): 'san_simon_judas',
     dia(11, 1): 'san_todos_santos',
+    // Si Santa Cecilia cae en domingo de Adviento y pasa al lunes 23, que es San Clemente, pasa un día más
+    (dia(11, 22) == DateTime(y, 11, 23) ? DateTime(y, 11, 24) : dia(11, 22)): 'san_cecilia',
   };
 }
 
@@ -150,7 +171,16 @@ Color colorDeCodigo(String codigo) {
     'san_eulalia',
     'san_tomas',
     'nav_santiago',
-    'san_pedro_pablo'
+    'san_pedro_pablo',
+    'san_lorenzo',
+    'san_cruz_mayo',
+    'san_matias',
+    'san_bartolome',
+    'san_mateo',
+    'san_simon_judas',
+    'san_justa_rufina',
+    'san_degollacion',
+    'san_cecilia'
   }.contains(codigo)) {
     return colorMartires;
   }
@@ -163,7 +193,12 @@ Color colorDeCodigo(String codigo) {
         'dpe_cc',
         'san_juan_bautista',
         'san_asuncion',
-        'san_todos_santos'
+        'san_todos_santos',
+        'san_purificacion',
+        'san_catedra_pedro',
+        'san_natividad_virgen',
+        'san_miguel',
+        'san_magdalena'
       }.contains(codigo) ||
       codigo.startsWith('pas')) {
     return colorBlanco;

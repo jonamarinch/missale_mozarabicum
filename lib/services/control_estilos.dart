@@ -11,10 +11,10 @@ class ControlEstilos {
   /// Obtiene el estilo para un tipo de texto específico
   /// usando la configuración actual del usuario
   static TipoTextoStyle estiloPorTipo(
-      BuildContext context,
-      WidgetRef ref,
-      TipoTexto tipo,
-      ) {
+    BuildContext context,
+    WidgetRef ref,
+    TipoTexto tipo,
+  ) {
     final useSystemFont = ref.watch(liturgicalUseSystemFontProvider);
     final textScale = ref.watch(liturgicalTextScaleProvider);
 

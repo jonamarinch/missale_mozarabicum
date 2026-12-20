@@ -8,8 +8,15 @@ void main() {
   setUpAll(() => initializeDateFormatting('es'));
 
   final d = [
-    RegistroDomingo(fecha: DateTime(2026, 10, 25), asistentes: 40, comulgantes: 30, recibidoCent: 12050, gastosCent: 3000),
-    RegistroDomingo(fecha: DateTime(2026, 11, 15), asistentes: 52, comulgantes: 41, recibidoCent: 10000, gastosCent: 2000, ajusteCent: -500),
+    RegistroDomingo(
+        fecha: DateTime(2026, 10, 25), asistentes: 40, comulgantes: 30, recibidoCent: 12050, gastosCent: 3000),
+    RegistroDomingo(
+        fecha: DateTime(2026, 11, 15),
+        asistentes: 52,
+        comulgantes: 41,
+        recibidoCent: 10000,
+        gastosCent: 2000,
+        ajusteCent: -500),
     RegistroDomingo(fecha: DateTime(2026, 11, 22), asistentes: 48, recibidoCent: 8000),
   ];
 
