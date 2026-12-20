@@ -14,7 +14,8 @@ void main() {
     expect(tras(2026, 12, 28).codigo, 'nav_inocentes');
     expect(tras(2026, 12, 29).codigo, 'nav_santiago');
     expect(tras(2026, 12, 30), (fecha: DateTime(2027, 1, 1), codigo: 'nav2'));
-    expect(tras(2027, 1, 7), (fecha: DateTime(2027, 1, 17), codigo: 'dep1'));
+    expect(tras(2027, 1, 7), (fecha: DateTime(2027, 1, 7), codigo: 'san_julian_basilisa'));
+    expect(tras(2027, 1, 8), (fecha: DateTime(2027, 1, 17), codigo: 'dep1'));
     expect(tras(2027, 2, 8), (fecha: DateTime(2027, 2, 14), codigo: 'cua1'));
   });
 

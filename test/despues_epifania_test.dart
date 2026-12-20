@@ -111,4 +111,38 @@ void main() {
     expect(codigoDeFecha(DateTime(2026, 11, 23)), 'san_clemente');
     expect(codigoDeFecha(DateTime(2026, 11, 24)), 'san_cecilia');
   });
+
+  test('San Vicente, Santa Águeda y Exaltación de la Cruz', () {
+    expect(codigoDeFecha(DateTime(2027, 1, 22)), 'san_vicente');
+    expect(codigoDeFecha(DateTime(2027, 2, 5)), 'san_agueda');
+    expect(codigoDeFecha(DateTime(2027, 9, 14)), 'san_exaltacion_cruz');
+    expect(colorDeCodigo('san_vicente'), colorMartires);
+  });
+
+  test('San Julián y Santa Basilisa, Santa Inés y Santos Cosme y Damián', () {
+    expect(codigoDeFecha(DateTime(2027, 1, 7)), 'san_julian_basilisa');
+    expect(codigoDeFecha(DateTime(2027, 1, 21)), 'san_ines');
+    expect(codigoDeFecha(DateTime(2027, 9, 27)), 'san_cosme_damian');
+    expect(colorDeCodigo('san_ines'), colorMartires);
+  });
+
+  test('San Martín', () {
+    expect(codigoDeFecha(DateTime(2027, 11, 11)), 'san_martin');
+  });
+
+  test('Justo y Pastor, Servando y Germán, Acisclo y Victoria', () {
+    expect(codigoDeFecha(DateTime(2027, 8, 6)), 'san_justo_pastor');
+    expect(codigoDeFecha(DateTime(2027, 10, 23)), 'san_servando_german');
+    expect(codigoDeFecha(DateTime(2027, 11, 17)), 'san_acisclo');
+    expect(colorDeCodigo('san_acisclo'), colorMartires);
+  });
+
+  test('Santa Cristina, Fausto, Januario y Marcial, San Román', () {
+    expect(codigoDeFecha(DateTime(2027, 7, 24)), 'san_cristina');
+    expect(codigoDeFecha(DateTime(2027, 9, 28)), 'san_fausto');
+    expect(codigoDeFecha(DateTime(2027, 11, 18)), 'san_roman');
+    expect(codigoDeFecha(DateTime(2027, 11, 16)), 'san_sperato');
+    expect(codigoDeFecha(DateTime(2027, 8, 25)), 'san_genesio');
+    expect(colorDeCodigo('san_roman'), colorMartires);
+  });
 }

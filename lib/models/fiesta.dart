@@ -73,7 +73,22 @@ const List<String> fiestasCargadas = [
   'san_justa_rufina',
   'san_magdalena',
   'san_degollacion',
-  'san_cecilia'
+  'san_cecilia',
+  'san_vicente',
+  'san_agueda',
+  'san_exaltacion_cruz',
+  'san_julian_basilisa',
+  'san_ines',
+  'san_cosme_damian',
+  'san_martin',
+  'san_justo_pastor',
+  'san_servando_german',
+  'san_acisclo',
+  'san_cristina',
+  'san_fausto',
+  'san_roman',
+  'san_sperato',
+  'san_genesio'
 ];
 
 // Modelo de datos para representar una fiesta litúrgica

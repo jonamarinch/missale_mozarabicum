@@ -133,7 +133,11 @@ Map<DateTime, String> _santosDelAno(int y) {
   }
 
   return {
+    dia(1, 7): 'san_julian_basilisa',
+    dia(1, 21): 'san_ines',
+    dia(1, 22): 'san_vicente',
     dia(2, 2): 'san_purificacion',
+    dia(2, 5): 'san_agueda',
     dia(2, 22): 'san_catedra_pedro',
     dia(2, 24): 'san_matias',
     dia(5, 3): 'san_cruz_mayo',
@@ -144,12 +148,23 @@ Map<DateTime, String> _santosDelAno(int y) {
     dia(8, 10): 'san_lorenzo',
     dia(8, 15): 'san_asuncion',
     dia(8, 24): 'san_bartolome',
+    dia(8, 25): 'san_genesio',
     dia(8, 29): 'san_degollacion',
     dia(9, 8): 'san_natividad_virgen',
+    dia(9, 14): 'san_exaltacion_cruz',
     dia(9, 21): 'san_mateo',
+    dia(9, 27): 'san_cosme_damian',
+    dia(9, 28): 'san_fausto',
     dia(9, 29): 'san_miguel',
     dia(10, 28): 'san_simon_judas',
     dia(11, 1): 'san_todos_santos',
+    dia(7, 24): 'san_cristina',
+    dia(8, 6): 'san_justo_pastor',
+    dia(10, 23): 'san_servando_german',
+    dia(11, 11): 'san_martin',
+    dia(11, 16): 'san_sperato',
+    dia(11, 17): 'san_acisclo',
+    dia(11, 18): 'san_roman',
     // Si Santa Cecilia cae en domingo de Adviento y pasa al lunes 23, que es San Clemente, pasa un día más
     (dia(11, 22) == DateTime(y, 11, 23) ? DateTime(y, 11, 24) : dia(11, 22)): 'san_cecilia',
   };
@@ -180,7 +195,21 @@ Color colorDeCodigo(String codigo) {
     'san_simon_judas',
     'san_justa_rufina',
     'san_degollacion',
-    'san_cecilia'
+    'san_cecilia',
+    'san_vicente',
+    'san_agueda',
+    'san_exaltacion_cruz',
+    'san_julian_basilisa',
+    'san_ines',
+    'san_cosme_damian',
+    'san_justo_pastor',
+    'san_servando_german',
+    'san_acisclo',
+    'san_cristina',
+    'san_fausto',
+    'san_roman',
+    'san_sperato',
+    'san_genesio'
   }.contains(codigo)) {
     return colorMartires;
   }
