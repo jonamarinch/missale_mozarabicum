@@ -165,6 +165,18 @@ Map<DateTime, String> _santosDelAno(int y) {
     dia(11, 16): 'san_sperato',
     dia(11, 17): 'san_acisclo',
     dia(11, 18): 'san_roman',
+    dia(1, 24): 'san_babiles',
+    dia(1, 28): 'san_tirso',
+    dia(2, 16): 'san_fructuoso',
+    dia(3, 3): 'san_emeterio_celedonio',
+    dia(5, 15): 'san_torcuato',
+    dia(6, 17): 'san_adrian_natalia',
+    dia(7, 12): 'san_marciana',
+    dia(7, 29): 'san_felix',
+    dia(1, 8): 'san_luciano',
+    dia(2, 12): 'san_eulalia_barcelona',
+    dia(1, 20): 'san_fabian_sebastian',
+    dia(7, 27): 'san_cristobal',
     // Si Santa Cecilia cae en domingo de Adviento y pasa al lunes 23, que es San Clemente, pasa un día más
     (dia(11, 22) == DateTime(y, 11, 23) ? DateTime(y, 11, 24) : dia(11, 22)): 'san_cecilia',
   };
@@ -209,7 +221,18 @@ Color colorDeCodigo(String codigo) {
     'san_fausto',
     'san_roman',
     'san_sperato',
-    'san_genesio'
+    'san_genesio',
+    'san_babiles',
+    'san_tirso',
+    'san_fructuoso',
+    'san_emeterio_celedonio',
+    'san_adrian_natalia',
+    'san_marciana',
+    'san_felix',
+    'san_luciano',
+    'san_eulalia_barcelona',
+    'san_fabian_sebastian',
+    'san_cristobal'
   }.contains(codigo)) {
     return colorMartires;
   }

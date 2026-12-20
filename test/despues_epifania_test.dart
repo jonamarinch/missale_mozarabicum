@@ -11,7 +11,8 @@ void main() {
   test('Domingos después de la octava de Epifanía', () {
     // 2027: Pascua 28 de marzo, Ceniza 10 de febrero; domingo antes de Ceniza, 7 de febrero
     expect(codigoDeFecha(DateTime(2027, 1, 17)), 'dep1');
-    expect(codigoDeFecha(DateTime(2027, 1, 24)), 'dep2');
+    // El 24 es San Babilés: el santo manda sobre el domingo
+    expect(codigoDeFecha(DateTime(2027, 1, 24)), 'san_babiles');
     expect(codigoDeFecha(DateTime(2027, 1, 31)), 'dep3');
     expect(codigoDeFecha(DateTime(2027, 2, 7)), 'dep9');
     expect(codigoDeFecha(DateTime(2027, 1, 10)), isNull);
@@ -143,6 +144,18 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 11, 18)), 'san_roman');
     expect(codigoDeFecha(DateTime(2027, 11, 16)), 'san_sperato');
     expect(codigoDeFecha(DateTime(2027, 8, 25)), 'san_genesio');
+    expect(codigoDeFecha(DateTime(2027, 1, 24)), 'san_babiles');
+    expect(codigoDeFecha(DateTime(2027, 1, 28)), 'san_tirso');
+    expect(codigoDeFecha(DateTime(2027, 2, 16)), 'san_fructuoso');
+    expect(codigoDeFecha(DateTime(2027, 3, 3)), 'san_emeterio_celedonio');
+    expect(codigoDeFecha(DateTime(2027, 5, 15)), 'san_torcuato');
+    expect(codigoDeFecha(DateTime(2027, 6, 17)), 'san_adrian_natalia');
+    expect(codigoDeFecha(DateTime(2027, 7, 12)), 'san_marciana');
+    expect(codigoDeFecha(DateTime(2027, 7, 29)), 'san_felix');
+    expect(codigoDeFecha(DateTime(2027, 1, 8)), 'san_luciano');
+    expect(codigoDeFecha(DateTime(2027, 2, 12)), 'san_eulalia_barcelona');
+    expect(codigoDeFecha(DateTime(2027, 1, 20)), 'san_fabian_sebastian');
+    expect(codigoDeFecha(DateTime(2027, 7, 27)), 'san_cristobal');
     expect(colorDeCodigo('san_roman'), colorMartires);
   });
 }
