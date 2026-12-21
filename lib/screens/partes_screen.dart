@@ -5,6 +5,7 @@ import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/services/textos_misa.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 
@@ -57,6 +58,40 @@ class PartesScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                     ],
+                    // Las horas del breviario de ese día, si ya están (20/12/2026)
+                    FutureBuilder<List<String>>(
+                      future: horasDe(fiesta.codigo),
+                      builder: (context, s) {
+                        final horas = s.data ?? const [];
+                        if (horas.isEmpty) return const SizedBox.shrink();
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const SizedBox(height: 16),
+                            Text(
+                              tituloHoras(idioma),
+                              textAlign: TextAlign.center,
+                              style: _cardo.copyWith(fontSize: 21, fontWeight: FontWeight.w700, color: tinta),
+                            ),
+                            const SizedBox(height: 16),
+                            for (final h in horas) ...[
+                              _Parte(
+                                nombre: (
+                                  titulo: nombreHora(h, idioma),
+                                  detalle: idioma == 'en' ? 'Breviary of 1502' : 'Breviario de 1502',
+                                ),
+                                color: colorDeCodigo(fiesta.codigo),
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => FiestaScreen(fiesta: fiesta, hora: h)),
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -129,4 +164,11 @@ class _Parte extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Lo que se abre al elegir una misa: sus partes en recuadros, o directamente sus textos si tiene una sola
+/// (el Viernes Santo, sin misa de los fieles; 20/12/2026)
+Widget pantallaDeMisa(Fiesta fiesta) {
+  final partes = partesDe(fiesta);
+  return partes.length == 1 ? FiestaScreen(fiesta: fiesta, parte: partes.single) : PartesScreen(fiesta: fiesta);
 }

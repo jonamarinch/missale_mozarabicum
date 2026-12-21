@@ -152,7 +152,7 @@ class _ProximaCelebracion extends ConsumerWidget {
     void abrir(Fiesta f, {bool lecturas = false}) => Navigator.push(
           context,
           MaterialPageRoute(
-              builder: (_) => lecturas ? FiestaScreen(fiesta: f, soloLecturas: true) : PartesScreen(fiesta: f)),
+              builder: (_) => lecturas ? FiestaScreen(fiesta: f, soloLecturas: true) : pantallaDeMisa(f)),
         );
 
     // En las celebraciones de blanco, tarjeta blanca con letra oscura

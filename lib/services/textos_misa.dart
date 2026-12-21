@@ -15,11 +15,16 @@ enum ParteMisa { preparacion, palabra, fieles }
 /// Título latino con el que empieza la misa de los fieles, igual en todas las misas
 const _inicioFieles = 'INCIPIT MISSA FIDELIUM';
 
+/// Celebraciones sin misa de los fieles: el Viernes Santo (misal, págs. 167-174), en una sola parte
+const _sinMisaDeLosFieles = {'cua_viernes_santo'};
+
 /// Partes que tiene una misa: las diarias no llevan preparación
-List<ParteMisa> partesDe(Fiesta fiesta) => [
-      for (final p in ParteMisa.values)
-        if (p != ParteMisa.preparacion || !fiesta.diaria) p
-    ];
+List<ParteMisa> partesDe(Fiesta fiesta) => _sinMisaDeLosFieles.contains(fiesta.codigo)
+    ? [ParteMisa.palabra]
+    : [
+        for (final p in ParteMisa.values)
+          if (p != ParteMisa.preparacion || !fiesta.diaria) p
+      ];
 
 /// El título de la fiesta y los textos de una parte. Entre las tres está la misa entera.
 List<Texto> textosDeParte(List<Texto> textos, ParteMisa parte) {

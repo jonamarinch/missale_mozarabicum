@@ -159,7 +159,7 @@ class CalendarioScreen extends ConsumerWidget {
                                     MaterialPageRoute(
                                         builder: (_) => soloLecturas
                                             ? FiestaScreen(fiesta: f, soloLecturas: true)
-                                            : PartesScreen(fiesta: f)),
+                                            : pantallaDeMisa(f)),
                                   ),
                           orElse: () => null,
                         ),

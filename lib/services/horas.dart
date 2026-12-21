@@ -1,0 +1,69 @@
+// Las horas del Breviario de 1502 (20/12/2026): van dentro de la app, en assets/horas/, con los mismos campos
+// que los textos de la misa (las genera src/horas.py del importador). No se leen de Firestore.
+
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:missale_mozarabicum/models/texto.dart';
+
+/// Las horas en el orden del breviario: el día empieza en las vísperas de la víspera («visperas», la tarde
+/// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
+const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2'];
+
+String nombreHora(String hora, String idioma) => switch ((idioma, hora)) {
+      ('la', 'visperas') => 'Ad Vesperos',
+      ('la', 'completas') => 'Ad Completas',
+      ('la', 'maitines') => 'Ad Matutinum',
+      ('la', 'aurora') => 'Ad Auroram',
+      ('la', 'prima') => 'Ad Primam',
+      ('la', 'tercia') => 'Ad Tertiam',
+      ('la', 'sexta') => 'Ad Sextam',
+      ('la', 'nona') => 'Ad Nonam',
+      ('la', 'visperas2') => 'Exeunte vespera',
+      ('en', 'visperas') => 'First Vespers',
+      ('en', 'completas') => 'Compline',
+      ('en', 'maitines') => 'Matins',
+      ('en', 'aurora') => 'Dawn',
+      ('en', 'prima') => 'Prime',
+      ('en', 'tercia') => 'Terce',
+      ('en', 'sexta') => 'Sext',
+      ('en', 'nona') => 'None',
+      ('en', 'visperas2') => 'Second Vespers',
+      (_, 'visperas') => 'Primeras vísperas',
+      (_, 'completas') => 'Completas',
+      (_, 'maitines') => 'Maitines',
+      (_, 'aurora') => 'Aurora',
+      (_, 'prima') => 'Prima',
+      (_, 'tercia') => 'Tercia',
+      (_, 'sexta') => 'Sexta',
+      (_, 'nona') => 'Nona',
+      (_, 'visperas2') => 'Segundas vísperas',
+      _ => hora,
+    };
+
+String tituloHoras(String idioma) => switch (idioma) {
+      'en' => 'Liturgy of the Hours',
+      'la' => 'Officium divinum',
+      _ => 'Liturgia de las Horas',
+    };
+
+Map<String, List<String>>? _indice;
+
+/// Horas que tiene un día, en su orden; vacía si no tiene ninguna
+Future<List<String>> horasDe(String codigo) async {
+  if (_indice == null) {
+    try {
+      final datos = jsonDecode(await rootBundle.loadString('assets/horas/indice.json')) as Map<String, dynamic>;
+      _indice = {for (final e in datos.entries) e.key: List<String>.from(e.value as List)};
+    } catch (_) {
+      _indice = {};
+    }
+  }
+  return _indice![codigo] ?? const [];
+}
+
+/// Los textos de una hora de un día, en orden
+Future<List<Texto>> textosDeHora(String codigo, String hora) async {
+  final datos = jsonDecode(await rootBundle.loadString('assets/horas/${codigo}_$hora.json')) as List;
+  return [for (final d in datos) Texto.fromFirestore(Map<String, dynamic>.from(d as Map))];
+}

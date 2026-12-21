@@ -4,6 +4,7 @@ import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/models/app_settings.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
+import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/services/textos_misa.dart';
 import 'package:missale_mozarabicum/widgets/render_texto_fiesta.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
@@ -20,7 +21,10 @@ class FiestaScreen extends ConsumerStatefulWidget {
   /// Parte de la Misa que se muestra; null, entera
   final ParteMisa? parte;
 
-  const FiestaScreen({super.key, required this.fiesta, this.soloLecturas = false, this.parte});
+  /// Hora del breviario que se muestra en lugar de la misa (`visperas`, `maitines`…)
+  final String? hora;
+
+  const FiestaScreen({super.key, required this.fiesta, this.soloLecturas = false, this.parte, this.hora});
 
   @override
   ConsumerState<FiestaScreen> createState() => _FiestaScreenState();
@@ -46,11 +50,14 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
   }
 
   Future<void> _loadTextos() async {
-    final textos = await cargarTextosMisa(widget.fiesta);
+    final hora = widget.hora;
+    final textos = hora != null ? await textosDeHora(widget.fiesta.codigo, hora) : await cargarTextosMisa(widget.fiesta);
     if (!mounted) return;
     setState(() {
       final parte = widget.parte;
-      _textos = widget.soloLecturas
+      _textos = hora != null
+          ? textos
+          : widget.soloLecturas
           ? soloLecturas(textos)
           : parte != null
               ? textosDeParte(textos, parte)
@@ -105,7 +112,9 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
 
     final parte = widget.parte;
     final partes = partesDe(widget.fiesta);
-    final siguiente = parte == null || parte == partes.last ? null : partes[partes.indexOf(parte) + 1];
+    final hora = widget.hora;
+    final siguiente =
+        hora != null || parte == null || parte == partes.last ? null : partes[partes.indexOf(parte) + 1];
 
     // Solo lo que pertenece a la edición y tiene texto en este idioma
     final visibles =
@@ -114,11 +123,11 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: parte == null
+        title: parte == null && hora == null
             ? null
             : FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(nombreParte(parte, idiomaElegido).titulo,
+                child: Text(hora != null ? nombreHora(hora, idiomaElegido) : nombreParte(parte!, idiomaElegido).titulo,
                     style: const TextStyle(fontFamily: 'Cardo', fontSize: 19, fontWeight: FontWeight.w700)),
               ),
         actions: [

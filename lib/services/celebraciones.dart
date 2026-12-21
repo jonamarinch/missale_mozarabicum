@@ -17,6 +17,9 @@ const Color colorBlanco = Color(0xFFFFFFFF);
 /// Verde: los domingos corrientes (después de la octava de Epifanía y después de Pentecostés)
 const Color colorOrdinario = Color(0xFF3B7A3B);
 
+/// Negro: el Viernes Santo, con casulla negra (misal, pág. 172; 20/12/2026)
+const Color colorNegro = Color(0xFF2B2B2B);
+
 DateTime _dia(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// Un día más n días de calendario (sin que el cambio de hora lo desplace)
@@ -24,10 +27,20 @@ DateTime masDias(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 
 /// Domingo de Pascua (cómputo gregoriano)
 DateTime pascuaDe(int y) {
-  final a = y % 19, b = y ~/ 100, c = y % 100, d = b ~/ 4, e = b % 4, f = (b + 8) ~/ 25, g = (b - f + 1) ~/ 3;
-  final h = (19 * a + b - d - g + 15) % 30, i = c ~/ 4, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  final a = y % 19,
+      b = y ~/ 100,
+      c = y % 100,
+      d = b ~/ 4,
+      e = b % 4,
+      f = (b + 8) ~/ 25,
+      g = (b - f + 1) ~/ 3;
+  final h = (19 * a + b - d - g + 15) % 30,
+      i = c ~/ 4,
+      k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7;
   final m = (a + 11 * h + 22 * l) ~/ 451;
-  return DateTime(y, (h + l - 7 * m + 114) ~/ 31, ((h + l - 7 * m + 114) % 31) + 1);
+  return DateTime(
+      y, (h + l - 7 * m + 114) ~/ 31, ((h + l - 7 * m + 114) % 31) + 1);
 }
 
 /// Domingos después de la octava de Epifanía (Missale mixtum, págs. 64-88): desde el primer domingo después del
@@ -48,9 +61,10 @@ Map<DateTime, String> _despuesDeEpifania(int y) {
 }
 
 /// Domingos de Cuaresma (Missale mixtum, págs. 94-160): del primero, seis semanas antes de Pascua, al quinto,
-/// dos semanas antes (el sexto es el de Ramos).
+/// dos semanas antes; el sexto es el de Ramos (págs. 148-157), con la bendición de los ramos y la procesión.
 Map<DateTime, String> _cuaresma(int y) => {
       for (var n = 1; n <= 5; n++) masDias(pascuaDe(y), -7 * (7 - n)): 'cua$n',
+      masDias(pascuaDe(y), -7): 'cua_ramos',
     };
 
 /// Domingos de Pascua (Missale mixtum, págs. 194-249): el de Resurrección y los cinco siguientes
@@ -73,24 +87,62 @@ Map<DateTime, String> _despuesDePentecostes(int y) => {
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
 /// sábado 4 si el 5 es domingo. La Epifanía no se traslada nunca.
 Map<DateTime, String> _principioDeEnero(int y) => {
-      if (DateTime(y, 1, 1).weekday == DateTime.sunday) DateTime(y, 1, 2): 'nav3',
+      if (DateTime(y, 1, 1).weekday == DateTime.sunday)
+        DateTime(y, 1, 2): 'nav3',
       for (var d = 2; d <= 5; d++)
-        if (DateTime(y, 1, d).weekday == DateTime.sunday) DateTime(y, 1, d): 'nav3',
+        if (DateTime(y, 1, d).weekday == DateTime.sunday)
+          DateTime(y, 1, d): 'nav3',
       DateTime(y, 1, 1): 'nav2',
-      DateTime(y, 1, DateTime(y, 1, 5).weekday == DateTime.sunday ? 4 : 5): 'nav_ayuno',
+      DateTime(y, 1, DateTime(y, 1, 5).weekday == DateTime.sunday ? 4 : 5):
+          'nav_ayuno',
       DateTime(y, 1, 6): 'nav4',
+    };
+
+/// Ferias del Missale mixtum (20/12/2026): el Miércoles de Ceniza (págs. 89-98), los miércoles y viernes de Cuaresma (págs. 99-160), el Miércoles Santo,
+/// la semana de Pascua (págs. 198-217) y la vigilia de Pentecostés. En esos días no se celebra el santo.
+Map<DateTime, String> _ferias(int y) {
+  final pascua = pascuaDe(y);
+  return {
+    for (var n = 1; n <= 5; n++) ...{
+      masDias(pascua, -7 * (7 - n) + 3): 'cua${n}_mie',
+      masDias(pascua, -7 * (7 - n) + 5): 'cua${n}_vie',
+    },
+    masDias(pascua, -46): 'cua_ceniza',
+    masDias(pascua, -4): 'cua_mie_santo',
+    masDias(pascua, -3): 'cua_jueves_santo',
+    masDias(pascua, -2): 'cua_viernes_santo',
+    masDias(pascua, -1): 'pas_vigilia',
+    masDias(pascua, 1): 'pas1_lun',
+    masDias(pascua, 2): 'pas1_mar',
+    masDias(pascua, 3): 'pas1_mie',
+    masDias(pascua, 4): 'pas1_jue',
+    masDias(pascua, 5): 'pas1_vie',
+    masDias(pascua, 6): 'pas1_sab',
+    masDias(pascua, 48): 'pen_vigilia',
+  };
+}
+
+/// Ayuno de las calendas de noviembre (misal, págs. 279-283): el breviario de 1502 (fol. 263r) lo pone «tribus
+/// diebus ante festum sancti martini», del 8 al 10 de noviembre, y su domingo antes es el que cae del 2 al 7. Los
+/// santos de esos días se siguen celebrando (20/12/2026).
+Map<DateTime, String> _ayunoDeNoviembre(int y) => {
+      for (var d = 2; d <= 7; d++)
+        if (DateTime(y, 11, d).weekday == DateTime.sunday)
+          DateTime(y, 11, d): 'dpe_ante_ayuno',
+      for (var d = 8; d <= 10; d++) DateTime(y, 11, d): 'ayuno_nov',
     };
 
 /// Una fiesta que cae en domingo de Adviento pasa al día siguiente: los domingos principales no ceden (Regla del
 /// Breviario de 1502: «mutetur festum et alia die sequenti celebretur»; decisión del usuario, 13/12/2026). En los
 /// domingos corrientes se celebra la fiesta. Igual en el domingo antes de Ceniza, en los de Cuaresma y en los de
 /// Pascua, la Ascensión y Pentecostés.
-DateTime _trasladada(DateTime fiesta) => LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
-        _cuaresma(fiesta.year).containsKey(fiesta) ||
-        fiesta == masDias(pascuaDe(fiesta.year), -49) ||
-        _pascua(fiesta.year).containsKey(fiesta)
-    ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
-    : fiesta;
+DateTime _trasladada(DateTime fiesta) =>
+    LiturgicalCalendar.domingosAdviento(fiesta.year).containsKey(fiesta) ||
+            _cuaresma(fiesta.year).containsKey(fiesta) ||
+            fiesta == masDias(pascuaDe(fiesta.year), -49) ||
+            _pascua(fiesta.year).containsKey(fiesta)
+        ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
+        : fiesta;
 
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
 /// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
@@ -112,6 +164,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         // Santos del verano y el otoño: van detrás de los domingos después de Pentecostés porque, si caen en
         // domingo corriente, se celebra el santo (decisión del usuario, 12/12/2026)
         // Santos que el misal manda decir por un común: ceden ante los santos propios (20/12/2026)
+        ..._ayunoDeNoviembre(y),
         ..._santosPorComun(y),
         _trasladada(DateTime(y, 11, 23)): 'san_clemente',
         // Si San Saturnino pasa al lunes 30, que es San Andrés, pasa un día más
@@ -123,6 +176,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         _trasladada(DateTime(y, 12, 21)): 'san_tomas',
         _trasladada(DateTime(y, 12, 18)): 'san_anunciacion',
         ..._santosDelAno(y),
+        ..._ferias(y),
       },
     };
 
@@ -155,6 +209,8 @@ Map<DateTime, String> _santosDelAno(int y) {
     dia(8, 29): 'san_degollacion',
     dia(9, 8): 'san_natividad_virgen',
     dia(9, 14): 'san_exaltacion_cruz',
+    // San Cipriano es el 14 (notas de Lesley a la pág. 379), el día de la Exaltación de la Cruz: pasa al 15
+    dia(9, 15): 'san_cipriano',
     dia(9, 21): 'san_mateo',
     dia(9, 27): 'san_cosme_damian',
     dia(9, 28): 'san_fausto',
@@ -181,21 +237,28 @@ Map<DateTime, String> _santosDelAno(int y) {
     dia(1, 20): 'san_fabian_sebastian',
     dia(7, 27): 'san_cristobal',
     // Si Santa Cecilia cae en domingo de Adviento y pasa al lunes 23, que es San Clemente, pasa un día más
-    (dia(11, 22) == DateTime(y, 11, 23) ? DateTime(y, 11, 24) : dia(11, 22)): 'san_cecilia',
+    (dia(11, 22) == DateTime(y, 11, 23) ? DateTime(y, 11, 24) : dia(11, 22)):
+        'san_cecilia',
   };
 }
 
 /// Código de la celebración de un día; null si no hay ninguna cargada
 String? codigoDeFecha(DateTime d) => celebracionesCercaDe(d.year)[_dia(d)];
 
-/// Violeta para el Adviento; dorado para la Navidad; rojo para los mártires y Pentecostés; blanco para san Juan,
-/// la Anunciación y principios de enero
+/// Violeta para el Adviento, la Cuaresma (con Ramos y Jueves Santo) y los ayunos: Lesley (nota a la pág. 190)
+/// dice que en Cuaresma y en los días de ayuno los ornamentos eran negros, «que ahora son violetas»; negro el
+/// Viernes Santo; dorado para la Navidad; rojo para los mártires (también las vírgenes mártires), los apóstoles,
+/// la Cruz y Pentecostés; blanco para los demás santos (confesores, vírgenes, la Virgen, ángeles) y la Pascua.
+/// El violeta no es nunca el color de un santo: antes del 20/12/2026 los santos que no estaban en ninguna lista
+/// caían en el color por defecto, violeta, por error.
 Color colorDeCodigo(String codigo) {
+  if (codigo == 'cua_viernes_santo') return colorNegro;
   if (const {
     'nav_esteban',
     'nav_inocentes',
     'san_clemente',
     'pen1',
+    'pen_vigilia',
     'san_saturnino',
     'san_andres',
     'san_eulalia',
@@ -214,6 +277,7 @@ Color colorDeCodigo(String codigo) {
     'san_vicente',
     'san_agueda',
     'san_exaltacion_cruz',
+    'san_cipriano',
     'san_julian_basilisa',
     'san_ines',
     'san_cosme_damian',
@@ -282,7 +346,19 @@ Color colorDeCodigo(String codigo) {
     'san_margarita',
     'san_eufemia',
     'san_catalina',
-    'san_barbara'
+    'san_barbara',
+    'san_marcelo_papa',
+    'san_policarpo',
+    'san_valero',
+    'san_ignacio',
+    'san_blas',
+    'san_urbano',
+    'san_apolinar',
+    'san_leodegario',
+    'san_eugenio',
+    'san_caprasio',
+    'san_quintin',
+    'san_adrian'
   }.contains(codigo)) {
     return colorMartires;
   }
@@ -305,8 +381,11 @@ Color colorDeCodigo(String codigo) {
       codigo.startsWith('pas')) {
     return colorBlanco;
   }
+  // Los demás santos (confesores, vírgenes) van en blanco; los mártires están arriba, en rojo (20/12/2026)
+  if (codigo.startsWith('san_')) return colorBlanco;
   if (codigo == 'nav_ayuno' || codigo.startsWith('cua')) return colorAdviento;
-  if (codigo.startsWith('dep') || codigo.startsWith('dpe')) return colorOrdinario;
+  if (codigo.startsWith('dep') || codigo.startsWith('dpe'))
+    return colorOrdinario;
   return codigo.startsWith('nav') ? colorNavidad : colorAdviento;
 }
 
@@ -316,14 +395,16 @@ Color colorDeFecha(DateTime d) => colorDeCodigo(codigoDeFecha(d) ?? '');
 ({DateTime fecha, String codigo}) proximaCelebracion(DateTime desde) {
   final hoy = _dia(desde);
   final todas = celebracionesCercaDe(hoy.year);
-  final fecha = (todas.keys.where((d) => !d.isBefore(hoy)).toList()..sort()).first;
+  final fecha =
+      (todas.keys.where((d) => !d.isBefore(hoy)).toList()..sort()).first;
   return (fecha: fecha, codigo: todas[fecha]!);
 }
 
 /// Días de calendario entre dos fechas (sin que el cambio de hora descuente uno)
-int diasHasta(DateTime desde, DateTime hasta) => DateTime.utc(hasta.year, hasta.month, hasta.day)
-    .difference(DateTime.utc(desde.year, desde.month, desde.day))
-    .inDays;
+int diasHasta(DateTime desde, DateTime hasta) =>
+    DateTime.utc(hasta.year, hasta.month, hasta.day)
+        .difference(DateTime.utc(desde.year, desde.month, desde.day))
+        .inDays;
 
 /// Santos que el misal manda decir enteros por un común («Omnia dicantur unius Confessoris…»), generados con
 /// src/misal1755/santos_por_comun.py (20/12/2026). Se trasladan como los demás santos y ceden ante los propios; en
@@ -428,6 +509,22 @@ Map<DateTime, String> _santosPorComun(int y) {
     dia(9, 16): 'san_eufemia',
     dia(11, 25): 'san_catalina',
     dia(12, 4): 'san_barbara',
+    dia(1, 16): 'san_marcelo_papa',
+    dia(1, 26): 'san_policarpo',
+    dia(1, 29): 'san_valero',
+    dia(2, 1): 'san_ignacio',
+    dia(2, 3): 'san_blas',
+    dia(5, 25): 'san_urbano',
+    dia(7, 23): 'san_apolinar',
+    dia(10, 2): 'san_leodegario',
+    dia(11, 15): 'san_eugenio',
+    dia(10, 20): 'san_caprasio',
+    dia(10, 31): 'san_quintin',
+    dia(1, 23): 'san_ildefonso',
+    dia(1, 25): 'san_conversion_pablo',
+    dia(2, 4): 'san_gilberto',
+    dia(2, 10): 'san_escolastica',
+    dia(3, 4): 'san_adrian',
   };
   santos.removeWhere((f, _) => !f.isBefore(ramos) && f.isBefore(finPascua));
   return santos;

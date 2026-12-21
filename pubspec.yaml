@@ -82,6 +82,7 @@ flutter:
 
   assets:
     - assets/fonts/
+    - assets/horas/
     - assets/laminas/
     - assets/rosario/
     - assets/textos/
