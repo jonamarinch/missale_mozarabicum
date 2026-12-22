@@ -4,6 +4,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "adv2": [
@@ -11,6 +14,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "adv3": [
@@ -18,6 +24,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "adv4": [
@@ -25,6 +34,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "adv5": [
@@ -32,6 +44,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "adv6": [
@@ -39,6 +54,37 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
+ ],
+ "nav1": [
+  "visperas",
+  "maitines"
+ ],
+ "nav2": [
+  "visperas",
+  "maitines"
+ ],
+ "nav3": [
+  "visperas",
+  "maitines"
+ ],
+ "nav4": [
+  "visperas",
+  "maitines"
+ ],
+ "nav_esteban": [
+  "visperas",
+  "maitines"
+ ],
+ "nav_inocentes": [
+  "visperas",
+  "maitines"
+ ],
+ "nav_juan": [
+  "visperas",
+  "maitines"
  ]
 }
