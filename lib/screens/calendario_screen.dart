@@ -6,6 +6,7 @@ import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
 import 'package:missale_mozarabicum/screens/partes_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/dias_breviario.dart';
 import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
@@ -22,6 +23,13 @@ final fiestaProvider = FutureProvider.autoDispose<fiesta.Fiesta?>((ref) async {
   return fiesta.getFiesta(codigo);
 });
 
+/// Fiesta de la fecha elegida en el calendario del breviario, que tiene también días sin misa (24/12/2026)
+final fiestaBreviarioProvider = FutureProvider.autoDispose<fiesta.Fiesta?>((ref) async {
+  final date = ref.watch(selectedDateProvider);
+  final codigo = codigoDelBreviario(date, (await indiceDeHoras()).keys.toSet());
+  return codigo == null ? null : fichaDelBreviario(codigo);
+});
+
 /// Se elige una celebración en el calendario y se abre su Misa o solo sus lecturas
 class CalendarioScreen extends ConsumerWidget {
   final bool soloLecturas;
@@ -34,16 +42,15 @@ class CalendarioScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedDate = ref.watch(selectedDateProvider);
-    final fiestaAsync = ref.watch(fiestaProvider);
+    final fiestaAsync = ref.watch(conHoras != null ? fiestaBreviarioProvider : fiestaProvider);
     final idioma = ref.watch(localeProvider).languageCode;
     final calendarLocale = ref.watch(calendarLocaleForTableCalendarProvider);
     rememberLastValidCalendarLocale(ref);
     final colores = Theme.of(context).colorScheme;
 
-    bool esElegible(DateTime d) {
-      final codigo = codigoDeFecha(d);
-      return codigo != null && (conHoras?.contains(codigo) ?? true);
-    }
+    final horas = conHoras;
+    bool esElegible(DateTime d) => (horas == null ? codigoDeFecha(d) : codigoDelBreviario(d, horas)) != null;
+    Color colorDe(DateTime d) => horas == null ? colorDeFecha(d) : colorDelBreviario(d, horas);
 
     return Scaffold(
       appBar: AppBar(
@@ -123,8 +130,8 @@ class CalendarioScreen extends ConsumerWidget {
                       ),
                       calendarBuilders: CalendarBuilders(
                         // El día elegido, relleno con el color de su tiempo
-                        selectedBuilder: (context, day, focusedDay) => _Dia(dia: day, elegido: true),
-                        defaultBuilder: (context, day, focusedDay) => esElegible(day) ? _Dia(dia: day) : null,
+                        selectedBuilder: (context, day, focusedDay) => _Dia(dia: day, color: colorDe(day), elegido: true),
+                        defaultBuilder: (context, day, focusedDay) => esElegible(day) ? _Dia(dia: day, color: colorDe(day)) : null,
                       ),
                     ),
 
@@ -227,13 +234,13 @@ class CalendarioScreen extends ConsumerWidget {
 /// El blanco lleva borde gris para que se vea sobre el fondo claro.
 class _Dia extends StatelessWidget {
   final DateTime dia;
+  final Color color;
   final bool elegido;
 
-  const _Dia({required this.dia, this.elegido = false});
+  const _Dia({required this.dia, required this.color, this.elegido = false});
 
   @override
   Widget build(BuildContext context) {
-    final color = colorDeFecha(dia);
     final blanco = color == colorBlanco;
     final claro = Theme.of(context).brightness == Brightness.light;
     final Color borde, letra;

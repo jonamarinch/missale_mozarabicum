@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/dias_breviario.dart';
 import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/screens/portada_screen.dart';
 import 'package:flutter/material.dart';
@@ -19,9 +21,20 @@ void main() {
     expect(proximoDiaConHoras(DateTime(2026, 12, 24, 20), con), DateTime(2026, 12, 25));
     // El 29 de diciembre, Santiago; el 5 de enero, la vigilia de la Epifanía
     expect(proximoDiaConHoras(DateTime(2026, 12, 29), con), DateTime(2026, 12, 29));
-    expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2027, 1, 1));
-    expect(proximoDiaConHoras(DateTime(2027, 1, 4), con), DateTime(2027, 1, 5));
-    expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 11, 14));
+    expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 31));
+    // San Juan Crisóstomo, por el común de un confesor pontífice
+    expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 27));
+  });
+
+  test('días del breviario sin misa', () {
+    const con = {'san_silvestre', 'ayuno_epi1', 'ayuno_epi2', 'nav_ayuno', 'nav2', 'nav3', 'nav4'};
+    List<String?> enero(int a) => [for (var d = 1; d <= 6; d++) codigoDelBreviario(DateTime(a, 1, d), con)];
+    expect(enero(2027), ['nav2', 'ayuno_epi1', 'nav3', 'ayuno_epi2', 'nav_ayuno', 'nav4']);
+    expect(enero(2031), ['nav2', 'ayuno_epi1', 'ayuno_epi2', 'nav_ayuno', 'nav3', 'nav4']);
+    expect(codigoDelBreviario(DateTime(2026, 12, 31), con), 'san_silvestre');
+    // Sin horas cargadas, el día no se enciende; y nunca pasa al calendario de las misas
+    expect(codigoDelBreviario(DateTime(2027, 1, 4), {'nav4'}), isNull);
+    expect(codigoDeFecha(DateTime(2026, 12, 31)), isNull);
   });
 
   testWidgets('la portada lleva al breviario', (tester) async {

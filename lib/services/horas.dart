@@ -5,7 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
-import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/dias_breviario.dart';
 
 /// Las horas en el orden del breviario: el día empieza en las vísperas de la víspera («visperas», la tarde
 /// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
@@ -70,8 +70,8 @@ Future<List<String>> horasDe(String codigo) async => (await indiceDeHoras())[cod
 DateTime? proximoDiaConHoras(DateTime desde, Set<String> conHoras) {
   final hoy = DateTime(desde.year, desde.month, desde.day);
   final dias = [
-    for (final e in celebracionesCercaDe(hoy.year).entries)
-      if (!e.key.isBefore(hoy) && conHoras.contains(e.value)) e.key
+    for (final d in diasDelBreviario(hoy.year, conHoras).keys)
+      if (!d.isBefore(hoy)) d
   ]..sort();
   return dias.firstOrNull;
 }

@@ -46,6 +46,12 @@ class PortadaScreen extends ConsumerWidget {
       abrir(CalendarioScreen(conHoras: conHoras));
     }
 
+    // Tras elegir en el breviario un día sin misa, el calendario de las misas vuelve a la próxima celebración
+    void abrirCalendario(CalendarioScreen calendario) {
+      if (codigoDeFecha(ref.read(selectedDateProvider)) == null) ref.invalidate(selectedDateProvider);
+      abrir(calendario);
+    }
+
     void pronto(String nombre) => ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text('$nombre: ${t.prontoAviso.toLowerCase()}.')));
@@ -55,7 +61,7 @@ class PortadaScreen extends ConsumerWidget {
         icono: Icons.menu_book_outlined,
         titulo: t.liturgia,
         detalle: t.liturgiaDetalle,
-        onTap: () => abrir(const CalendarioScreen()),
+        onTap: () => abrirCalendario(const CalendarioScreen()),
       ),
       _Tarjeta(
         icono: Icons.schedule,
@@ -67,7 +73,7 @@ class PortadaScreen extends ConsumerWidget {
         icono: Icons.auto_stories_outlined,
         titulo: t.lecturas,
         detalle: t.lecturasDetalle,
-        onTap: () => abrir(const CalendarioScreen(soloLecturas: true)),
+        onTap: () => abrirCalendario(const CalendarioScreen(soloLecturas: true)),
       ),
       for (final p in adicionales)
         _Tarjeta(icono: p.icono, titulo: p.titulo, detalle: p.detalle, onTap: () => abrir(p.pantalla)),
