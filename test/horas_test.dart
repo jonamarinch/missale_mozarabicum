@@ -55,6 +55,27 @@ void main() {
     expect(colorDelBreviario(DateTime(2026, 12, 29), con), colorDeCodigo('san_policarpo'));
   });
 
+  test('los días libres del tiempo corriente son de diario o de Santa María', () {
+    final con = indice.keys.toSet();
+    expect(codigoDelBreviario(DateTime(2027, 2, 8), con), 'feria2'); // lunes antes de la Ceniza
+    expect(codigoDelBreviario(DateTime(2027, 2, 11), con), isNull); // ya es Cuaresma
+    expect(codigoDelBreviario(DateTime(2027, 6, 10), con), 'feria5');
+    expect(codigoDelBreviario(DateTime(2027, 8, 21), con), 'sabado_santa_maria');
+    expect(codigoDelBreviario(DateTime(2027, 11, 3), con), 'feria4');
+    // Los domingos, el Corpus (27 de mayo) y los días con santo no son de diario
+    expect(codigoDelBreviario(DateTime(2027, 9, 19), con), isNot(startsWith('feria')));
+    expect(codigoDelBreviario(DateTime(2027, 5, 27), con), isNot('feria5'));
+    expect(codigoDelBreviario(DateTime(2027, 6, 8), con), isNull);
+    for (final e in diasDelBreviario(2027, con).entries) {
+      if (e.value.startsWith('feria')) {
+        expect(e.value, 'feria${e.key.weekday + 1}');
+        expect(codigoDeFecha(e.key), isNull);
+      }
+    }
+    expect(nombreHora('visperas2', 'es', codigo: 'feria2'), 'Vísperas');
+    expect(nombreHora('visperas2', 'es'), 'Segundas vísperas');
+  });
+
   testWidgets('la portada lleva al breviario', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await initializeDateFormatting();

@@ -127,7 +127,7 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
             ? null
             : FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(hora != null ? nombreHora(hora, idiomaElegido) : nombreParte(parte!, idiomaElegido).titulo,
+                child: Text(hora != null ? nombreHora(hora, idiomaElegido, codigo: widget.fiesta.codigo) : nombreParte(parte!, idiomaElegido).titulo,
                     style: const TextStyle(fontFamily: 'Cardo', fontSize: 19, fontWeight: FontWeight.w700)),
               ),
         actions: [
@@ -158,7 +158,7 @@ class _FiestaScreenState extends ConsumerState<FiestaScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (!fiestasCargadas.contains(widget.fiesta.codigo))
+                        if (widget.hora == null && !fiestasCargadas.contains(widget.fiesta.codigo))
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                             child: Text(

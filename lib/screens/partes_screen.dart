@@ -4,7 +4,7 @@ import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
-import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/dias_breviario.dart';
 import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/services/textos_misa.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
@@ -53,7 +53,7 @@ class PartesScreen extends ConsumerWidget {
                     for (final p in partes) ...[
                       _Parte(
                         nombre: nombreParte(p, idioma),
-                        color: colorDeCodigo(fiesta.codigo),
+                        color: colorDeOficio(fiesta.codigo),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => FiestaScreen(fiesta: fiesta, parte: p)),
@@ -80,10 +80,10 @@ class PartesScreen extends ConsumerWidget {
                             for (final h in horas) ...[
                               _Parte(
                                 nombre: (
-                                  titulo: nombreHora(h, idioma),
+                                  titulo: nombreHora(h, idioma, codigo: fiesta.codigo),
                                   detalle: idioma == 'en' ? 'Breviary of 1502' : 'Breviario de 1502',
                                 ),
-                                color: colorDeCodigo(fiesta.codigo),
+                                color: colorDeOficio(fiesta.codigo),
                                 onTap: () => Navigator.push(
                                   context,
                                   MaterialPageRoute(builder: (_) => FiestaScreen(fiesta: fiesta, hora: h)),

@@ -11,7 +11,11 @@ import 'package:missale_mozarabicum/services/dias_breviario.dart';
 /// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
 const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2'];
 
-String nombreHora(String hora, String idioma) => switch ((idioma, hora)) {
+/// Los días de diario solo tienen unas vísperas, las de su tarde: se llaman «Vísperas», sin más
+String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((idioma, hora)) {
+      ('la', 'visperas2') when codigo.startsWith('feria') => 'Ad Vesperos',
+      ('en', 'visperas2') when codigo.startsWith('feria') => 'Vespers',
+      (_, 'visperas2') when codigo.startsWith('feria') => 'Vísperas',
       ('la', 'visperas') => 'Ad Vesperos',
       ('la', 'completas') => 'Ad Completas',
       ('la', 'maitines') => 'Ad Matutinum',

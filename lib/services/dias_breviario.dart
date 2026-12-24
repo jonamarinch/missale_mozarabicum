@@ -42,6 +42,21 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'In octava Epiphanie',
       tiempo: 'nav',
     ),
+    for (final (n, es, en, la) in const [
+      (2, 'Lunes', 'Monday', 'Feria II'),
+      (3, 'Martes', 'Tuesday', 'Feria III'),
+      (4, 'Miércoles', 'Wednesday', 'Feria IV'),
+      (5, 'Jueves', 'Thursday', 'Feria V'),
+      (6, 'Viernes', 'Friday', 'Feria VI'),
+    ])
+      Fiesta(codigo: 'feria$n', nombre_es: es, nombre_en: en, nombre_la: la, tiempo: 'dep'),
+    Fiesta(
+      codigo: 'sabado_santa_maria',
+      nombre_es: 'Santa María en sábado',
+      nombre_en: 'Saint Mary on Saturday',
+      nombre_la: 'Sabbato sancte Marie',
+      tiempo: 'dep',
+    ),
   ])
     f.codigo: f
 };
@@ -68,6 +83,44 @@ Map<DateTime, String> _diasSoloHoras(int y) {
   };
 }
 
+/// Días que el calendario impreso del breviario (imágenes 9-20) deja sin santo, por meses. Solo en ellos se
+/// reza el oficio de diario o, los sábados, el de Santa María: los demás tienen su santo, aunque aún no tenga
+/// horas en la app. Fuera quedan el 27 de junio y el 14 de julio (santo añadido a mano) y los días de ayuno
+/// antes de San Cipriano y de San Martín.
+const _diasLibres = <int, Set<int>>{
+  2: {8, 11, 15, 18, 19, 21, 25, 26, 27},
+  3: {4, 5, 6, 9},
+  5: {13, 15, 16, 17, 18, 20, 22, 23, 27, 29, 30},
+  6: {3, 4, 5, 6, 7, 10, 21},
+  7: {3, 4, 5, 8, 19},
+  8: {16, 21, 31},
+  9: {3, 4, 6, 7, 19, 24, 25},
+  10: {3, 5, 10, 11, 12, 16, 19, 26},
+  11: {3, 4, 5, 14},
+};
+
+/// Oficio de diario (fols. 54v-61v) y de Santa María en sábado (61v-63r), en el tiempo corriente: entre el
+/// primer domingo después de la octava de la Epifanía y la Ceniza, y desde el lunes siguiente a la octava de
+/// Pentecostés hasta el Adviento. El libro solo trae una semana, que se repite.
+Map<DateTime, String> _diasDeDiario(int y) {
+  final pascua = pascuaDe(y), ceniza = masDias(pascua, -46), trasPentecostes = masDias(pascua, 57);
+  final bisiesto = DateTime(y, 2, 29).month == 2;
+  var adviento = DateTime(y, 12, 24);
+  while (adviento.weekday != DateTime.sunday) {
+    adviento = masDias(adviento, -1);
+  }
+  adviento = masDias(adviento, -35);
+  return {
+    for (final MapEntry(key: mes, value: dias) in _diasLibres.entries)
+      for (final n in dias)
+        // En los bisiestos, San Matías pasa al 25 de febrero y con él se corren un día los siguientes
+        if (DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n) case final d
+            when d.weekday != DateTime.sunday &&
+                (d.isBefore(ceniza) || (!d.isBefore(trasPentecostes) && d.isBefore(adviento))))
+          d: d.weekday == DateTime.saturday ? 'sabado_santa_maria' : 'feria${d.weekday + 1}',
+  };
+}
+
 /// Días en que el calendario del breviario de 1502 (imágenes 9-20) no coincide con el de las misas: en las
 /// horas mandan las fechas del libro (24/12/2026). El 29 de diciembre es Santo Tomás de Canterbury y el 30,
 /// la traslación de Santiago, que en el misal tiene la misa el 29; San Pablo ermitaño, el 9 de enero (su misa, el 15)
@@ -82,11 +135,16 @@ Map<DateTime, String> _fechasDelLibro(int y) => {
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
   final delLibro = {for (var y = year - 1; y <= year + 1; y++) ..._fechasDelLibro(y)};
   final cambiados = delLibro.values.toSet();
+  final misas = celebracionesCercaDe(year);
   return {
+    // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _diasDeDiario(y).entries)
+        if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasSoloHoras(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,
-    for (final e in celebracionesCercaDe(year).entries)
+    for (final e in misas.entries)
       if (conHoras.contains(e.value) && !cambiados.contains(e.value)) e.key: e.value,
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
@@ -101,9 +159,13 @@ String? codigoDelBreviario(DateTime d, Set<String> conHoras) =>
 Future<Fiesta?> fichaDelBreviario(String codigo) async => fichasSoloHoras[codigo] ?? await getFiesta(codigo);
 
 /// Color de un día del breviario
-Color colorDelBreviario(DateTime d, Set<String> conHoras) {
-  final codigo = codigoDelBreviario(d, conHoras) ?? '';
+Color colorDelBreviario(DateTime d, Set<String> conHoras) => colorDeOficio(codigoDelBreviario(d, conHoras) ?? '');
+
+/// Color de un oficio: los días de diario, en verde, como los domingos corrientes; Santa María, en blanco
+Color colorDeOficio(String codigo) {
   // La octava, con el color de su fiesta; Santo Tomás, en rojo, como los demás mártires
+  if (codigo.startsWith('feria')) return colorOrdinario;
+  if (codigo == 'sabado_santa_maria') return colorBlanco;
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
     'san_tomas_canterbury' => 'san_policarpo',
