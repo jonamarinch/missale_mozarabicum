@@ -28,6 +28,13 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'Secundus dies jejunii Epiphanie',
       tiempo: 'nav',
     ),
+    Fiesta(
+      codigo: 'octava_epifania',
+      nombre_es: 'Octava de la Epifanía',
+      nombre_en: 'Octave of the Epiphany',
+      nombre_la: 'In octava Epiphanie',
+      tiempo: 'nav',
+    ),
   ])
     f.codigo: f
 };
@@ -48,6 +55,8 @@ Map<DateTime, String> _diasSoloHoras(int y) {
   return {
     primero: 'ayuno_epi1',
     segundo: 'ayuno_epi2',
+    // «In octava Epyphanie Domini omnia dicantur sicut in die» (fol. 334r)
+    DateTime(y, 1, 13): 'octava_epifania',
     DateTime(y, 12, 31): 'san_silvestre',
   };
 }
@@ -69,4 +78,8 @@ String? codigoDelBreviario(DateTime d, Set<String> conHoras) =>
 Future<Fiesta?> fichaDelBreviario(String codigo) async => fichasSoloHoras[codigo] ?? await getFiesta(codigo);
 
 /// Color de un día del breviario
-Color colorDelBreviario(DateTime d, Set<String> conHoras) => colorDeCodigo(codigoDelBreviario(d, conHoras) ?? '');
+Color colorDelBreviario(DateTime d, Set<String> conHoras) {
+  final codigo = codigoDelBreviario(d, conHoras) ?? '';
+  // La octava, con el color de su fiesta
+  return colorDeCodigo(codigo == 'octava_epifania' ? 'nav4' : codigo);
+}

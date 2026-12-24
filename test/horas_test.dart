@@ -22,8 +22,11 @@ void main() {
     // El 29 de diciembre, Santiago; el 5 de enero, la vigilia de la Epifanía
     expect(proximoDiaConHoras(DateTime(2026, 12, 29), con), DateTime(2026, 12, 29));
     expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 31));
+    // San Julián y Santa Basilisa, y la octava de la Epifanía
+    expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 7));
+    expect(proximoDiaConHoras(DateTime(2027, 1, 8), con), DateTime(2027, 1, 13));
     // San Juan Crisóstomo, por el común de un confesor pontífice
-    expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 27));
+    expect(proximoDiaConHoras(DateTime(2027, 1, 14), con), DateTime(2027, 1, 27));
   });
 
   test('días del breviario sin misa', () {
