@@ -21,7 +21,7 @@ void main() {
     expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 11, 14));
   });
 
-  testWidgets('la portada lleva a las horas', (tester) async {
+  testWidgets('la portada lleva al breviario', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await initializeDateFormatting();
     tester.view.physicalSize = const Size(400, 1400);
@@ -29,9 +29,9 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: PortadaScreen())));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Liturgy of the Hours'), findsOneWidget);
+    expect(find.text('Breviary'), findsOneWidget);
     await tester.runAsync(() async {
-      await tester.tap(find.text('Liturgy of the Hours'));
+      await tester.tap(find.text('Breviary'));
       await Future<void>.delayed(const Duration(seconds: 1));
     });
     await tester.pump();

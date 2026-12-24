@@ -58,16 +58,16 @@ class PortadaScreen extends ConsumerWidget {
         onTap: () => abrir(const CalendarioScreen()),
       ),
       _Tarjeta(
+        icono: Icons.schedule,
+        titulo: t.breviario,
+        detalle: t.breviarioDetalle,
+        onTap: abrirHoras,
+      ),
+      _Tarjeta(
         icono: Icons.auto_stories_outlined,
         titulo: t.lecturas,
         detalle: t.lecturasDetalle,
         onTap: () => abrir(const CalendarioScreen(soloLecturas: true)),
-      ),
-      _Tarjeta(
-        icono: Icons.schedule,
-        titulo: tituloHoras(idioma),
-        detalle: t.horasDetalle,
-        onTap: abrirHoras,
       ),
       for (final p in adicionales)
         _Tarjeta(icono: p.icono, titulo: p.titulo, detalle: p.detalle, onTap: () => abrir(p.pantalla)),

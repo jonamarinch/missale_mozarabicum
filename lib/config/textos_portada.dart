@@ -3,7 +3,8 @@ import 'package:missale_mozarabicum/services/textos_misa.dart';
 /// Rótulos de la portada en cada idioma
 class TextosPortada {
   final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, rosarioDetalle, catecismo;
-  final String pronto, prontoAviso, hoy, manana, proxima, verMisa, verLecturas, verHoras, horasDetalle, sinConexion;
+  final String pronto, prontoAviso, hoy, manana, proxima, verMisa, verLecturas, verHoras, breviario, breviarioDetalle;
+  final String sinConexion;
 
   const TextosPortada({
     required this.subtitulo,
@@ -22,7 +23,8 @@ class TextosPortada {
     required this.verMisa,
     required this.verLecturas,
     required this.verHoras,
-    required this.horasDetalle,
+    required this.breviario,
+    required this.breviarioDetalle,
     required this.sinConexion,
   });
 }
@@ -43,8 +45,9 @@ const _es = TextosPortada(
   proxima: 'Próxima celebración',
   verMisa: 'Misa',
   verLecturas: 'Lecturas',
-  verHoras: 'Horas',
-  horasDetalle: 'Breviario de 1502',
+  verHoras: 'Liturgia de las Horas',
+  breviario: 'Breviario',
+  breviarioDetalle: 'Liturgia de las Horas, 1502',
   sinConexion: 'No se ha podido conectar. Comprueba la conexión y vuelve a intentarlo.',
 );
 
@@ -64,8 +67,9 @@ const _en = TextosPortada(
   proxima: 'Next celebration',
   verMisa: 'Mass',
   verLecturas: 'Readings',
-  verHoras: 'Hours',
-  horasDetalle: 'Breviary of 1502',
+  verHoras: 'Liturgy of the Hours',
+  breviario: 'Breviary',
+  breviarioDetalle: 'Liturgy of the Hours, 1502',
   sinConexion: 'Could not connect. Check your connection and try again.',
 );
 
@@ -85,8 +89,9 @@ const _la = TextosPortada(
   proxima: 'Proxima celebratio',
   verMisa: 'Missa',
   verLecturas: 'Lectiones',
-  verHoras: 'Horae',
-  horasDetalle: 'Breviarium anni 1502',
+  verHoras: 'Officium divinum',
+  breviario: 'Breviarium',
+  breviarioDetalle: 'Officium divinum, 1502',
   sinConexion: 'Conexio deest.',
 );
 
