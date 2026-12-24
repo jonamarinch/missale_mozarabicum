@@ -70,24 +70,28 @@ Map<DateTime, String> _diasSoloHoras(int y) {
 
 /// Días en que el calendario del breviario de 1502 (imágenes 9-20) no coincide con el de las misas: en las
 /// horas mandan las fechas del libro (24/12/2026). El 29 de diciembre es Santo Tomás de Canterbury y el 30,
-/// la traslación de Santiago, que en el misal tiene la misa el 29
+/// la traslación de Santiago, que en el misal tiene la misa el 29; San Pablo ermitaño, el 9 de enero (su misa, el 15)
 Map<DateTime, String> _fechasDelLibro(int y) => {
+      DateTime(y, 1, 9): 'san_pablo_ermitano',
       DateTime(y, 12, 29): 'san_tomas_canterbury',
       DateTime(y, 12, 30): 'nav_santiago',
     };
 
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
 /// fechas del libro
-Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) => {
-      for (var y = year - 1; y <= year + 1; y++)
-        for (final e in _diasSoloHoras(y).entries)
-          if (conHoras.contains(e.value)) e.key: e.value,
-      for (final e in celebracionesCercaDe(year).entries)
-        if (conHoras.contains(e.value) && e.value != 'nav_santiago') e.key: e.value,
-      for (var y = year - 1; y <= year + 1; y++)
-        for (final e in _fechasDelLibro(y).entries)
-          if (conHoras.contains(e.value)) e.key: e.value,
-    };
+Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
+  final delLibro = {for (var y = year - 1; y <= year + 1; y++) ..._fechasDelLibro(y)};
+  final cambiados = delLibro.values.toSet();
+  return {
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _diasSoloHoras(y).entries)
+        if (conHoras.contains(e.value)) e.key: e.value,
+    for (final e in celebracionesCercaDe(year).entries)
+      if (conHoras.contains(e.value) && !cambiados.contains(e.value)) e.key: e.value,
+    for (final e in delLibro.entries)
+      if (conHoras.contains(e.value)) e.key: e.value,
+  };
+}
 
 /// Código del día en el breviario; null si no tiene horas
 String? codigoDelBreviario(DateTime d, Set<String> conHoras) =>
