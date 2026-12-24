@@ -19,14 +19,17 @@ void main() {
   test('próximo día con horas', () {
     final con = indice.keys.toSet();
     expect(proximoDiaConHoras(DateTime(2026, 12, 24, 20), con), DateTime(2026, 12, 25));
-    // El 29 de diciembre, Santiago; el 5 de enero, la vigilia de la Epifanía
+    // El 29 de diciembre, Santo Tomás de Canterbury; el 30, Santiago; el 5 de enero, la vigilia de la Epifanía
     expect(proximoDiaConHoras(DateTime(2026, 12, 29), con), DateTime(2026, 12, 29));
-    expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 31));
+    expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 30));
     // San Julián y Santa Basilisa, y la octava de la Epifanía
     expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 7));
     expect(proximoDiaConHoras(DateTime(2027, 1, 8), con), DateTime(2027, 1, 13));
-    // San Juan Crisóstomo, por el común de un confesor pontífice
-    expect(proximoDiaConHoras(DateTime(2027, 1, 14), con), DateTime(2027, 1, 27));
+    // San Félix, por el común de un mártir; San Marcelo, San Ildefonso y la Conversión de San Pablo
+    expect(proximoDiaConHoras(DateTime(2027, 1, 14), con), DateTime(2027, 1, 14));
+    expect(codigoDelBreviario(DateTime(2027, 1, 16), con), 'san_marcelo_papa');
+    expect(codigoDelBreviario(DateTime(2027, 1, 23), con), 'san_ildefonso');
+    expect(codigoDelBreviario(DateTime(2027, 1, 25), con), 'san_conversion_pablo');
   });
 
   test('días del breviario sin misa', () {
@@ -38,6 +41,15 @@ void main() {
     // Sin horas cargadas, el día no se enciende; y nunca pasa al calendario de las misas
     expect(codigoDelBreviario(DateTime(2027, 1, 4), {'nav4'}), isNull);
     expect(codigoDeFecha(DateTime(2026, 12, 31)), isNull);
+  });
+
+  test('las fechas del libro mandan en las horas, no en las misas', () {
+    final con = indice.keys.toSet();
+    expect(codigoDelBreviario(DateTime(2026, 12, 29), con), 'san_tomas_canterbury');
+    expect(codigoDelBreviario(DateTime(2026, 12, 30), con), 'nav_santiago');
+    expect(codigoDeFecha(DateTime(2026, 12, 29)), 'nav_santiago');
+    expect(codigoDeFecha(DateTime(2026, 12, 30)), isNull);
+    expect(colorDelBreviario(DateTime(2026, 12, 29), con), colorDeCodigo('san_policarpo'));
   });
 
   testWidgets('la portada lleva al breviario', (tester) async {
