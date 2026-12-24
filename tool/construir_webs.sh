@@ -10,7 +10,8 @@ base="$(pwd -W 2>/dev/null || pwd)"
 comunes=(--release --no-web-resources-cdn --pwa-strategy=none)
 
 # Los textos de las misas van dentro de las webs: se generan con los últimos datos del importador
-if [ -f ../src/fase5_subir.js ]; then (cd .. && node src/fase5_subir.js --exportar-web); fi
+# (con TEXTOS_YA=1 ya están puestos: así lo hace la publicación automática de GitHub)
+if [ -z "${TEXTOS_YA:-}" ] && [ -f ../src/fase5_subir.js ]; then (cd .. && node src/fase5_subir.js --exportar-web); fi
 ls assets/textos/*.json > /dev/null
 
 flutter build web "${comunes[@]}"
