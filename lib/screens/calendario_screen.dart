@@ -6,6 +6,7 @@ import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
 import 'package:missale_mozarabicum/screens/partes_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/providers/calendar_locale_fallback.dart';
@@ -25,7 +26,10 @@ final fiestaProvider = FutureProvider.autoDispose<fiesta.Fiesta?>((ref) async {
 class CalendarioScreen extends ConsumerWidget {
   final bool soloLecturas;
 
-  const CalendarioScreen({super.key, this.soloLecturas = false});
+  /// Días que tienen horas del breviario: si se da, solo se eligen esos y se abren sus horas (24/12/2026)
+  final Set<String>? conHoras;
+
+  const CalendarioScreen({super.key, this.soloLecturas = false, this.conHoras});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,12 +40,19 @@ class CalendarioScreen extends ConsumerWidget {
     rememberLastValidCalendarLocale(ref);
     final colores = Theme.of(context).colorScheme;
 
-    bool esElegible(DateTime d) => codigoDeFecha(d) != null;
+    bool esElegible(DateTime d) {
+      final codigo = codigoDeFecha(d);
+      return codigo != null && (conHoras?.contains(codigo) ?? true);
+    }
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          soloLecturas ? textosPortada(idioma).lecturas : textosPortada(idioma).liturgia,
+          conHoras != null
+              ? tituloHoras(idioma)
+              : soloLecturas
+                  ? textosPortada(idioma).lecturas
+                  : textosPortada(idioma).liturgia,
           style: const TextStyle(fontFamily: 'Cardo', fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: 1.2),
         ),
         actions: const [
@@ -157,9 +168,11 @@ class CalendarioScreen extends ConsumerWidget {
                               : () => Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (_) => soloLecturas
-                                            ? FiestaScreen(fiesta: f, soloLecturas: true)
-                                            : pantallaDeMisa(f)),
+                                        builder: (_) => conHoras != null
+                                            ? PartesScreen(fiesta: f, soloHoras: true)
+                                            : soloLecturas
+                                                ? FiestaScreen(fiesta: f, soloLecturas: true)
+                                                : pantallaDeMisa(f)),
                                   ),
                           orElse: () => null,
                         ),
@@ -179,11 +192,11 @@ class CalendarioScreen extends ConsumerWidget {
   String _elegirTexto(String idioma) {
     switch (idioma) {
       case 'en':
-        return 'Choose a Sunday of Advent or Christmas';
+        return 'Choose a celebration';
       case 'la':
-        return 'Dominicam Adventus vel Nativitatem elige';
+        return 'Celebrationem elige';
       default:
-        return 'Elige un domingo de Adviento o la Navidad';
+        return 'Elige una celebración';
     }
   }
 

@@ -9,11 +9,15 @@ import 'package:missale_mozarabicum/screens/calendario_screen.dart';
 import 'package:missale_mozarabicum/screens/fiesta_screen.dart';
 import 'package:missale_mozarabicum/screens/partes_screen.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/horas.dart';
 import 'package:missale_mozarabicum/widgets/arco_herradura.dart';
 import 'package:missale_mozarabicum/widgets/settings_botton.dart';
 
 /// Ficha de la próxima celebración, para la tarjeta de la portada
 final _fiestaPorCodigo = FutureProvider.autoDispose.family<Fiesta?, String>((ref, codigo) => getFiesta(codigo));
+
+/// Horas del breviario de la próxima celebración
+final _horasPorCodigo = FutureProvider.autoDispose.family<List<String>, String>((ref, codigo) => horasDe(codigo));
 
 const _cardo = TextStyle(fontFamily: 'Cardo');
 
@@ -33,6 +37,15 @@ class PortadaScreen extends ConsumerWidget {
     final tinta = Theme.of(context).colorScheme.onSurface;
 
     void abrir(Widget pantalla) => Navigator.push(context, MaterialPageRoute(builder: (_) => pantalla));
+    // Las horas del breviario: el calendario, solo con los días que las tienen y abierto en el próximo
+    Future<void> abrirHoras() async {
+      final conHoras = (await indiceDeHoras()).keys.toSet();
+      if (!context.mounted) return;
+      final dia = proximoDiaConHoras(DateTime.now(), conHoras);
+      if (dia != null) ref.read(selectedDateProvider.notifier).state = dia;
+      abrir(CalendarioScreen(conHoras: conHoras));
+    }
+
     void pronto(String nombre) => ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text('$nombre: ${t.prontoAviso.toLowerCase()}.')));
@@ -49,6 +62,12 @@ class PortadaScreen extends ConsumerWidget {
         titulo: t.lecturas,
         detalle: t.lecturasDetalle,
         onTap: () => abrir(const CalendarioScreen(soloLecturas: true)),
+      ),
+      _Tarjeta(
+        icono: Icons.schedule,
+        titulo: tituloHoras(idioma),
+        detalle: t.horasDetalle,
+        onTap: abrirHoras,
       ),
       for (final p in adicionales)
         _Tarjeta(icono: p.icono, titulo: p.titulo, detalle: p.detalle, onTap: () => abrir(p.pantalla)),
@@ -102,8 +121,11 @@ class PortadaScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Expanded(child: tarjetas[i]),
-                              const SizedBox(width: 14),
-                              Expanded(child: tarjetas[i + 1]),
+                              // Si son impares, la última ocupa todo el ancho
+                              if (i + 1 < tarjetas.length) ...[
+                                const SizedBox(width: 14),
+                                Expanded(child: tarjetas[i + 1]),
+                              ],
                             ],
                           ),
                         ),
@@ -140,6 +162,7 @@ class _ProximaCelebracion extends ConsumerWidget {
     final hoy = DateTime.now();
     final (:fecha, :codigo) = proximaCelebracion(hoy);
     final fiesta = ref.watch(_fiestaPorCodigo(codigo));
+    final horas = ref.watch(_horasPorCodigo(codigo)).valueOrNull ?? const [];
     final dias = diasHasta(hoy, fecha);
     final cuando = dias == 0
         ? textos.hoy
@@ -208,6 +231,17 @@ class _ProximaCelebracion extends ConsumerWidget {
               ),
             ],
           ),
+          if (horas.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            OutlinedButton(
+              style: boton,
+              onPressed: f == null
+                  ? null
+                  : () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => PartesScreen(fiesta: f, soloHoras: true))),
+              child: Text(textos.verHoras),
+            ),
+          ],
         ],
       ),
     );

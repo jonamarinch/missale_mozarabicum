@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:missale_mozarabicum/models/texto.dart';
+import 'package:missale_mozarabicum/services/celebraciones.dart';
 
 /// Las horas en el orden del breviario: el día empieza en las vísperas de la víspera («visperas», la tarde
 /// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
@@ -49,8 +50,8 @@ String tituloHoras(String idioma) => switch (idioma) {
 
 Map<String, List<String>>? _indice;
 
-/// Horas que tiene un día, en su orden; vacía si no tiene ninguna
-Future<List<String>> horasDe(String codigo) async {
+/// Índice de las horas: código de la fiesta → sus horas, en orden
+Future<Map<String, List<String>>> indiceDeHoras() async {
   if (_indice == null) {
     try {
       final datos = jsonDecode(await rootBundle.loadString('assets/horas/indice.json')) as Map<String, dynamic>;
@@ -59,7 +60,20 @@ Future<List<String>> horasDe(String codigo) async {
       _indice = {};
     }
   }
-  return _indice![codigo] ?? const [];
+  return _indice!;
+}
+
+/// Horas que tiene un día, en su orden; vacía si no tiene ninguna
+Future<List<String>> horasDe(String codigo) async => (await indiceDeHoras())[codigo] ?? const [];
+
+/// Primer día con horas igual o posterior a uno dado; null si no hay ninguno
+DateTime? proximoDiaConHoras(DateTime desde, Set<String> conHoras) {
+  final hoy = DateTime(desde.year, desde.month, desde.day);
+  final dias = [
+    for (final e in celebracionesCercaDe(hoy.year).entries)
+      if (!e.key.isBefore(hoy) && conHoras.contains(e.value)) e.key
+  ]..sort();
+  return dias.firstOrNull;
 }
 
 /// Los textos de una hora de un día, en orden

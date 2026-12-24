@@ -16,13 +16,16 @@ const _cardo = TextStyle(fontFamily: 'Cardo');
 class PartesScreen extends ConsumerWidget {
   final Fiesta fiesta;
 
-  const PartesScreen({super.key, required this.fiesta});
+  /// Solo las horas del breviario, sin la misa (24/12/2026)
+  final bool soloHoras;
+
+  const PartesScreen({super.key, required this.fiesta, this.soloHoras = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final idioma = ref.watch(localeProvider).languageCode;
     final tinta = Theme.of(context).colorScheme.onSurface;
-    final partes = partesDe(fiesta);
+    final partes = soloHoras ? const <ParteMisa>[] : partesDe(fiesta);
 
     return Scaffold(
       appBar: AppBar(actions: const [SettingsAppBarButton()]),

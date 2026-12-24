@@ -3,11 +3,42 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missale_mozarabicum/services/horas.dart';
+import 'package:missale_mozarabicum/screens/portada_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 /// Las horas del breviario que van dentro de la app: todas las del índice existen, son horas conocidas y
 /// tienen latín, castellano e inglés en cada texto
 void main() {
   final indice = jsonDecode(File('assets/horas/indice.json').readAsStringSync()) as Map<String, dynamic>;
+
+  test('próximo día con horas', () {
+    final con = indice.keys.toSet();
+    expect(proximoDiaConHoras(DateTime(2026, 12, 24, 20), con), DateTime(2026, 12, 25));
+    expect(proximoDiaConHoras(DateTime(2026, 12, 29), con), DateTime(2027, 1, 1));
+    expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 11, 14));
+  });
+
+  testWidgets('la portada lleva a las horas', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await initializeDateFormatting();
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: PortadaScreen())));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Liturgy of the Hours'), findsOneWidget);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Liturgy of the Hours'));
+      await Future<void>.delayed(const Duration(seconds: 1));
+    });
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Continue'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   test('el índice tiene horas', () => expect(indice, isNotEmpty));
 
