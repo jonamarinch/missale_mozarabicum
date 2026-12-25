@@ -1,6 +1,8 @@
 /// Santos del calendario del breviario de 1502 (imágenes 9-20) que no tienen misa en la app: solo salen en la
 /// Liturgia de las Horas, con el común al que los remite el libro (25/12/2026). Mes, día, código y nombres.
 const santosSoloHoras = <(int, int, String, String, String, String)>[
+  (1, 8, 'san_cuarenta_martires',
+      'Los Cuarenta Mártires', 'The Forty Martyrs', 'In festo sanctorum quadraginta martyrum'),
   (1, 11, 'san_julian_presbitero',
       'San Julián, presbítero', 'Saint Julian, presbyter', 'In festo sancti Juliani presbyteri'),
   (1, 15, 'san_mauro',
@@ -115,6 +117,7 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'san_cuarenta_martires',
   'san_juliana',
   'san_eufemia_abril',
   'san_lucia',
