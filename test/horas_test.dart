@@ -78,6 +78,8 @@ void main() {
     expect(codigoDelBreviario(DateTime(2027, 1, 24), con), 'san_babiles');
     expect(codigoDelBreviario(DateTime(2027, 1, 28), con), 'san_tirso');
     expect(codigoDelBreviario(DateTime(2027, 2, 2), con), 'san_purificacion');
+    expect(codigoDelBreviario(DateTime(2027, 2, 5), con), 'san_agueda');
+    expect(codigoDelBreviario(DateTime(2027, 2, 6), con), 'san_dorotea');
     expect(codigoDelBreviario(DateTime(2027, 1, 31), con), 'san_ciro_juan');
     // San Alejo, el 16 como en el libro; su misa sigue el 17
     expect(codigoDelBreviario(DateTime(2027, 7, 16), con), 'san_alejo');
