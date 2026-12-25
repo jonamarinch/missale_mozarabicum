@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/santos_breviario.dart';
 
 /// Días que tienen horas en el breviario de 1502 pero no misa en la app (24/12/2026). Solo se usan en el
 /// calendario de la Liturgia de las Horas: el de las misas, el de las lecturas y la próxima celebración
@@ -42,6 +43,8 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'In octava Epiphanie',
       tiempo: 'nav',
     ),
+    for (final (_, _, codigo, es, en, la) in santosSoloHoras)
+      Fiesta(codigo: codigo, nombre_es: es, nombre_en: en, nombre_la: la, tiempo: 'san'),
     for (final (n, es, en, la) in const [
       (2, 'Lunes', 'Monday', 'Feria II'),
       (3, 'Martes', 'Tuesday', 'Feria III'),
@@ -121,6 +124,26 @@ Map<DateTime, String> _diasDeDiario(int y) {
   };
 }
 
+/// Los santos del calendario del breviario sin misa en la app, y los que en él tienen otro día que en el misal. Si
+/// caen en un domingo principal pasan al lunes, como los demás; ceden ante la Ceniza, las ferias de Cuaresma con
+/// misa, la Semana Santa, la de Pascua y el Corpus, y, si van trasladados, ante el santo de ese día
+Map<DateTime, String> _santosDelBreviario(int y, Map<DateTime, String> misas) {
+  final bisiesto = DateTime(y, 2, 29).month == 2;
+  final dias = <DateTime, String>{};
+  for (final (mes, n, codigo) in [
+    for (final (mes, n, codigo, _, _, _) in santosSoloHoras) (mes, n, codigo),
+    ...otroDiaEnElBreviario,
+  ]) {
+    final suDia = DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n);
+    final dia = diaDeLaFiesta(suDia);
+    final misa = misas[dia] ?? '';
+    if (RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
+    if (dia != suDia && misa.startsWith('san_')) continue;
+    dias[dia] = codigo;
+  }
+  return dias;
+}
+
 /// Días en que el calendario del breviario de 1502 (imágenes 9-20) no coincide con el de las misas: en las
 /// horas mandan las fechas del libro (24/12/2026). El 29 de diciembre es Santo Tomás de Canterbury y el 30,
 /// la traslación de Santiago, que en el misal tiene la misa el 29; San Pablo ermitaño, el 9 de enero (su misa, el 15)
@@ -134,13 +157,16 @@ Map<DateTime, String> _fechasDelLibro(int y) => {
 /// fechas del libro
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
   final delLibro = {for (var y = year - 1; y <= year + 1; y++) ..._fechasDelLibro(y)};
-  final cambiados = delLibro.values.toSet();
+  final cambiados = {...delLibro.values, for (final (_, _, codigo) in otroDiaEnElBreviario) codigo};
   final misas = celebracionesCercaDe(year);
   return {
     // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)
         if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _santosDelBreviario(y, misas).entries)
+        if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasSoloHoras(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,
@@ -166,6 +192,9 @@ Color colorDeOficio(String codigo) {
   // La octava, con el color de su fiesta; Santo Tomás, en rojo, como los demás mártires
   if (codigo.startsWith('feria')) return colorOrdinario;
   if (codigo == 'sabado_santa_maria') return colorBlanco;
+  if (santosSoloHoras.any((s) => s.$3 == codigo)) {
+    return martiresSoloHoras.contains(codigo) ? colorMartires : colorBlanco;
+  }
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
     'san_tomas_canterbury' => 'san_policarpo',

@@ -144,6 +144,9 @@ DateTime _trasladada(DateTime fiesta) =>
         ? DateTime(fiesta.year, fiesta.month, fiesta.day + 1)
         : fiesta;
 
+/// La misma regla, para los santos que solo están en el breviario
+DateTime diaDeLaFiesta(DateTime fiesta) => _trasladada(fiesta);
+
 /// Celebraciones que se pueden elegir: solo las fiestas cargadas. Los domingos de Adviento (decisión
 /// del usuario, 14/11/2026), la Natividad (21/11/2026), san Esteban (30/11/2026)
 /// san Juan, los Santos Inocentes, san Clemente, la Anunciación y del 1 al 6 de enero (12/12/2026). El cálculo del

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
 import 'package:missale_mozarabicum/services/dias_breviario.dart';
 import 'package:missale_mozarabicum/services/horas.dart';
+import 'package:missale_mozarabicum/services/santos_breviario.dart';
 import 'package:missale_mozarabicum/screens/portada_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,12 +25,13 @@ void main() {
     expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 30));
     // San Julián y Santa Basilisa, y la octava de la Epifanía
     expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 7));
-    expect(proximoDiaConHoras(DateTime(2027, 1, 10), con), DateTime(2027, 1, 13));
+    expect(proximoDiaConHoras(DateTime(2027, 1, 10), con), DateTime(2027, 1, 11));
+    expect(codigoDelBreviario(DateTime(2027, 1, 13), con), 'octava_epifania');
     // San Félix, por el común de un mártir; San Marcelo, San Ildefonso y la Conversión de San Pablo
     expect(proximoDiaConHoras(DateTime(2027, 1, 14), con), DateTime(2027, 1, 14));
     // San Pablo ermitaño, el 9, como en el libro, y no el 15, el día de su misa
     expect(codigoDelBreviario(DateTime(2027, 1, 9), con), 'san_pablo_ermitano');
-    expect(codigoDelBreviario(DateTime(2027, 1, 15), con), isNull);
+    expect(codigoDelBreviario(DateTime(2027, 1, 15), con), 'san_mauro');
     expect(codigoDelBreviario(DateTime(2027, 1, 16), con), 'san_marcelo_papa');
     expect(codigoDelBreviario(DateTime(2027, 1, 23), con), 'san_ildefonso');
     expect(codigoDelBreviario(DateTime(2027, 1, 25), con), 'san_conversion_pablo');
@@ -53,6 +55,32 @@ void main() {
     expect(codigoDeFecha(DateTime(2026, 12, 29)), 'nav_santiago');
     expect(codigoDeFecha(DateTime(2026, 12, 30)), isNull);
     expect(colorDelBreviario(DateTime(2026, 12, 29), con), colorDeCodigo('san_policarpo'));
+  });
+
+  test('los santos que solo están en el breviario', () {
+    final con = indice.keys.toSet();
+    for (final (_, _, codigo, _, _, _) in santosSoloHoras) {
+      expect(con, contains(codigo));
+      expect(fichasSoloHoras, contains(codigo));
+    }
+    for (final (_, _, codigo) in otroDiaEnElBreviario) {
+      expect(con, contains(codigo));
+    }
+    // Santa Lucía, en domingo de Adviento, pasa al lunes
+    expect(codigoDelBreviario(DateTime(2026, 12, 13), con), isNot('san_lucia'));
+    expect(codigoDelBreviario(DateTime(2026, 12, 14), con), 'san_lucia');
+    expect(colorDelBreviario(DateTime(2026, 12, 14), con), colorMartires);
+    expect(codigoDelBreviario(DateTime(2027, 1, 18), con), 'san_prisca');
+    expect(codigoDelBreviario(DateTime(2027, 1, 31), con), 'san_ciro_juan');
+    // San Alejo, el 16 como en el libro; su misa sigue el 17
+    expect(codigoDelBreviario(DateTime(2027, 7, 16), con), 'san_alejo');
+    expect(codigoDelBreviario(DateTime(2027, 7, 17), con), isNot('san_alejo'));
+    expect(codigoDeFecha(DateTime(2027, 7, 17)), 'san_alejo');
+    // En la semana de Pascua no hay santo: la Pascua de 2027 es el 28 de marzo
+    expect(codigoDelBreviario(DateTime(2027, 3, 28), con), isNot('san_marcelo_marzo'));
+    expect(codigoDelBreviario(DateTime(2027, 4, 3), con), isNot('san_teodosia'));
+    // Y no pasan al calendario de las misas
+    expect(codigoDeFecha(DateTime(2027, 1, 11)), isNull);
   });
 
   test('los días libres del tiempo corriente son de diario o de Santa María', () {
