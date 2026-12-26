@@ -179,11 +179,14 @@ class _Word {
   }
 
   /// Una fila de la tabla; con una sola celda, ocupa las dos columnas
-  String _fila(List<String> celdas) => '<w:tr>${[
+  String _fila(List<String> celdas) => '<w:tr>${_corta(celdas) ? '<w:trPr><w:cantSplit/></w:trPr>' : ''}${[
         for (final c in celdas)
           '<w:tc><w:tcPr><w:tcW w:w="${_ancho ~/ celdas.length}" w:type="dxa"/>'
               '${celdas.length == 1 ? '<w:gridSpan w:val="2"/>' : ''}</w:tcPr>${c.isEmpty ? '<w:p/>' : c}</w:tc>'
       ].join()}</w:tr>';
+
+  /// Las filas cortas no se parten entre dos páginas
+  bool _corta(List<String> celdas) => celdas.every((c) => '<w:p>'.allMatches(c).length <= 8 && c.length < 6000);
 
   String _bloque(List<String> lineas, int tipo, String idioma, int antes) => [
         for (final (i, l) in lineas.indexed) _linea(l, tipo, idioma, i == 0 ? antes : 0),

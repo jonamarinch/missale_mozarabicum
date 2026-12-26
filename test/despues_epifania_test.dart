@@ -99,7 +99,7 @@ void main() {
   });
 
   test('Apóstoles', () {
-    expect(codigoDeFecha(DateTime(2027, 2, 24)), 'san_matias');
+    expect(codigoDeFecha(DateTime(2026, 2, 24)), 'san_matias');
     expect(codigoDeFecha(DateTime(2027, 8, 24)), 'san_bartolome');
     expect(codigoDeFecha(DateTime(2027, 9, 21)), 'san_mateo');
     expect(codigoDeFecha(DateTime(2027, 10, 28)), 'san_simon_judas');
@@ -151,7 +151,7 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 1, 24)), 'san_babiles');
     expect(codigoDeFecha(DateTime(2027, 1, 28)), 'san_tirso');
     expect(codigoDeFecha(DateTime(2027, 2, 16)), 'san_fructuoso');
-    expect(codigoDeFecha(DateTime(2027, 3, 3)), 'san_emeterio_celedonio');
+    expect(codigoDeFecha(DateTime(2026, 3, 3)), 'san_emeterio_celedonio');
     expect(codigoDeFecha(DateTime(2027, 5, 15)), 'san_torcuato');
     expect(codigoDeFecha(DateTime(2027, 6, 17)), 'san_adrian_natalia');
     expect(codigoDeFecha(DateTime(2027, 7, 12)), 'san_marciana');
@@ -160,7 +160,7 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 2, 12)), 'san_eulalia_barcelona');
     expect(codigoDeFecha(DateTime(2027, 1, 20)), 'san_fabian_sebastian');
     expect(codigoDeFecha(DateTime(2027, 7, 27)), 'san_cristobal');
-    expect(codigoDeFecha(DateTime(2027, 3, 19)), 'san_jose');
+    expect(codigoDeFecha(DateTime(2026, 3, 19)), 'san_jose');
     expect(codigoDeFecha(DateTime(2028, 4, 4)), 'san_isidoro');
     expect(codigoDeFecha(DateTime(2027, 9, 22)), 'san_mauricio');
     expect(colorDeCodigo('san_mauricio'), colorDeCodigo('san_cristobal'));
