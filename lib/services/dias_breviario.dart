@@ -53,6 +53,21 @@ final Map<String, Fiesta> fichasSoloHoras = {
       (6, 'Viernes', 'Friday', 'Feria VI'),
     ])
       Fiesta(codigo: 'feria$n', nombre_es: es, nombre_en: en, nombre_la: la, tiempo: 'dep'),
+    // Días de diario de Cuaresma que no tienen misa: los miércoles y viernes la tienen (26/12/2026)
+    for (var n = 1; n <= 5; n++)
+      for (final (dia, es, en, la) in const [
+        ('lun', 'Lunes', 'Monday', 'Feria II'),
+        ('mar', 'Martes', 'Tuesday', 'Feria III'),
+        ('jue', 'Jueves', 'Thursday', 'Feria V'),
+        ('sab', 'Sábado', 'Saturday', 'Sabbato'),
+      ])
+        Fiesta(
+          codigo: 'cua${n}_$dia',
+          nombre_es: '$es de la ${n}.ª semana de Cuaresma',
+          nombre_en: '$en of the ${const ['first', 'second', 'third', 'fourth', 'fifth'][n - 1]} week of Lent',
+          nombre_la: '$la dominice ${const ['prime', 'secunde', 'tertie', 'quarte', 'quinte'][n - 1]} quadragesime',
+          tiempo: 'cua',
+        ),
     Fiesta(
       codigo: 'sabado_santa_maria',
       nombre_es: 'Santa María en sábado',
@@ -103,10 +118,11 @@ const _diasLibres = <int, Set<int>>{
 };
 
 /// Oficio de diario (fols. 54v-61v) y de Santa María en sábado (61v-63r), en el tiempo corriente: entre el
-/// primer domingo después de la octava de la Epifanía y la Ceniza, y desde el lunes siguiente a la octava de
-/// Pentecostés hasta el Adviento. El libro solo trae una semana, que se repite.
+/// primer domingo después de la octava de la Epifanía y el primero de Cuaresma, y desde el lunes siguiente a la octava de
+/// Pentecostés hasta el Adviento. El libro solo trae una semana, que se repite. Los tres días que siguen a la Ceniza
+/// no tienen oficio propio, y el aleluya no se cierra hasta el primer domingo (fol. 82r): son de diario (26/12/2026).
 Map<DateTime, String> _diasDeDiario(int y) {
-  final pascua = pascuaDe(y), ceniza = masDias(pascua, -46), trasPentecostes = masDias(pascua, 57);
+  final pascua = pascuaDe(y), cuaresma = masDias(pascua, -42), trasPentecostes = masDias(pascua, 57);
   final bisiesto = DateTime(y, 2, 29).month == 2;
   var adviento = DateTime(y, 12, 24);
   while (adviento.weekday != DateTime.sunday) {
@@ -119,10 +135,17 @@ Map<DateTime, String> _diasDeDiario(int y) {
         // En los bisiestos, San Matías pasa al 25 de febrero y con él se corren un día los siguientes
         if (DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n) case final d
             when d.weekday != DateTime.sunday &&
-                (d.isBefore(ceniza) || (!d.isBefore(trasPentecostes) && d.isBefore(adviento))))
+                (d.isBefore(cuaresma) || (!d.isBefore(trasPentecostes) && d.isBefore(adviento))))
           d: d.weekday == DateTime.saturday ? 'sabado_santa_maria' : 'feria${d.weekday + 1}',
   };
 }
+
+/// Días de diario de Cuaresma sin misa (fols. 82r-202r): ceden ante el santo de ese día
+Map<DateTime, String> _diarioDeCuaresma(int y) => {
+      for (var n = 1; n <= 5; n++)
+        for (final (mas, dia) in const [(1, 'lun'), (2, 'mar'), (4, 'jue'), (6, 'sab')])
+          masDias(pascuaDe(y), -7 * (7 - n) + mas): 'cua${n}_$dia',
+    };
 
 /// Los santos del calendario del breviario sin misa en la app, y los que en él tienen otro día que en el misal. Si
 /// caen en un domingo principal pasan al lunes, como los demás; ceden ante la Ceniza, las ferias de Cuaresma con
@@ -166,7 +189,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
       if (e.value == 'nav4_octava' && conHoras.contains('nav4')) e.key: e.value,
     // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
     for (var y = year - 1; y <= year + 1; y++)
-      for (final e in _diasDeDiario(y).entries)
+      for (final e in {..._diasDeDiario(y), ..._diarioDeCuaresma(y)}.entries)
         if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _santosDelBreviario(y, misas).entries)

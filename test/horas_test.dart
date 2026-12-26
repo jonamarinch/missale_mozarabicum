@@ -101,7 +101,9 @@ void main() {
   test('los días libres del tiempo corriente son de diario o de Santa María', () {
     final con = indice.keys.toSet();
     expect(codigoDelBreviario(DateTime(2027, 2, 8), con), 'feria2'); // lunes antes de la Ceniza
-    expect(codigoDelBreviario(DateTime(2027, 2, 11), con), isNull); // ya es Cuaresma
+    // El jueves después de la Ceniza no tiene oficio propio; desde el primer domingo ya no hay diario corriente
+    expect(codigoDelBreviario(DateTime(2027, 2, 11), con), 'feria5');
+    expect(codigoDelBreviario(DateTime(2027, 2, 25), con), isNot('feria5'));
     expect(codigoDelBreviario(DateTime(2027, 6, 10), con), 'feria5');
     expect(codigoDelBreviario(DateTime(2027, 8, 21), con), 'sabado_santa_maria');
     expect(codigoDelBreviario(DateTime(2027, 11, 3), con), 'feria4');
@@ -117,6 +119,21 @@ void main() {
     }
     expect(nombreHora('visperas2', 'es', codigo: 'feria2'), 'Vísperas');
     expect(nombreHora('visperas2', 'es'), 'Segundas vísperas');
+    expect(nombreHora('visperas2', 'es', codigo: 'cua1_mie'), 'Vísperas');
+    expect(nombreHora('visperas2', 'es', codigo: 'cua1'), 'Segundas vísperas');
+  });
+
+  test('días de diario de Cuaresma', () {
+    final con = indice.keys.toSet();
+    expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');
+    expect(colorDelBreviario(DateTime(2027, 2, 17), con), colorAdviento);
+    // Los que no tienen misa se encienden al tener horas, y ceden ante el santo
+    final todas = {...con, for (var n = 1; n <= 5; n++) for (final d in ['lun', 'mar', 'jue', 'sab']) 'cua${n}_$d'};
+    expect(codigoDelBreviario(DateTime(2027, 2, 18), todas), 'cua1_jue');
+    expect(codigoDelBreviario(DateTime(2027, 2, 15), todas), 'san_valentin');
+    expect(codigoDelBreviario(DateTime(2028, 3, 6), todas), 'cua1_lun');
+    expect(fichasSoloHoras['cua1_jue']!.nombre_es, 'Jueves de la 1.ª semana de Cuaresma');
+    expect(codigoDeFecha(DateTime(2027, 2, 18)), isNull);
   });
 
   testWidgets('la portada lleva al breviario', (tester) async {
