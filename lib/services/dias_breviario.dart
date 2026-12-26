@@ -137,7 +137,8 @@ Map<DateTime, String> _santosDelBreviario(int y, Map<DateTime, String> misas) {
     final suDia = DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n);
     final dia = diaDeLaFiesta(suDia);
     final misa = misas[dia] ?? '';
-    if (RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
+    // El domingo de la octava de la Epifanía cede ante el santo del libro
+    if (misa != 'nav4_octava' && RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
     if (dia != suDia && misa.startsWith('san_')) continue;
     dias[dia] = codigo;
   }
@@ -160,6 +161,9 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
   final cambiados = {...delLibro.values, for (final (_, _, codigo) in otroDiaEnElBreviario) codigo};
   final misas = celebracionesCercaDe(year);
   return {
+    // El domingo de la octava de la Epifanía, las horas de la fiesta, si el libro no pone otra cosa ese día
+    for (final e in misas.entries)
+      if (e.value == 'nav4_octava' && conHoras.contains('nav4')) e.key: e.value,
     // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)

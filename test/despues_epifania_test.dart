@@ -16,7 +16,10 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 1, 24)), 'san_babiles');
     expect(codigoDeFecha(DateTime(2027, 1, 31)), 'san_ciro_juan'); // santo en domingo corriente
     expect(codigoDeFecha(DateTime(2027, 2, 7)), 'dep9');
-    expect(codigoDeFecha(DateTime(2027, 1, 10)), isNull);
+    // El domingo dentro de la octava repite la Epifanía, si no hay santo (26/12/2026)
+    expect(codigoDeFecha(DateTime(2027, 1, 10)), 'nav4_octava');
+    expect(colorDeCodigo('nav4_octava'), colorBlanco);
+    expect(codigoDeFecha(DateTime(2029, 1, 7)), 'san_julian_basilisa');
     // 2038: Pascua 25 de abril; siete domingos y el de antes de Ceniza (7 de marzo)
     expect(codigoDeFecha(DateTime(2038, 1, 17)), 'san_antonio_abad');
     expect(codigoDeFecha(DateTime(2038, 2, 28)), 'dep7');
@@ -27,7 +30,7 @@ void main() {
     // 2027: Pascua 28 de marzo
     expect(codigoDeFecha(DateTime(2027, 2, 14)), 'cua1');
     expect(codigoDeFecha(DateTime(2027, 3, 14)), 'cua5');
-    expect(codigoDeFecha(DateTime(2027, 3, 21)), isNull);
+    expect(codigoDeFecha(DateTime(2027, 3, 21)), 'cua_ramos');
     expect(colorDeCodigo('cua3'), colorAdviento);
   });
 

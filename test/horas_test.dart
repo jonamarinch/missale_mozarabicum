@@ -25,7 +25,10 @@ void main() {
     expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 30));
     // San Julián y Santa Basilisa, y la octava de la Epifanía
     expect(proximoDiaConHoras(DateTime(2027, 1, 7), con), DateTime(2027, 1, 7));
-    expect(proximoDiaConHoras(DateTime(2027, 1, 10), con), DateTime(2027, 1, 11));
+    expect(proximoDiaConHoras(DateTime(2027, 1, 10), con), DateTime(2027, 1, 10)); // octava
+    expect(codigoDelBreviario(DateTime(2027, 1, 10), con), 'nav4_octava');
+    expect(codigoDelBreviario(DateTime(2032, 1, 11), con), 'san_julian_presbitero'); // domingo, con santo
+    expect(codigoDelBreviario(DateTime(2030, 1, 13), con), 'octava_epifania'); // domingo
     expect(codigoDelBreviario(DateTime(2027, 1, 13), con), 'octava_epifania');
     // San Félix, por el común de un mártir; San Marcelo, San Ildefonso y la Conversión de San Pablo
     expect(proximoDiaConHoras(DateTime(2027, 1, 14), con), DateTime(2027, 1, 14));

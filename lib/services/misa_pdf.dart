@@ -36,20 +36,20 @@ class OpcionesMisaPdf {
   });
 }
 
-const _rojo = PdfColor.fromInt(0xFFB00020);
+const rojoImpreso = PdfColor.fromInt(0xFFB00020);
 const _violeta = PdfColor.fromInt(0xFF6A2C91);
 
-final _marca = RegExp(r'<([rkbni]+)>(.*?)</>', dotAll: true);
+final marcaDeFormato = RegExp(r'<([rkbni]+)>(.*?)</>', dotAll: true);
 final _simbolos = RegExp('[✠♦]');
-final _vineta = RegExp(r'^((?:<[rkbni]+>)?)([●○■]) ');
-const _vinetas = ['●', '○', '■'];
+final vinetaImpresa = RegExp(r'^((?:<[rkbni]+>)?)([●○■]) ');
+const vinetasImpresas = ['●', '○', '■'];
 
-/// Aspecto de un tipo de texto: el mismo que en la app (services/estilos_factory.dart)
-class _Estilo {
+/// Aspecto de un tipo de texto en el PDF y en el Word: el mismo que en la app (services/estilos_factory.dart)
+class EstiloImpreso {
   final PdfColor color;
   final double escala;
   final bool negrita, cursiva, centrado, mayusculas;
-  const _Estilo({
+  const EstiloImpreso({
     this.color = PdfColors.black,
     this.escala = 1,
     this.negrita = false,
@@ -59,14 +59,14 @@ class _Estilo {
   });
 }
 
-_Estilo _estiloDe(int tipo) => switch (tipo) {
-      2 => const _Estilo(color: _rojo, cursiva: true),
-      4 => const _Estilo(color: _rojo, negrita: true, centrado: true),
-      5 => const _Estilo(color: _rojo, negrita: true, centrado: true, mayusculas: true, escala: 1.08),
-      6 || 7 => const _Estilo(negrita: true),
-      8 => const _Estilo(negrita: true, centrado: true, escala: 1.35),
-      9 => const _Estilo(color: _violeta, negrita: true, centrado: true, mayusculas: true, escala: 1.08),
-      _ => const _Estilo(),
+EstiloImpreso estiloImpreso(int tipo) => switch (tipo) {
+      2 => const EstiloImpreso(color: rojoImpreso, cursiva: true),
+      4 => const EstiloImpreso(color: rojoImpreso, negrita: true, centrado: true),
+      5 => const EstiloImpreso(color: rojoImpreso, negrita: true, centrado: true, mayusculas: true, escala: 1.08),
+      6 || 7 => const EstiloImpreso(negrita: true),
+      8 => const EstiloImpreso(negrita: true, centrado: true, escala: 1.35),
+      9 => const EstiloImpreso(color: _violeta, negrita: true, centrado: true, mayusculas: true, escala: 1.08),
+      _ => const EstiloImpreso(),
     };
 
 /// Los textos que salen en el PDF con esas opciones
@@ -266,7 +266,7 @@ class _Maquetador {
     }
     if (lineas.isEmpty || lineas.single.length < 160) return (lineas, const []);
     final l = lineas.single;
-    final dentroDeMarca = [for (final m in _marca.allMatches(l)) (m.start, m.end)];
+    final dentroDeMarca = [for (final m in marcaDeFormato.allMatches(l)) (m.start, m.end)];
     int? corte;
     for (final m in RegExp(r'[.:;?!»] ').allMatches(l)) {
       if (dentroDeMarca.any((r) => m.end > r.$1 && m.end < r.$2)) continue;
@@ -286,13 +286,13 @@ class _Maquetador {
 
   pw.Widget _linea(String linea, int tipo) {
     if (Texto.sinMarcas(linea).trim().isEmpty) return pw.SizedBox(height: _cuerpo * 0.9);
-    final e = _estiloDe(tipo);
-    final m = _vineta.firstMatch(linea);
+    final e = estiloImpreso(tipo);
+    final m = vinetaImpresa.firstMatch(linea);
     if (m != null) {
       final apertura = m.group(1)!;
       final paso = _cuerpo * 1.4;
       return pw.Padding(
-        padding: pw.EdgeInsets.only(left: paso * _vinetas.indexOf(m.group(2)!)),
+        padding: pw.EdgeInsets.only(left: paso * vinetasImpresas.indexOf(m.group(2)!)),
         child: pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           pw.SizedBox(width: paso, child: _rico(apertura.isEmpty ? m.group(2)! : '$apertura${m.group(2)!}</>', e)),
           pw.Expanded(child: _rico(apertura + linea.substring(m.end), e)),
@@ -306,13 +306,13 @@ class _Maquetador {
     );
   }
 
-  pw.Widget _rico(String texto, _Estilo e) {
+  pw.Widget _rico(String texto, EstiloImpreso e) {
     final trozos = <pw.InlineSpan>[];
     void anadir(String s, String marcas) {
       if (e.mayusculas) s = s.toUpperCase();
       var color = e.color;
       var negrita = e.negrita, cursiva = e.cursiva;
-      if (marcas.contains('r')) color = _rojo;
+      if (marcas.contains('r')) color = rojoImpreso;
       if (marcas.contains('k')) color = PdfColors.black;
       if (marcas.contains('b')) negrita = true;
       if (marcas.contains('n')) negrita = false;
@@ -329,7 +329,7 @@ class _Maquetador {
       s.splitMapJoin(_simbolos, onMatch: (m) {
         trozos.add(pw.TextSpan(
           text: m.group(0),
-          style: estilo.copyWith(color: _rojo, fontSize: m.group(0) == '♦' ? cuerpo * 0.5 : cuerpo),
+          style: estilo.copyWith(color: rojoImpreso, fontSize: m.group(0) == '♦' ? cuerpo * 0.5 : cuerpo),
         ));
         return '';
       }, onNonMatch: (n) {
@@ -339,7 +339,7 @@ class _Maquetador {
     }
 
     var posicion = 0;
-    for (final m in _marca.allMatches(texto)) {
+    for (final m in marcaDeFormato.allMatches(texto)) {
       if (m.start > posicion) anadir(texto.substring(posicion, m.start), '');
       anadir(m.group(2)!, m.group(1)!);
       posicion = m.end;

@@ -317,6 +317,20 @@ class Fiesta {
 // --- Nueva función para obtener una fiesta por código ---
 Future<Fiesta?> getFiesta(String? codigo) async {
   if (codigo == null || codigo.isEmpty) return null;
+  // El domingo de la octava repite la misa y las horas de la Epifanía: solo cambia el nombre (26/12/2026)
+  if (codigo == 'nav4_octava') {
+    final epifania = await getFiesta('nav4');
+    return epifania == null
+        ? null
+        : Fiesta(
+            codigo: epifania.codigo,
+            nombre_es: 'Domingo dentro de la octava de la Epifanía',
+            nombre_en: 'Sunday within the octave of the Epiphany',
+            nombre_la: 'In Dominico infra octavam Epiphanie',
+            tiempo: epifania.tiempo,
+            diaria: epifania.diaria,
+          );
+  }
   final incluida = await fiestaIncluida(codigo);
   if (incluida != null) return Fiesta.fromFirestore(codigo, incluida.ficha);
 

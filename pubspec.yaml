@@ -47,6 +47,8 @@ dependencies:
   firebase_auth: ^6.7.1
   pdf: ^3.12.0
   printing: ^5.14.3
+  # Para crear los Word, que son archivos zip (26/12/2026)
+  archive: ^4.0.7
   # pdf 3.12 exige archive < 4.1, y image 4.6+ necesita una archive más nueva (21/11/2026)
   image: ">=4.5.0 <4.6.0"
   wakelock_plus: ^1.6.1

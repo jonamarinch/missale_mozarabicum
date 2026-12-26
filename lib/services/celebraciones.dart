@@ -98,6 +98,15 @@ Map<DateTime, String> _principioDeEnero(int y) => {
       DateTime(y, 1, 6): 'nav4',
     };
 
+/// Domingo dentro de la octava de la Epifanía (del 7 al 13 de enero; 26/12/2026). Ni el misal ni el breviario traen
+/// un oficio propio para él (nota de Lesley a la pág. 67). La Regla del Breviario de 1502 manda que los días de una
+/// octava sin fiesta sean de la solemnidad, así que se repite la misa de la Epifanía. Si ese día hay misa de un santo,
+/// se dice la del santo. `nav4_octava` es `nav4` con otro nombre (`getFiesta`).
+Map<DateTime, String> _octavaDeEpifania(int y) => {
+      for (var d = 7; d <= 13; d++)
+        if (DateTime(y, 1, d).weekday == DateTime.sunday) DateTime(y, 1, d): 'nav4_octava',
+    };
+
 /// Ferias del Missale mixtum (20/12/2026): el Miércoles de Ceniza (págs. 89-98), los miércoles y viernes de Cuaresma (págs. 99-160), el Miércoles Santo,
 /// la semana de Pascua (págs. 198-217) y la vigilia de Pentecostés. En esos días no se celebra el santo.
 Map<DateTime, String> _ferias(int y) {
@@ -159,6 +168,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         DateTime(y, 12, 27): 'nav_juan',
         DateTime(y, 12, 28): 'nav_inocentes',
         DateTime(y, 12, 29): 'nav_santiago',
+        ..._octavaDeEpifania(y),
         ..._despuesDeEpifania(y),
         ..._cuaresma(y),
         ..._pascua(y),
@@ -371,6 +381,7 @@ Color colorDeCodigo(String codigo) {
         'nav2',
         'nav3',
         'nav4',
+        'nav4_octava',
         'dpe_cc',
         'san_juan_bautista',
         'san_asuncion',

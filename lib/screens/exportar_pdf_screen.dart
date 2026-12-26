@@ -4,10 +4,14 @@ import 'package:printing/printing.dart';
 import 'package:missale_mozarabicum/models/app_settings.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
+import 'package:missale_mozarabicum/services/descarga.dart';
 import 'package:missale_mozarabicum/services/misa_pdf.dart';
+import 'package:missale_mozarabicum/services/misa_word.dart';
 import 'package:missale_mozarabicum/services/textos_misa.dart';
 
-/// Se elige una Misa cargada y cómo se quiere, y se descarga o se imprime
+enum _Salida { pdf, word, imprimir }
+
+/// Se elige una Misa cargada y cómo se quiere, y se descarga (en PDF o en Word) o se imprime
 class ExportarPdfScreen extends StatefulWidget {
   const ExportarPdfScreen({super.key});
 
@@ -35,10 +39,10 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
   Future<List<Fiesta>> _cargar() async =>
       (await Future.wait(fiestasCargadas.map(getFiesta))).whereType<Fiesta>().toList();
 
-  Future<void> _crear(Fiesta fiesta, {required bool imprimir}) async {
+  Future<void> _crear(Fiesta fiesta, _Salida salida) async {
     final avisos = ScaffoldMessenger.of(context);
     setState(() => _ocupado = true);
-    // Que se vea «Preparando…» antes de empezar: crear el PDF ocupa al navegador unos segundos
+    // Que se vea «Preparando…» antes de empezar: crear el documento ocupa al navegador unos segundos
     await Future<void>.delayed(const Duration(milliseconds: 60));
     try {
       final textos = await cargarTextosMisa(fiesta);
@@ -54,7 +58,6 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
       for (final i in opciones.idiomas) {
         if (!salen.any((t) => t.textoPara(i, _edicion).trim().isNotEmpty)) throw 'no hay texto en ese idioma y edición';
       }
-      final pdf = await misaPdf(textos: textos, opciones: opciones);
       final nombre = [
         fiesta.nombre_es.replaceAll(RegExp(r'[\\/:*?"<>|]'), ''),
         if (_contenido.archivo.isNotEmpty) _contenido.archivo,
@@ -62,13 +65,17 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
         if (_edicion == edicionOriginal) 'original',
         if (_letraGrande) 'letra grande',
       ].join(' - ');
-      if (imprimir) {
-        await Printing.layoutPdf(onLayout: (_) async => pdf, name: nombre);
-      } else {
-        await Printing.sharePdf(bytes: pdf, filename: '$nombre.pdf');
+      switch (salida) {
+        case _Salida.word:
+          descargarArchivo(await misaWord(textos: textos, opciones: opciones), '$nombre.docx', tipoWord);
+        case _Salida.pdf:
+          await Printing.sharePdf(bytes: await misaPdf(textos: textos, opciones: opciones), filename: '$nombre.pdf');
+        case _Salida.imprimir:
+          final pdf = await misaPdf(textos: textos, opciones: opciones);
+          await Printing.layoutPdf(onLayout: (_) async => pdf, name: nombre);
       }
     } catch (e) {
-      avisos.showSnackBar(SnackBar(content: Text('No se ha podido crear el PDF: $e')));
+      avisos.showSnackBar(SnackBar(content: Text('No se ha podido crear el documento: $e')));
     } finally {
       if (mounted) setState(() => _ocupado = false);
     }
@@ -89,7 +96,7 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Misas en PDF')),
+      appBar: AppBar(title: const Text('Misas en PDF o Word')),
       body: FutureBuilder<List<Fiesta>>(
         future: _fiestas,
         builder: (context, snap) {
@@ -135,7 +142,7 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
                   if (_ocupado)
                     const Padding(
                       padding: EdgeInsets.all(12),
-                      child: Text('Preparando el PDF…', textAlign: TextAlign.center),
+                      child: Text('Preparando el documento…', textAlign: TextAlign.center),
                     )
                   else
                     Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [
@@ -145,15 +152,25 @@ class _ExportarPdfScreenState extends State<ExportarPdfScreen> {
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                         ),
-                        onPressed: () => _crear(fiesta, imprimir: false),
+                        onPressed: () => _crear(fiesta, _Salida.pdf),
                         icon: const Icon(Icons.download),
                         label: const Text('Descargar PDF'),
+                      ),
+                      FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF2B579A),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        ),
+                        onPressed: () => _crear(fiesta, _Salida.word),
+                        icon: const Icon(Icons.download),
+                        label: const Text('Descargar Word'),
                       ),
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                         ),
-                        onPressed: () => _crear(fiesta, imprimir: true),
+                        onPressed: () => _crear(fiesta, _Salida.imprimir),
                         icon: const Icon(Icons.print),
                         label: const Text('Imprimir'),
                       ),
