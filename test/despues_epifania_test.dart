@@ -152,7 +152,7 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 1, 28)), 'san_tirso');
     expect(codigoDeFecha(DateTime(2027, 2, 16)), 'san_fructuoso');
     expect(codigoDeFecha(DateTime(2026, 3, 3)), 'san_emeterio_celedonio');
-    expect(codigoDeFecha(DateTime(2027, 5, 15)), 'san_torcuato');
+    expect(codigoDeFecha(DateTime(2026, 5, 15)), 'san_torcuato');
     expect(codigoDeFecha(DateTime(2027, 6, 17)), 'san_adrian_natalia');
     expect(codigoDeFecha(DateTime(2027, 7, 12)), 'san_marciana');
     expect(codigoDeFecha(DateTime(2027, 7, 29)), 'san_felix');
