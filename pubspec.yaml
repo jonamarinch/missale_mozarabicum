@@ -84,7 +84,6 @@ flutter:
     - assets/fonts/
     - assets/horas/
     - assets/laminas/
-    - assets/rosario/
     - assets/textos/
 
   fonts:
@@ -95,6 +94,10 @@ flutter:
           weight: 700
         - asset: assets/fonts/Cardo-Italic.ttf
           style: italic
+    # La cruz mozárabe y otros símbolos (tool/generar_fuente_simbolos.py)
+    - family: SimbolosMisal
+      fonts:
+        - asset: assets/fonts/SimbolosMisal.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

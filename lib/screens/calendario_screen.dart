@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart' as fiesta;
@@ -85,7 +86,7 @@ class CalendarioScreen extends ConsumerWidget {
                       child: Row(
                         children: [
                           Expanded(child: Divider(thickness: 2, color: Color(0xFFc00000), endIndent: 8)),
-                          Text('✠', style: TextStyle(fontSize: 32, color: Color(0xFFc00000))),
+                          Text('✠', style: TextStyle(fontFamily: fuenteCruz, fontSize: 32, color: Color(0xFFc00000))),
                           Expanded(child: Divider(thickness: 2, color: Color(0xFFc00000), indent: 8)),
                         ],
                       ),
@@ -130,8 +131,10 @@ class CalendarioScreen extends ConsumerWidget {
                       ),
                       calendarBuilders: CalendarBuilders(
                         // El día elegido, relleno con el color de su tiempo
-                        selectedBuilder: (context, day, focusedDay) => _Dia(dia: day, color: colorDe(day), elegido: true),
-                        defaultBuilder: (context, day, focusedDay) => esElegible(day) ? _Dia(dia: day, color: colorDe(day)) : null,
+                        selectedBuilder: (context, day, focusedDay) =>
+                            _Dia(dia: day, color: colorDe(day), elegido: true),
+                        defaultBuilder: (context, day, focusedDay) =>
+                            esElegible(day) ? _Dia(dia: day, color: colorDe(day)) : null,
                       ),
                     ),
 

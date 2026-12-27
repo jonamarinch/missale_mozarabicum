@@ -1,5 +1,6 @@
 // Inicio del Santo Rosario de Jesús: se eligen los misterios, o se sigue donde se dejó
 import 'package:flutter/material.dart';
+import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:missale_mozarabicum/rosario/dibujo_rosario.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
@@ -106,8 +107,8 @@ class _CruzCentro extends StatelessWidget {
   const _CruzCentro();
 
   @override
-  Widget build(BuildContext context) =>
-      const FittedBox(child: Text('✠', style: TextStyle(fontSize: 46, color: Color(0xFFC0392B))));
+  Widget build(BuildContext context) => const FittedBox(
+      child: Text('✠', style: TextStyle(fontFamily: fuenteCruz, fontSize: 46, color: Color(0xFFC0392B))));
 }
 
 /// Fondo de cada serie: el color de lo que se contempla

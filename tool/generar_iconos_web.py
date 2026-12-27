@@ -1,4 +1,4 @@
-"""Genera los iconos de la versión web (PWA): cruz patada roja sobre fondo crema, como en la portada.
+"""Genera los iconos de la versión web (PWA): la cruz hispana, roja sobre fondo crema, como en la portada.
 
 Uso: py tool/generar_iconos_web.py   (necesita PyMuPDF: pip install pymupdf)
 """
@@ -6,34 +6,23 @@ from pathlib import Path
 
 import fitz
 
+from cruz_mozarabe import BRAZO_INFERIOR, GEMA, PUNTO, circulo, piezas
+
 WEB = Path(__file__).resolve().parent.parent / "web"
 CREMA = (0xFD / 255, 0xFB / 255, 0xF7 / 255)
-ROJO = (0xC0 / 255, 0, 0)
+ROJO = (0xA5 / 255, 0x35 / 255, 0x2F / 255)
+ORO = (0xE8 / 255, 0xC0 / 255, 0x6A / 255)
 
 
 def icono(lado, escala):
-    """Cruz patada centrada; `escala` es la fracción del lado que ocupa (menor en los maskable)."""
+    """La cruz centrada; `escala` es la fracción del lado que ocupa de alto (menor en los maskable)."""
     doc = fitz.open()
     pagina = doc.new_page(width=lado, height=lado)
     pagina.draw_rect(pagina.rect, color=None, fill=CREMA)
-    c = lado / 2
-    largo = lado * escala / 2          # del centro al extremo de cada brazo
-    estrecho = largo * 0.11            # medio ancho del brazo junto al centro
-    ancho = largo * 0.44               # medio ancho del brazo en el extremo
-    forma = pagina.new_shape()
-    for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-        px, py = -dy, dx  # perpendicular
-        puntos = [
-            (c + px * estrecho, c + py * estrecho),
-            (c + dx * largo + px * ancho, c + dy * largo + py * ancho),
-            (c + dx * largo * 0.9, c + dy * largo * 0.9),  # muesca suave en el extremo
-            (c + dx * largo - px * ancho, c + dy * largo - py * ancho),
-            (c - px * estrecho, c - py * estrecho),
-        ]
-        forma.draw_polyline([fitz.Point(*p) for p in puntos] + [fitz.Point(*puntos[0])])
-    forma.draw_circle(fitz.Point(c, c), estrecho * 1.05)
-    forma.finish(color=None, fill=ROJO, closePath=True)
-    forma.commit()
+    brazo = lado * escala / (1 + BRAZO_INFERIOR)
+    cx, cy = lado / 2, lado * (1 - escala) / 2 + brazo
+    for puntos, color in [(p, ROJO) for p in piezas(1.12)] + [(circulo(0, 0, GEMA), ORO), (circulo(0, 0, PUNTO), ROJO)]:
+        pagina.draw_polyline([(cx + x * brazo, cy + y * brazo) for x, y in puntos], color=None, fill=color, closePath=True)
     return pagina.get_pixmap(alpha=False)
 
 

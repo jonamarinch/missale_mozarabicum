@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:missale_mozarabicum/config/textos_portada.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
@@ -42,7 +43,8 @@ class PartesScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Text('✠',
-                        textAlign: TextAlign.center, style: TextStyle(fontSize: 32, color: Color(0xFFC00000))),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontFamily: fuenteCruz, fontSize: 32, color: Color(0xFFC00000))),
                     const SizedBox(height: 8),
                     Text(
                       fiesta.getNombreForLanguage(idioma),

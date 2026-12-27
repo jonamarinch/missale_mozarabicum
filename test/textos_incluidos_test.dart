@@ -15,8 +15,11 @@ void main() {
       final f = await getFiesta(codigo);
       expect(f!.nombre_es, isNotEmpty);
       final t = await cargarTextosMisa(f);
-      expect(t.length, greaterThan(500), reason: codigo);
-      expect(textosDeParte(t, ParteMisa.preparacion).length, greaterThan(52), reason: codigo);
+      expect(t.length, greaterThan(codigo == 'cua_viernes_santo' ? 100 : 470), reason: codigo);
+      // Las ferias no llevan preparación (decisión del usuario, 12/12/2026), ni el Viernes Santo, que no es misa
+      if (partesDe(f).contains(ParteMisa.preparacion)) {
+        expect(textosDeParte(t, ParteMisa.preparacion).length, greaterThan(52), reason: codigo);
+      }
       for (var i = 2; i < t.length; i++) {
         expect(t[i].orden, greaterThan(t[i - 1].orden), reason: codigo);
       }

@@ -3,6 +3,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 
 class ColoresRosario {
@@ -63,19 +64,12 @@ void _medalla(Canvas canvas, Offset c, double r, ColoresRosario colores, {bool a
   if (actual) canvas.drawCircle(c, r * 0.62, Paint()..color = colores.rezada);
 }
 
-/// Cruz de las presentaciones: latina, con los extremos redondeados
+/// La cruz del rosario, con la forma de las hispanas; los brazos quedan al 34 % del alto, donde sale la cuerda
 void _cruz(Canvas canvas, Offset arriba, double alto, Color color, {bool actual = false, required Color halo}) {
-  final centro = arriba + Offset(0, alto / 2);
   if (actual) {
-    canvas.drawCircle(centro, alto * 0.62, Paint()..color = halo.withValues(alpha: 0.30));
+    canvas.drawCircle(arriba + Offset(0, alto / 2), alto * 0.62, Paint()..color = halo.withValues(alpha: 0.30));
   }
-  final trazo = Paint()
-    ..color = color
-    ..strokeCap = StrokeCap.round
-    ..strokeWidth = alto * 0.17;
-  canvas.drawLine(arriba + Offset(0, alto * 0.08), arriba + Offset(0, alto * 0.92), trazo);
-  final y = alto * 0.34;
-  canvas.drawLine(arriba + Offset(-alto * 0.25, y), arriba + Offset(alto * 0.25, y), trazo);
+  pintarCruzMozarabe(canvas, arriba + Offset(0, alto * 0.34), alto * 0.34, color, gema: Colors.white);
 }
 
 /// El rosario entero: se ve de un vistazo lo rezado, lo que falta y por dónde se va
@@ -245,7 +239,7 @@ class _PintorTira extends CustomPainter {
     // La cruz va con los brazos a la altura de la cuerda, que sale de la punta del brazo y no pasa por encima
     final altoCruz = math.min(size.height * 0.72, radio * 3);
     final xCruz = x0 + unidad * sitios.first.$2;
-    canvas.drawLine(Offset(entrada ? xCruz + altoCruz * 0.25 : x0, y), Offset(x0 + unidad * total, y), hilo);
+    canvas.drawLine(Offset(entrada ? xCruz + altoCruz * 0.36 : x0, y), Offset(x0 + unidad * total, y), hilo);
     for (final (i, pos) in sitios) {
       final c = Offset(x0 + unidad * pos, y);
       if (i == 0) {

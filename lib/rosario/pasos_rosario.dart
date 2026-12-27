@@ -173,6 +173,12 @@ List<Paso> pasosDe(SerieMisterios serie) {
   return pasos;
 }
 
+/// Lo que se reza en un paso, un párrafo cada vez, con quien lo dice
+List<Linea> parrafosDe(Paso paso) => [
+      for (final l in paso.lineas)
+        for (final p in l.texto.split('\n\n')) (voz: l.voz, texto: p),
+    ];
+
 /// Misterios de cada día de la semana, indicados por el usuario (12/12/2026)
 SerieMisterios serieDelDia(DateTime dia) => switch (dia.weekday) {
       DateTime.monday || DateTime.thursday => gozosos,

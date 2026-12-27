@@ -1,13 +1,17 @@
 """Genera assets/fonts/SimbolosMisal.ttf: los símbolos que la fuente Cardo no tiene y que los PDF necesitan
 (en pantalla los pone el navegador, pero un PDF solo puede usar las fuentes que lleva dentro).
 
-Dibujos propios: ✠ con la misma cruz patada de los iconos, ♦ y ■.
-Uso: py tool/generar_fuente_simbolos.py   (necesita fontTools: pip install fonttools)
+Dibujos propios: ✠ con la cruz hispana de la app (tool/cruz_mozarabe.py), ♦ y ■.
+Uso: py tool/generar_fuente_simbolos.py   (necesita: pip install fonttools shapely)
 """
 from pathlib import Path
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+from cruz_mozarabe import circulo, piezas
 
 SALIDA = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "SimbolosMisal.ttf"
 
@@ -26,19 +30,23 @@ def poligono(*contornos):
     return pluma.glyph()
 
 
-def cruz(cx=400, cy=330, largo=350):
-    estrecho, ancho = largo * 0.13, largo * 0.46
-    puntos = []
-    # Un solo contorno: los cuatro brazos, unidos en las esquinas del centro
-    for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0)):
-        px, py = dy, -dx
-        puntos += [
-            (cx + dx * estrecho - px * estrecho, cy + dy * estrecho - py * estrecho),
-            (cx + dx * largo - px * ancho, cy + dy * largo - py * ancho),
-            (cx + dx * largo * 0.92, cy + dy * largo * 0.92),
-            (cx + dx * largo + px * ancho, cy + dy * largo + py * ancho),
-        ]
-    return poligono([(round(x), round(y)) for x, y in puntos])
+def cruz(cx=400, arriba=745, brazo=335):
+    """La cruz hispana, algo más gruesa, para que se vea bien en letra pequeña"""
+    cy = arriba - brazo
+    a_fuente = lambda ps: [(round(cx + x * brazo), round(cy - y * brazo)) for x, y in ps]
+    pluma = TTGlyphPen(None)
+    formas = [Polygon(a_fuente(p)) for p in piezas(1.18)]
+    entera = unary_union(formas).difference(Polygon(a_fuente(circulo(0, 0, 0.11)))).simplify(1)
+    for anillo, exterior in [(entera.exterior, True)] + [(h, False) for h in entera.interiors]:
+        puntos = list(anillo.coords)[:-1]
+        # Exterior, en el sentido de las agujas del reloj; el hueco, al contrario
+        if anillo.is_ccw == exterior:
+            puntos.reverse()
+        pluma.moveTo(tuple(map(round, puntos[0])))
+        for q in puntos[1:]:
+            pluma.lineTo(tuple(map(round, q)))
+        pluma.closePath()
+    return pluma.glyph()
 
 
 def main():

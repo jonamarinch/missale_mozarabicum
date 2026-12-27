@@ -1,11 +1,7 @@
 // Santo Rosario de Jesús: cuentas, turnos y textos
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
-import 'package:missale_mozarabicum/rosario/voz.dart';
 
 void main() {
   test('cada cuenta se reza una vez y en su orden', () {
@@ -50,22 +46,5 @@ void main() {
     // Del lunes 14 al domingo 20 de diciembre de 2026
     expect([for (var d = 14; d <= 20; d++) serieDelDia(DateTime(2026, 12, d)).codigo],
         ['gozosos', 'dolorosos', 'gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'gloriosos']);
-  });
-
-  test('hay una grabación de cada trozo, sin signos que no se leen', () {
-    final indice = jsonDecode(File('assets/rosario/indice.json').readAsStringSync()) as Map;
-    final usadas = <String>{};
-    for (final s in series) {
-      for (final p in pasosDe(s)) {
-        for (final t in trozosDe(p)) {
-          final clave = claveDeAudio(t.texto, t.voz);
-          expect(clave, isNot(matches('[✠«»/()]')));
-          expect(indice, contains(clave));
-          expect(File('assets/rosario/${indice[clave]}').existsSync(), true);
-          usadas.add(clave);
-        }
-      }
-    }
-    expect(usadas, indice.keys.toSet());
   });
 }

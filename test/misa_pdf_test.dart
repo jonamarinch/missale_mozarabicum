@@ -12,6 +12,12 @@ import 'package:missale_mozarabicum/services/textos_misa.dart';
 
 final _datos = Directory('../data/3_asociar');
 
+/// El Viernes Santo no es misa y va aparte (config/triduo), sin partes ni textos en data/3_asociar
+final _misas = [for (final f in fiestasCargadas) if (f != 'cua_viernes_santo') f];
+
+/// Misas de Cuaresma con tracto y sin psallendo
+final _sinPsallendo = RegExp(r'^cua[1-5]_(mie|vie)$');
+
 List<Texto> _textos(String codigo) {
   final j = jsonDecode(File('${_datos.path}/$codigo.json').readAsStringSync());
   final fiesta = Fiesta(codigo: codigo, nombre_es: 'Fiesta $codigo', nombre_en: codigo, nombre_la: codigo, tiempo: '');
@@ -33,17 +39,19 @@ void main() {
   final omitir = _datos.existsSync() ? null : 'sin los datos del importador';
 
   test('cada fiesta tiene sus cuatro lecturas, en orden y con texto', () {
-    for (final f in fiestasCargadas) {
+    for (final f in _misas) {
       final l = soloLecturas(_textos(f));
       // En Cuaresma, la segunda lectura y el tracto van tras la profecía, y las preces tras el salmo
-      expect([
+      // La Vigilia Pascual lleva doce profecías con sus tractos y cánticos: solo se mira que tengan texto
+      if (f != 'pas_vigilia') expect([
         for (final t in l)
           if (t.tipo == 5 && !const {'LECTIO', 'TRACTUS', 'PRECES'}.contains(Texto.sinMarcas(t.txt_la)))
             Texto.sinMarcas(t.txt_la)
       ], [
         // El ayuno de la Epifanía tiene lectura sapiencial e histórica en lugar de profecía
         if (f == 'nav_ayuno') ...['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'] else 'PROFECÍA',
-        'PSALLENDO', 'APÓSTOL', 'EVANGELIO',
+        if (!_sinPsallendo.hasMatch(f)) 'PSALLENDO',
+        'APÓSTOL', 'EVANGELIO',
       ], reason: f);
       for (final edicion in ['icae', 'original']) {
         for (final idioma in ['es', 'la', 'en']) {
@@ -59,7 +67,7 @@ void main() {
   }, skip: omitir);
 
   test('las tres partes forman la misa entera, sin repetir ni perder nada', () {
-    for (final f in fiestasCargadas) {
+    for (final f in _misas) {
       final t = _textos(f);
       final partes = [for (final p in ParteMisa.values) textosDeParte(t, p).skip(1).toList()];
       expect([t.first, for (final p in partes) ...p], t, reason: f);
@@ -74,7 +82,7 @@ void main() {
 
   test('PDF de todas las fiestas con todas las opciones', () async {
     final salida = Platform.environment['GUARDAR_PDF'];
-    for (final f in fiestasCargadas) {
+    for (final f in _misas) {
       final textos = _textos(f);
       for (final contenido in ContenidoPdf.values) {
         for (final idiomas in const [

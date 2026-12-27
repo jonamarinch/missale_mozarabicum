@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:missale_mozarabicum/services/tipo_texto_style.dart';
+import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 
 /// Marcas de formato dentro del texto: <r>rojo</>, <k>negro</>, <b>negrita</>,
 /// <n>sin negrita</>, <i>cursiva</>. Se pueden combinar: <rn>(♦) </>por mi culpa.
@@ -130,7 +131,7 @@ Widget _textoMarcado(
         text: simbolo == '♦' ? '♦︎' : simbolo,
         style: simbolo == '♦'
             ? estilo.copyWith(color: rojo, fontSize: (estilo.fontSize ?? 16) * 0.5)
-            : estilo.copyWith(color: rojo),
+            : estilo.copyWith(color: rojo, fontFamily: fuenteCruz, fontStyle: FontStyle.normal),
       ));
       inicio = m.end;
     }
