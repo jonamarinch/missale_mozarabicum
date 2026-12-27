@@ -773,12 +773,62 @@
   "visperas2",
   "completas2"
  ],
+ "cua5_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua5_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
  "cua5": [
   "visperas",
   "completas",
   "maitines",
   "prima",
   "visperas2"
+ ],
+ "cua5_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua5_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua5_sab": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta"
+ ],
+ "cua5_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "visperas2",
+  "completas2"
  ],
  "cua_ceniza": [
   "maitines",
