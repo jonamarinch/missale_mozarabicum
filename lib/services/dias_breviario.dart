@@ -3,6 +3,14 @@ import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/services/celebraciones.dart';
 import 'package:missale_mozarabicum/services/santos_breviario.dart';
 
+/// Ferias de Cuaresma con horas pero sin misa (27/12/2026): los miércoles y los viernes sí la tienen
+const feriasDeCuaresma = [
+  ('lun', 1, 'Lunes', 'Monday', 'Feria secunda'),
+  ('mar', 2, 'Martes', 'Tuesday', 'Feria tertia'),
+  ('jue', 4, 'Jueves', 'Thursday', 'Feria quinta'),
+  ('sab', 6, 'Sábado', 'Saturday', 'Sabbato'),
+];
+
 /// Días que tienen horas en el breviario de 1502 pero no misa en la app (24/12/2026). Solo se usan en el
 /// calendario de la Liturgia de las Horas: el de las misas, el de las lecturas y la próxima celebración
 /// siguen saliendo de `celebracionesCercaDe`.
@@ -60,6 +68,21 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'Sabbato sancte Marie',
       tiempo: 'dep',
     ),
+    for (final (n, es, en, la) in const [
+      (1, 'primera', 'first', 'primum'),
+      (2, 'segunda', 'second', 'secundum'),
+      (3, 'tercera', 'third', 'tertium'),
+      (4, 'cuarta', 'fourth', 'quartum'),
+      (5, 'quinta', 'fifth', 'quintum'),
+    ])
+      for (final (sufijo, _, dia, day, feria) in feriasDeCuaresma)
+        Fiesta(
+          codigo: 'cua${n}_$sufijo',
+          nombre_es: '$dia de la $es semana de Cuaresma',
+          nombre_en: '$day of the $en week of Lent',
+          nombre_la: '$feria post $la dominicum quadragesime',
+          tiempo: 'cua',
+        ),
   ])
     f.codigo: f
 };
@@ -153,6 +176,14 @@ Map<DateTime, String> _fechasDelLibro(int y) => {
       DateTime(y, 12, 30): 'nav_santiago',
     };
 
+/// Lunes, martes, jueves y sábados de las cinco semanas de Cuaresma. Si ese día hay un santo con horas, se reza
+/// el santo, como en las misas; los miércoles y los viernes, no
+Map<DateTime, String> _feriasDeCuaresma(int y) => {
+      for (var n = 1; n <= 5; n++)
+        for (final (sufijo, dias, _, _, _) in feriasDeCuaresma)
+          masDias(pascuaDe(y), -7 * (7 - n) + dias): 'cua${n}_$sufijo',
+    };
+
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
 /// fechas del libro
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
@@ -164,6 +195,9 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)
         if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _feriasDeCuaresma(y).entries)
+        if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _santosDelBreviario(y, misas).entries)
         if (conHoras.contains(e.value)) e.key: e.value,

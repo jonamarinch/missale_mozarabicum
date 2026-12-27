@@ -116,6 +116,22 @@ void main() {
     expect(nombreHora('visperas2', 'es'), 'Segundas vísperas');
   });
 
+  test('las ferias de Cuaresma', () {
+    final con = indice.keys.toSet();
+    // En 2027, el primer domingo de Cuaresma es el 14 de febrero
+    expect(codigoDelBreviario(DateTime(2027, 2, 14), con), 'cua1');
+    expect(codigoDelBreviario(DateTime(2029, 2, 19), con), 'cua1_lun');
+    // San Valentín, que cae en ese domingo, pasa al lunes
+    expect(codigoDelBreviario(DateTime(2027, 2, 15), con), 'san_valentin');
+    expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');
+    expect(codigoDelBreviario(DateTime(2027, 2, 18), con), 'cua1_jue');
+    expect(fichasSoloHoras['cua1_mar']?.nombre_es, 'Martes de la primera semana de Cuaresma');
+    expect(colorDeOficio('cua1_lun'), colorDeCodigo('cua1'));
+    expect(nombreHora('visperas2', 'es', codigo: 'cua1_lun'), 'Vísperas');
+    // Las ferias no entran en el calendario de las misas
+    expect(codigoDeFecha(DateTime(2029, 2, 19)), isNull);
+  });
+
   testWidgets('la portada lleva al breviario', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await initializeDateFormatting();
