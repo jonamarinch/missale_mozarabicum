@@ -83,6 +83,15 @@ final Map<String, Fiesta> fichasSoloHoras = {
           nombre_la: '$feria post $la dominicum quadragesime',
           tiempo: 'cua',
         ),
+    // Los dos primeros días de la Semana Santa no tienen misa; el miércoles, sí
+    for (final (sufijo, _, dia, day, feria) in feriasDeCuaresma.take(2))
+      Fiesta(
+        codigo: 'cua6_$sufijo',
+        nombre_es: '$dia Santo',
+        nombre_en: 'Holy $day',
+        nombre_la: '$feria post Ramos palmarum',
+        tiempo: 'cua',
+      ),
   ])
     f.codigo: f
 };
@@ -184,6 +193,12 @@ Map<DateTime, String> _feriasDeCuaresma(int y) => {
           masDias(pascuaDe(y), -7 * (7 - n) + dias): 'cua${n}_$sufijo',
     };
 
+/// Lunes y Martes Santo: ningún santo les quita el sitio
+Map<DateTime, String> _semanaSanta(int y) => {
+      for (final (sufijo, dias, _, _, _) in feriasDeCuaresma.take(2))
+        masDias(pascuaDe(y), -7 + dias): 'cua6_$sufijo',
+    };
+
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
 /// fechas del libro
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
@@ -208,6 +223,9 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
       if (conHoras.contains(e.value) && !cambiados.contains(e.value)) e.key: e.value,
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _semanaSanta(y).entries)
+        if (conHoras.contains(e.value)) e.key: e.value,
   };
 }
 

@@ -59,6 +59,26 @@
   "nona",
   "visperas2"
  ],
+ "pas7": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pas8": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "ayuno_epi1": [
   "maitines",
   "prima",
@@ -830,6 +850,24 @@
   "visperas2",
   "completas2"
  ],
+ "cua6_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua6_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
  "cua_ceniza": [
   "maitines",
   "prima",
@@ -837,9 +875,36 @@
   "sexta",
   "nona"
  ],
+ "cua_ramos": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "visperas2"
+ ],
  "cua_domingo": [
   "tercia",
   "sexta",
+  "nona"
+ ],
+ "cua_mie_santo": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua_jueves_santo": [
+  "maitines",
+  "tercia",
+  "nona",
+  "visperas2"
+ ],
+ "cua_viernes_santo": [
+  "maitines",
+  "tercia",
   "nona"
  ],
  "dep9": [
@@ -860,6 +925,56 @@
   "tercia",
   "sexta",
   "nona"
+ ],
+ "pas2": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pas3": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pas4": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pas5": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pas6": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
  ],
  "feria2": [
   "maitines",
@@ -1906,5 +2021,69 @@
   "tercia",
   "sexta",
   "nona"
+ ],
+ "pas1_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas1_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas1": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas1_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas1_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas1_sab": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "pas1_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pas_vigilia": [
+  "visperas2"
  ]
 }
