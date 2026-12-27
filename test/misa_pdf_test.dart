@@ -80,10 +80,20 @@ void main() {
     }
   }, skip: omitir);
 
-  test('PDF de todas las fiestas con todas las opciones', () async {
+  test('PDF: todas las opciones en unas pocas misas y la completa en las demás', () async {
     final salida = Platform.environment['GUARDAR_PDF'];
+    // Con todas las opciones serían 60 PDF por misa, unos 15.000: horas y más de 20 GB de memoria (27/12/2026)
+    const conTodo = {'adv1', 'nav1', 'cua1_mie', 'pas_vigilia'};
     for (final f in _misas) {
       final textos = _textos(f);
+      if (salida == null && !conTodo.contains(f)) {
+        final pdf = await misaPdf(
+            textos: textos,
+            opciones: OpcionesMisaPdf(
+                contenido: ContenidoPdf.values.first, idiomas: const ['la', 'es'], edicion: 'icae', letraGrande: false));
+        expect(String.fromCharCodes(pdf.take(5)), '%PDF-', reason: f);
+        continue;
+      }
       for (final contenido in ContenidoPdf.values) {
         for (final idiomas in const [
           ['la', 'es'],
