@@ -9,7 +9,8 @@ import 'package:missale_mozarabicum/services/dias_breviario.dart';
 
 /// Las horas en el orden del breviario: el día empieza en las vísperas de la víspera («visperas», la tarde
 /// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
-const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2'];
+/// y, en las ferias de Cuaresma, en las completas de esa noche («completas2»)
+const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2', 'completas2'];
 
 bool _soloUnasVisperas(String codigo) => RegExp(r'^(feria|cua\d_)').hasMatch(codigo);
 
@@ -19,7 +20,7 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       ('en', 'visperas2') when _soloUnasVisperas(codigo) => 'Vespers',
       (_, 'visperas2') when _soloUnasVisperas(codigo) => 'Vísperas',
       ('la', 'visperas') => 'Ad Vesperos',
-      ('la', 'completas') => 'Ad Completas',
+      ('la', 'completas' || 'completas2') => 'Ad Completas',
       ('la', 'maitines') => 'Ad Matutinum',
       ('la', 'aurora') => 'Ad Auroram',
       ('la', 'prima') => 'Ad Primam',
@@ -28,7 +29,7 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       ('la', 'nona') => 'Ad Nonam',
       ('la', 'visperas2') => 'Exeunte vespera',
       ('en', 'visperas') => 'First Vespers',
-      ('en', 'completas') => 'Compline',
+      ('en', 'completas' || 'completas2') => 'Compline',
       ('en', 'maitines') => 'Matins',
       ('en', 'aurora') => 'Dawn',
       ('en', 'prima') => 'Prime',
@@ -37,7 +38,7 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       ('en', 'nona') => 'None',
       ('en', 'visperas2') => 'Second Vespers',
       (_, 'visperas') => 'Primeras vísperas',
-      (_, 'completas') => 'Completas',
+      (_, 'completas' || 'completas2') => 'Completas',
       (_, 'maitines') => 'Maitines',
       (_, 'aurora') => 'Aurora',
       (_, 'prima') => 'Prima',
