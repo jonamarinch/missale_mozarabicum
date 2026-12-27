@@ -659,16 +659,69 @@
   "visperas2",
   "completas2"
  ],
+ "cua3_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua3_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua3": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "visperas2"
+ ],
+ "cua3_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua3_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "cua3_sab": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta"
+ ],
+ "cua3_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "visperas2",
+  "completas2"
+ ],
  "cua_ceniza": [
   "maitines",
   "prima",
   "tercia",
   "sexta",
   "nona"
- ],
- "cua3": [
-  "completas",
-  "prima"
  ],
  "cua4": [
   "completas",
