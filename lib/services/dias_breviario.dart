@@ -11,6 +11,13 @@ const feriasDeCuaresma = [
   ('sab', 6, 'Sábado', 'Saturday', 'Sabbato'),
 ];
 
+/// Días de ayuno antes de Pentecostés, sin misa (27/12/2026), con los días que van después de Pascua
+const ayunosDePentecostes = [
+  ('mie', 45, 'Miércoles', 'Wednesday', 'Feria quarta'),
+  ('jue', 46, 'Jueves', 'Thursday', 'Feria quinta'),
+  ('vie', 47, 'Viernes', 'Friday', 'Feria sexta'),
+];
+
 /// Días que tienen horas en el breviario de 1502 pero no misa en la app (24/12/2026). Solo se usan en el
 /// calendario de la Liturgia de las Horas: el de las misas, el de las lecturas y la próxima celebración
 /// siguen saliendo de `celebracionesCercaDe`.
@@ -91,6 +98,14 @@ final Map<String, Fiesta> fichasSoloHoras = {
         nombre_en: 'Holy $day',
         nombre_la: '$feria post Ramos palmarum',
         tiempo: 'cua',
+      ),
+    for (final (sufijo, _, dia, day, feria) in ayunosDePentecostes)
+      Fiesta(
+        codigo: 'pen_ay_$sufijo',
+        nombre_es: '$dia de ayuno antes de Pentecostés',
+        nombre_en: '$day of the fast before Pentecost',
+        nombre_la: '$feria ante sanctum Pentecosten',
+        tiempo: 'pen',
       ),
   ])
     f.codigo: f
@@ -193,10 +208,12 @@ Map<DateTime, String> _feriasDeCuaresma(int y) => {
           masDias(pascuaDe(y), -7 * (7 - n) + dias): 'cua${n}_$sufijo',
     };
 
-/// Lunes y Martes Santo: ningún santo les quita el sitio
-Map<DateTime, String> _semanaSanta(int y) => {
+/// Lunes y Martes Santo, y los ayunos del miércoles, el jueves y el viernes antes de Pentecostés (238r; el del
+/// sábado es la vigilia, que tiene misa): ningún santo les quita el sitio
+Map<DateTime, String> _semanaSantaYAyunos(int y) => {
       for (final (sufijo, dias, _, _, _) in feriasDeCuaresma.take(2))
         masDias(pascuaDe(y), -7 + dias): 'cua6_$sufijo',
+      for (final (sufijo, dias, _, _, _) in ayunosDePentecostes) masDias(pascuaDe(y), dias): 'pen_ay_$sufijo',
     };
 
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
@@ -224,7 +241,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
-      for (final e in _semanaSanta(y).entries)
+      for (final e in _semanaSantaYAyunos(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,
   };
 }

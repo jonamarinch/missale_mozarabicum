@@ -1015,6 +1015,37 @@
   "sexta",
   "nona"
  ],
+ "pen_ay_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pen_ay_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pen_ay_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "pen_vigilia": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "nav_inocentes": [
   "visperas",
   "completas",
