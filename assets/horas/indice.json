@@ -986,6 +986,15 @@
   "nona",
   "visperas2"
  ],
+ "dpe_cc": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "feria2": [
   "maitines",
   "prima",
