@@ -15,8 +15,8 @@ void main() => iniciar(const PortadaScreen(adicionales: [
         pantalla: AdminAcceso(),
       ),
       (
-        icono: Icons.picture_as_pdf_outlined,
-        titulo: 'Misas en PDF',
+        icono: Icons.description_outlined,
+        titulo: 'Misas en PDF o Word',
         detalle: 'Descargar o imprimir',
         pantalla: ExportarPdfScreen(),
       ),

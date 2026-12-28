@@ -56,7 +56,9 @@ const _validez = Duration(minutes: 10);
 /// Sin conexión o sin lecturas, la copia guardada; si no la hay, los textos que van dentro de la web.
 /// Vacía si no hay nada de eso.
 Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
-  final leido = _leidos[fiesta.codigo];
+  // Con el nombre: el domingo de la octava lleva los textos de la Epifanía con otro título
+  final clave = '${fiesta.codigo}/${fiesta.nombre_es}';
+  final leido = _leidos[clave];
   if (leido != null && DateTime.now().difference(leido.$1) < _validez) return leido.$2;
   List<Map<String, dynamic>>? datos;
   try {
@@ -70,7 +72,7 @@ Future<List<Texto>> cargarTextosMisa(Fiesta fiesta) async {
   }
   if (datos == null) return [];
   final textos = ordenarConTitulo(fiesta, datos.map(Texto.fromFirestore));
-  _leidos[fiesta.codigo] = (DateTime.now(), textos);
+  _leidos[clave] = (DateTime.now(), textos);
   return textos;
 }
 

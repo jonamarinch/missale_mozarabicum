@@ -150,10 +150,11 @@ const _diasLibres = <int, Set<int>>{
 };
 
 /// Oficio de diario (fols. 54v-61v) y de Santa María en sábado (61v-63r), en el tiempo corriente: entre el
-/// primer domingo después de la octava de la Epifanía y la Ceniza, y desde el lunes siguiente a la octava de
-/// Pentecostés hasta el Adviento. El libro solo trae una semana, que se repite.
+/// primer domingo después de la octava de la Epifanía y el primero de Cuaresma, y desde el lunes siguiente a la octava de
+/// Pentecostés hasta el Adviento. El libro solo trae una semana, que se repite. Los tres días que siguen a la Ceniza
+/// no tienen oficio propio, y el aleluya no se cierra hasta el primer domingo (fol. 82r): son de diario (26/12/2026).
 Map<DateTime, String> _diasDeDiario(int y) {
-  final pascua = pascuaDe(y), ceniza = masDias(pascua, -46), trasPentecostes = masDias(pascua, 57);
+  final pascua = pascuaDe(y), cuaresma = masDias(pascua, -42), trasPentecostes = masDias(pascua, 57);
   final bisiesto = DateTime(y, 2, 29).month == 2;
   var adviento = DateTime(y, 12, 24);
   while (adviento.weekday != DateTime.sunday) {
@@ -166,7 +167,7 @@ Map<DateTime, String> _diasDeDiario(int y) {
         // En los bisiestos, San Matías pasa al 25 de febrero y con él se corren un día los siguientes
         if (DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n) case final d
             when d.weekday != DateTime.sunday &&
-                (d.isBefore(ceniza) || (!d.isBefore(trasPentecostes) && d.isBefore(adviento))))
+                (d.isBefore(cuaresma) || (!d.isBefore(trasPentecostes) && d.isBefore(adviento))))
           d: d.weekday == DateTime.saturday ? 'sabado_santa_maria' : 'feria${d.weekday + 1}',
   };
 }
@@ -184,7 +185,8 @@ Map<DateTime, String> _santosDelBreviario(int y, Map<DateTime, String> misas) {
     final suDia = DateTime(y, mes, mes == 2 && n > 24 && bisiesto ? n + 1 : n);
     final dia = diaDeLaFiesta(suDia);
     final misa = misas[dia] ?? '';
-    if (RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
+    // El domingo de la octava de la Epifanía cede ante el santo del libro
+    if (misa != 'nav4_octava' && RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
     if (dia != suDia && misa.startsWith('san_')) continue;
     dias[dia] = codigo;
   }
@@ -223,6 +225,9 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
   final cambiados = {...delLibro.values, for (final (_, _, codigo) in otroDiaEnElBreviario) codigo};
   final misas = celebracionesCercaDe(year);
   return {
+    // El domingo de la octava de la Epifanía, las horas de la fiesta, si el libro no pone otra cosa ese día
+    for (final e in misas.entries)
+      if (e.value == 'nav4_octava' && conHoras.contains('nav4')) e.key: e.value,
     // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)
