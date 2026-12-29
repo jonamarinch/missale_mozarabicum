@@ -138,8 +138,10 @@ List<Texto> ordenarConTitulo(Fiesta fiesta, Iterable<Texto> textos) => [
 // del Antiguo Testamento (LECTIO) y el tracto, que van con la profecía (las preces no son lectura)
 const titulosLecturas = [
   'PROFECÍA',
+  'LECTIO PROPHETICA',
   'LECTIO SAPIENTIALIS',
   'LECTURA HISTÓRICA',
+  'LECTIO HISTORICA',
   'LECTIO',
   'TRACTUS',
   'PSALLENDO',

@@ -10,9 +10,9 @@ import 'package:missale_mozarabicum/models/texto.dart';
 import 'package:missale_mozarabicum/services/misa_pdf.dart';
 import 'package:missale_mozarabicum/services/textos_misa.dart';
 
-final _datos = Directory('../data/3_asociar');
+final _datos = Directory('../data/4_comparar');
 
-/// El Viernes Santo no es misa y va aparte (config/triduo), sin partes ni textos en data/3_asociar
+/// El Viernes Santo no es misa y va aparte (config/triduo), sin partes ni textos en data/4_comparar
 final _misas = [for (final f in fiestasCargadas) if (f != 'cua_viernes_santo') f];
 
 /// Misas de Cuaresma con tracto y sin psallendo
@@ -34,6 +34,9 @@ List<Texto> _textos(String codigo) {
   ]);
 }
 
+/// Misas de Cuaresma con lectura sapiencial e histórica (Word corregidos del 29/12/2026)
+final _dosLecturas = RegExp(r'^cua([1235]_(mie|vie)|4_mie|2|3|4|5)$');
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final omitir = _datos.existsSync() ? null : 'sin los datos del importador';
@@ -48,8 +51,14 @@ void main() {
           if (t.tipo == 5 && !const {'LECTIO', 'TRACTUS', 'PRECES'}.contains(Texto.sinMarcas(t.txt_la)))
             Texto.sinMarcas(t.txt_la)
       ], [
-        // El ayuno de la Epifanía tiene lectura sapiencial e histórica en lugar de profecía
-        if (f == 'nav_ayuno') ...['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'] else 'PROFECÍA',
+        // El ayuno de la Epifanía y la Cuaresma tienen lectura sapiencial e histórica en lugar de profecía
+        ...switch (f) {
+          'nav_ayuno' => ['LECTIO SAPIENTIALIS', 'LECTURA HISTÓRICA'],
+          'cua1' => ['LECTIO PROPHETICA'],
+          'cua_ceniza' || 'cua4_vie' => ['LECTIO SAPIENTIALIS'],
+          _ when _dosLecturas.hasMatch(f) => ['LECTIO SAPIENTIALIS', 'LECTIO HISTORICA'],
+          _ => ['PROFECÍA'],
+        },
         if (!_sinPsallendo.hasMatch(f)) 'PSALLENDO',
         'APÓSTOL', 'EVANGELIO',
       ], reason: f);
