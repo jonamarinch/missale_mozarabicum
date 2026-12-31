@@ -996,7 +996,75 @@
   "nona",
   "visperas2"
  ],
+ "dpe3": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "dpe4": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "dpe5": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "dpe6": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "dpe7": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "dpe_ante_ayuno": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "dpe_cc": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "octava_corpus": [
   "visperas",
   "completas",
   "maitines",
