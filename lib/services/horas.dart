@@ -14,7 +14,7 @@ const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima
 
 /// Un día de diario: los del tiempo corriente, los de Cuaresma y los ayunos de antes de Pentecostés
 bool esDeDiario(String codigo) =>
-    codigo.startsWith('feria') || RegExp(r'^(cua\d|pen_ay)_(lun|mar|mie|jue|vie|sab)$').hasMatch(codigo);
+    codigo.startsWith('feria') || codigo.startsWith('ayuno_cip') || RegExp(r'^(cua\d|pen_ay)_(lun|mar|mie|jue|vie|sab)$').hasMatch(codigo);
 
 /// Los días de diario solo tienen unas vísperas, las de su tarde: se llaman «Vísperas», sin más
 String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((idioma, hora)) {

@@ -18,6 +18,13 @@ const ayunosDePentecostes = [
   ('vie', 47, 'Viernes', 'Friday', 'Feria sexta'),
 ];
 
+/// Los tres días de ayuno antes de San Cipriano (fol. 256v), sin misa (31/12/2026)
+const ayunosDeSanCipriano = [
+  ('primer', 'First', 'Primus'),
+  ('segundo', 'Second', 'Secundus'),
+  ('tercer', 'Third', 'Tertius'),
+];
+
 /// Días que tienen horas en el breviario de 1502 pero no misa en la app (24/12/2026). Solo se usan en el
 /// calendario de la Liturgia de las Horas: el de las misas, el de las lecturas y la próxima celebración
 /// siguen saliendo de `celebracionesCercaDe`.
@@ -113,6 +120,14 @@ final Map<String, Fiesta> fichasSoloHoras = {
         nombre_en: '$day of the fast before Pentecost',
         nombre_la: '$feria ante sanctum Pentecosten',
         tiempo: 'pen',
+      ),
+    for (final (i, (es, en, la)) in ayunosDeSanCipriano.indexed)
+      Fiesta(
+        codigo: 'ayuno_cip${i + 1}',
+        nombre_es: '${es[0].toUpperCase()}${es.substring(1)} día del ayuno de San Cipriano',
+        nombre_en: '$en day of the fast of Saint Cyprian',
+        nombre_la: '$la dies jejunii sancti Cipriani',
+        tiempo: 'dpe',
       ),
   ])
     f.codigo: f
@@ -225,6 +240,16 @@ Map<DateTime, String> _semanaSantaYAyunos(int y) => {
       for (final (sufijo, dias, _, _, _) in ayunosDePentecostes) masDias(pascuaDe(y), dias): 'pen_ay_$sufijo',
     };
 
+/// El ayuno de «tribus diebus ante festum sancti Cipriani», que en el calendario del libro es el 14 de septiembre: del
+/// 11 al 13. El domingo no se ayuna, como en el de la Epifanía. Va por delante de los santos, como los demás ayunos
+Map<DateTime, String> _ayunoDeSanCipriano(int y) {
+  final dias = <DateTime, String>{};
+  for (var d = DateTime(y, 9, 13), n = 3; n > 0; d = masDias(d, -1)) {
+    if (d.weekday != DateTime.sunday) dias[d] = 'ayuno_cip${n--}';
+  }
+  return dias;
+}
+
 /// La octava del Corpus: «per octavam corporis Christi omnia dicantur ut in die» (fol. 253v). Los santos de esos días
 /// solo se conmemoran, «ad plenum de corpore Christi» (251v), menos San Juan Bautista y San Pedro y San Pablo, que
 /// tienen octava propia en la Regla; el domingo tiene su oficio (31/12/2026)
@@ -263,7 +288,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
-      for (final e in {..._semanaSantaYAyunos(y), ..._octavaDelCorpus(y)}.entries)
+      for (final e in {..._semanaSantaYAyunos(y), ..._octavaDelCorpus(y), ..._ayunoDeSanCipriano(y)}.entries)
         if (conHoras.contains(e.value)) e.key: e.value,
   };
 }
@@ -289,6 +314,7 @@ Color colorDeOficio(String codigo) {
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
     'octava_corpus' => 'dpe_cc',
+    'ayuno_cip1' || 'ayuno_cip2' || 'ayuno_cip3' => 'nav_ayuno',
     'san_tomas_canterbury' => 'san_policarpo',
     _ => codigo,
   });

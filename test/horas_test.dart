@@ -142,6 +142,17 @@ void main() {
     }
   });
 
+  test('el ayuno de San Cipriano', () {
+    const con = {'ayuno_cip1', 'ayuno_cip2', 'ayuno_cip3'};
+    List<String?> dias(int a) => [for (var d = 10; d <= 13; d++) codigoDelBreviario(DateTime(a, 9, d), con)];
+    expect(dias(2028), [null, 'ayuno_cip1', 'ayuno_cip2', 'ayuno_cip3']);
+    expect(dias(2027), ['ayuno_cip1', 'ayuno_cip2', null, 'ayuno_cip3']); // el 12 es domingo
+    expect(codigoDelBreviario(DateTime(2028, 9, 11), indice.keys.toSet()), 'ayuno_cip1');
+    expect(colorDeOficio('ayuno_cip1'), colorAdviento);
+    expect(fichasSoloHoras['ayuno_cip1']!.nombre_es, 'Primer día del ayuno de San Cipriano');
+    expect(nombreHora('visperas2', 'es', codigo: 'ayuno_cip1'), 'Vísperas');
+  });
+
   test('días de diario de Cuaresma', () {
     final con = indice.keys.toSet();
     expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');
