@@ -86,6 +86,19 @@
   "nona",
   "visperas2"
  ],
+ "ayuno_cip2": [
+  "maitines",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "ayuno_cip3": [
+  "maitines",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "ayuno_epi1": [
   "maitines",
   "prima",
