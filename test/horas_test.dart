@@ -123,6 +123,25 @@ void main() {
     expect(nombreHora('visperas2', 'es', codigo: 'cua1'), 'Segundas vísperas');
   });
 
+  test('la octava del Corpus y los domingos después de Pentecostés', () {
+    final con = indice.keys.toSet();
+    // En 2027, el Corpus es el 27 de mayo y su octava termina el 3 de junio
+    expect(codigoDelBreviario(DateTime(2027, 5, 23), con), 'dpe1');
+    expect(codigoDelBreviario(DateTime(2027, 5, 27), con), 'dpe_cc');
+    expect(codigoDelBreviario(DateTime(2027, 5, 28), con), 'octava_corpus');
+    expect(codigoDelBreviario(DateTime(2027, 5, 30), con), isNot('octava_corpus')); // domingo
+    expect(codigoDelBreviario(DateTime(2027, 6, 3), con), 'octava_corpus');
+    expect(codigoDelBreviario(DateTime(2027, 6, 4), con), isNot('octava_corpus'));
+    // En 2038 el Corpus cae en San Juan; en 2030, la octava incluye San Juan (24 de junio)
+    expect(codigoDelBreviario(DateTime(2030, 6, 24), con), isNot('octava_corpus'));
+    expect(colorDelBreviario(DateTime(2027, 5, 28), con), colorDeCodigo('dpe_cc'));
+    // No pasa al calendario de las misas
+    expect(codigoDeFecha(DateTime(2027, 5, 28)), isNot('octava_corpus'));
+    for (final c in ['dpe2', 'dpe3', 'dpe4', 'dpe5', 'dpe6', 'dpe7', 'dpe_ante_ayuno']) {
+      expect(con, contains(c));
+    }
+  });
+
   test('días de diario de Cuaresma', () {
     final con = indice.keys.toSet();
     expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');

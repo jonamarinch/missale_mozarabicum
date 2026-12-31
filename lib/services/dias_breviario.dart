@@ -58,6 +58,13 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'In octava Epiphanie',
       tiempo: 'nav',
     ),
+    Fiesta(
+      codigo: 'octava_corpus',
+      nombre_es: 'Día de la octava del Corpus Christi',
+      nombre_en: 'Day within the octave of Corpus Christi',
+      nombre_la: 'Infra octavam corporis Christi',
+      tiempo: 'dpe',
+    ),
     for (final (_, _, codigo, es, en, la) in santosSoloHoras)
       Fiesta(codigo: codigo, nombre_es: es, nombre_en: en, nombre_la: la, tiempo: 'san'),
     for (final (n, es, en, la) in const [
@@ -218,6 +225,16 @@ Map<DateTime, String> _semanaSantaYAyunos(int y) => {
       for (final (sufijo, dias, _, _, _) in ayunosDePentecostes) masDias(pascuaDe(y), dias): 'pen_ay_$sufijo',
     };
 
+/// La octava del Corpus: «per octavam corporis Christi omnia dicantur ut in die» (fol. 253v). Los santos de esos días
+/// solo se conmemoran, «ad plenum de corpore Christi» (251v), menos San Juan Bautista y San Pedro y San Pablo, que
+/// tienen octava propia en la Regla; el domingo tiene su oficio (31/12/2026)
+Map<DateTime, String> _octavaDelCorpus(int y) => {
+      for (var n = 61; n <= 67; n++)
+        if (masDias(pascuaDe(y), n) case final d
+            when d.weekday != DateTime.sunday && !(d.month == 6 && (d.day == 24 || d.day == 29)))
+          d: 'octava_corpus',
+    };
+
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
 /// fechas del libro
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
@@ -246,7 +263,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
-      for (final e in _semanaSantaYAyunos(y).entries)
+      for (final e in {..._semanaSantaYAyunos(y), ..._octavaDelCorpus(y)}.entries)
         if (conHoras.contains(e.value)) e.key: e.value,
   };
 }
@@ -271,6 +288,7 @@ Color colorDeOficio(String codigo) {
   }
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
+    'octava_corpus' => 'dpe_cc',
     'san_tomas_canterbury' => 'san_policarpo',
     _ => codigo,
   });
