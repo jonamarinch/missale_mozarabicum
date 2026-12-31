@@ -114,6 +114,20 @@
   "sexta",
   "nona"
  ],
+ "ayuno_nov1": [
+  "maitines",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "ayuno_nov2": [
+  "maitines",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "san_silvestre": [
   "visperas",
   "completas",

@@ -121,14 +121,18 @@ final Map<String, Fiesta> fichasSoloHoras = {
         nombre_la: '$feria ante sanctum Pentecosten',
         tiempo: 'pen',
       ),
-    for (final (i, (es, en, la)) in ayunosDeSanCipriano.indexed)
-      Fiesta(
-        codigo: 'ayuno_cip${i + 1}',
-        nombre_es: '${es[0].toUpperCase()}${es.substring(1)} día del ayuno de San Cipriano',
-        nombre_en: '$en day of the fast of Saint Cyprian',
-        nombre_la: '$la dies jejunii sancti Cipriani',
-        tiempo: 'dpe',
-      ),
+    for (final (codigo, santoEs, santoEn, santoLa) in const [
+      ('ayuno_cip', 'San Cipriano', 'Saint Cyprian', 'sancti Cipriani'),
+      ('ayuno_nov', 'San Martín', 'Saint Martin', 'sancti Martini'),
+    ])
+      for (final (i, (es, en, la)) in ayunosDeSanCipriano.indexed)
+        Fiesta(
+          codigo: '$codigo${i + 1}',
+          nombre_es: '${es[0].toUpperCase()}${es.substring(1)} día del ayuno de $santoEs',
+          nombre_en: '$en day of the fast of $santoEn',
+          nombre_la: '$la dies jejunii $santoLa',
+          tiempo: 'dpe',
+        ),
   ])
     f.codigo: f
 };
@@ -240,12 +244,15 @@ Map<DateTime, String> _semanaSantaYAyunos(int y) => {
       for (final (sufijo, dias, _, _, _) in ayunosDePentecostes) masDias(pascuaDe(y), dias): 'pen_ay_$sufijo',
     };
 
-/// El ayuno de «tribus diebus ante festum sancti Cipriani», que en el calendario del libro es el 14 de septiembre: del
-/// 11 al 13. El domingo no se ayuna, como en el de la Epifanía. Va por delante de los santos, como los demás ayunos
-Map<DateTime, String> _ayunoDeSanCipriano(int y) {
+/// Los ayunos de «tribus diebus ante festum» de San Cipriano, que en el calendario del libro es el 14 de septiembre
+/// (del 11 al 13), y de San Martín, el 11 de noviembre (del 8 al 10). El domingo no se ayuna, como en el de la Epifanía.
+/// Van por delante de los santos, como los demás ayunos
+Map<DateTime, String> _ayunosDeOtono(int y) {
   final dias = <DateTime, String>{};
-  for (var d = DateTime(y, 9, 13), n = 3; n > 0; d = masDias(d, -1)) {
-    if (d.weekday != DateTime.sunday) dias[d] = 'ayuno_cip${n--}';
+  for (final (mes, ultimo, codigo) in const [(9, 13, 'ayuno_cip'), (11, 10, 'ayuno_nov')]) {
+    for (var d = DateTime(y, mes, ultimo), n = 3; n > 0; d = masDias(d, -1)) {
+      if (d.weekday != DateTime.sunday) dias[d] = '$codigo${n--}';
+    }
   }
   return dias;
 }
@@ -288,7 +295,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
-      for (final e in {..._semanaSantaYAyunos(y), ..._octavaDelCorpus(y), ..._ayunoDeSanCipriano(y)}.entries)
+      for (final e in {..._semanaSantaYAyunos(y), ..._octavaDelCorpus(y), ..._ayunosDeOtono(y)}.entries)
         if (conHoras.contains(e.value)) e.key: e.value,
   };
 }
@@ -314,7 +321,7 @@ Color colorDeOficio(String codigo) {
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
     'octava_corpus' => 'dpe_cc',
-    'ayuno_cip1' || 'ayuno_cip2' || 'ayuno_cip3' => 'nav_ayuno',
+    'ayuno_cip1' || 'ayuno_cip2' || 'ayuno_cip3' || 'ayuno_nov1' || 'ayuno_nov2' || 'ayuno_nov3' => 'nav_ayuno',
     'san_tomas_canterbury' => 'san_policarpo',
     _ => codigo,
   });

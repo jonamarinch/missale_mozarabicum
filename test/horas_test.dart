@@ -153,6 +153,18 @@ void main() {
     expect(nombreHora('visperas2', 'es', codigo: 'ayuno_cip1'), 'Vísperas');
   });
 
+  test('el ayuno de San Martín', () {
+    const con = {'ayuno_nov1', 'ayuno_nov2', 'ayuno_nov3'};
+    List<String?> dias(int a) => [for (var d = 7; d <= 11; d++) codigoDelBreviario(DateTime(a, 11, d), con)];
+    expect(dias(2027), [null, 'ayuno_nov1', 'ayuno_nov2', 'ayuno_nov3', null]);
+    expect(dias(2026).take(4), ['ayuno_nov1', null, 'ayuno_nov2', 'ayuno_nov3']); // el 8 es domingo
+    expect(codigoDelBreviario(DateTime(2027, 11, 8), indice.keys.toSet()), 'ayuno_nov1');
+    expect(colorDeOficio('ayuno_nov2'), colorAdviento);
+    expect(fichasSoloHoras['ayuno_nov2']!.nombre_es, 'Segundo día del ayuno de San Martín');
+    // El calendario de las misas no cambia
+    expect(codigoDeFecha(DateTime(2027, 11, 8)), isNot('ayuno_nov1'));
+  });
+
   test('días de diario de Cuaresma', () {
     final con = indice.keys.toSet();
     expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');
