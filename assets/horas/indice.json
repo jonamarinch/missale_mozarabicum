@@ -1269,6 +1269,10 @@
   "sexta",
   "nona"
  ],
+ "dpe_adviento_juan": [
+  "visperas",
+  "maitines"
+ ],
  "dpe_cc": [
   "visperas",
   "completas",
@@ -2378,6 +2382,16 @@
   "visperas",
   "maitines"
  ],
+ "octava_juan": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
+ "octava_pedro_pablo": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "pas1_jue": [
   "maitines",
   "prima",
@@ -2502,9 +2516,21 @@
   "visperas",
   "maitines"
  ],
+ "san_juan_bautista": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_juan_latina": [
   "visperas",
   "maitines"
+ ],
+ "san_justa_rufina": [
+  "visperas",
+  "maitines",
+  "visperas_rufina",
+  "maitines_rufina",
+  "visperas2"
  ],
  "san_marcelo": [
   "maitines"
@@ -2512,6 +2538,11 @@
  "san_marcelo_octubre": [
   "visperas",
   "maitines"
+ ],
+ "san_marciana": [
+  "visperas",
+  "maitines",
+  "visperas2"
  ],
  "san_marcos": [
   "visperas",
@@ -2549,11 +2580,20 @@
   "visperas",
   "maitines"
  ],
+ "san_pedro_pablo": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_poncio": [
   "visperas",
   "maitines"
  ],
  "san_santiago": [
+  "visperas",
+  "maitines"
+ ],
+ "san_sperato": [
   "visperas",
   "maitines"
  ],

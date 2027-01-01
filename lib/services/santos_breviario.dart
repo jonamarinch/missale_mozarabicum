@@ -69,6 +69,10 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'Traslación de san Eloy', 'Translation of Saint Eligius', 'In translatione sancti Eligii'),
   (6, 27, 'san_zoilo_felix',
       'San Zoilo y san Félix, mártires', 'Saint Zoilus and Saint Felix, martyrs', 'In festo sanctorum Zoyli atque Felicis martyrum'),
+  (7, 1, 'octava_juan',
+      'Octava de San Juan Bautista', 'Octave of Saint John the Baptist', 'In octava sancti Johannis Baptiste'),
+  (7, 6, 'octava_pedro_pablo',
+      'Octava de San Pedro y San Pablo', 'Octave of Saint Peter and Saint Paul', 'In octava apostolorum Petri et Pauli'),
   (7, 11, 'san_benito_traslacion',
       'Traslación de San Benito, abad', 'Translation of Saint Benedict, abbot', 'In translatione sancti Benedicti abbatis'),
   (7, 13, 'san_margarita_virgen',
@@ -153,6 +157,7 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'octava_pedro_pablo',
   'san_marcelo_octubre',
   'san_invencion_esteban',
   'san_zoilo_felix',

@@ -9,8 +9,9 @@ import 'package:missale_mozarabicum/services/dias_breviario.dart';
 
 /// Las horas en el orden del breviario: el día empieza en las vísperas de la víspera («visperas», la tarde
 /// anterior) y acaba en las del mismo día («visperas2», que el breviario llama «Exeunte vespera»)
-/// y, en las ferias de Cuaresma, en las completas de esa noche («completas2»)
-const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2', 'completas2'];
+/// y, en las ferias de Cuaresma, en las completas de esa noche («completas2»). Santa Rufina tiene oficio propio el
+/// mismo día que Santa Justa (fols. 381v-382v)
+const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas_rufina', 'maitines_rufina', 'visperas2', 'completas2'];
 
 /// Un día de diario: los del tiempo corriente, los de Adviento, los de Cuaresma y los ayunos de antes de Pentecostés
 bool esDeDiario(String codigo) =>
@@ -29,6 +30,8 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       ('la', 'tercia') => 'Ad Tertiam',
       ('la', 'sexta') => 'Ad Sextam',
       ('la', 'nona') => 'Ad Nonam',
+      ('la', 'visperas_rufina') => 'Ad Vesperos sancte Rufine',
+      ('la', 'maitines_rufina') => 'Ad Matutinum sancte Rufine',
       ('la', 'visperas2') => 'Exeunte vespera',
       ('en', 'visperas') => 'First Vespers',
       ('en', 'completas' || 'completas2') => 'Compline',
@@ -38,6 +41,8 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       ('en', 'tercia') => 'Terce',
       ('en', 'sexta') => 'Sext',
       ('en', 'nona') => 'None',
+      ('en', 'visperas_rufina') => 'Vespers of Saint Rufina',
+      ('en', 'maitines_rufina') => 'Matins of Saint Rufina',
       ('en', 'visperas2') => 'Second Vespers',
       (_, 'visperas') => 'Primeras vísperas',
       (_, 'completas' || 'completas2') => 'Completas',
@@ -47,6 +52,8 @@ String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((
       (_, 'tercia') => 'Tercia',
       (_, 'sexta') => 'Sexta',
       (_, 'nona') => 'Nona',
+      (_, 'visperas_rufina') => 'Vísperas de santa Rufina',
+      (_, 'maitines_rufina') => 'Maitines de santa Rufina',
       (_, 'visperas2') => 'Segundas vísperas',
       _ => hora,
     };

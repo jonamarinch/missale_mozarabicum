@@ -92,6 +92,13 @@ final Map<String, Fiesta> fichasSoloHoras = {
       nombre_la: 'Infra octavam corporis Christi',
       tiempo: 'dpe',
     ),
+    Fiesta(
+      codigo: 'dpe_adviento_juan',
+      nombre_es: 'Domingo por el adviento de San Juan Bautista',
+      nombre_en: 'Sunday for the advent of Saint John the Baptist',
+      nombre_la: 'In dominico pro adventu sancti Johannis Baptiste',
+      tiempo: 'dpe',
+    ),
     for (final (_, _, codigo, es, en, la) in santosSoloHoras)
       Fiesta(codigo: codigo, nombre_es: es, nombre_en: en, nombre_la: la, tiempo: 'san'),
     for (final (n, es, en, la) in const [
@@ -331,6 +338,13 @@ Map<DateTime, String> _octavaDelCorpus(int y) => {
           d: 'octava_corpus',
     };
 
+/// «In dominico pro adventu sancti Johannis Baptiste» (fol. 371v): el domingo anterior al 24 de junio, si es un domingo
+/// corriente sin santo (1/1/2027)
+DateTime _domingoAntesDeSanJuan(int y) {
+  final d = DateTime(y, 6, 23);
+  return masDias(d, -(d.weekday % 7));
+}
+
 /// Los días del breviario cerca de un año. Si un día tiene misa y horas, manda su celebración, salvo en las
 /// fechas del libro
 Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
@@ -360,6 +374,12 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
         if (conHoras.contains(e.value)) e.key: e.value,
     for (final e in misas.entries)
       if (conHoras.contains(e.value) && !cambiados.contains(e.value)) e.key: e.value,
+    for (var y = year - 1; y <= year + 1; y++)
+      if (_domingoAntesDeSanJuan(y) case final d
+          when conHoras.contains('dpe_adviento_juan') &&
+              RegExp(r'^dpe([2-9]|\d\d)$').hasMatch(misas[d] ?? '') &&
+              !_santosDelBreviario(y, misas).containsKey(d))
+        d: 'dpe_adviento_juan',
     for (final e in delLibro.entries)
       if (conHoras.contains(e.value)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
