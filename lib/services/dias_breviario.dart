@@ -203,6 +203,9 @@ Map<DateTime, String> _diasSoloHoras(int y) {
   };
 }
 
+/// Santos con misa en la app que no están en el breviario: su día es de diario en las horas (1/1/2027)
+const _sinOficio = {'san_marcelo', 'san_clementino_teodoro'};
+
 /// Días que el calendario impreso del breviario (imágenes 9-20) deja sin santo, por meses. Solo en ellos se
 /// reza el oficio de diario o, los sábados, el de Santa María: los demás tienen su santo, aunque aún no tenga
 /// horas en la app. Fuera quedan el 27 de junio y el 14 de julio (santo añadido a mano) y los días de ayuno
@@ -341,7 +344,7 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     // Si ese día hay una misa, no es de diario, aunque la misa no tenga todavía horas
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)
-        if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
+        if (conHoras.contains(e.value) && (!misas.containsKey(e.key) || _sinOficio.contains(misas[e.key]))) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _feriasDeCuaresma(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,

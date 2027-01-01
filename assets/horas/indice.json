@@ -2374,6 +2374,10 @@
   "sexta",
   "nona"
  ],
+ "octava_esteban": [
+  "visperas",
+  "maitines"
+ ],
  "pas1_jue": [
   "maitines",
   "prima",
@@ -2438,7 +2442,19 @@
  "pas_vigilia": [
   "visperas2"
  ],
+ "san_agustin": [
+  "visperas",
+  "maitines"
+ ],
  "san_antonino": [
+  "visperas",
+  "maitines"
+ ],
+ "san_barbara": [
+  "visperas",
+  "maitines"
+ ],
+ "san_benito_traslacion": [
   "visperas",
   "maitines"
  ],
@@ -2446,7 +2462,23 @@
   "visperas",
   "maitines"
  ],
+ "san_catalina": [
+  "visperas",
+  "maitines"
+ ],
  "san_crisanto_mauro_daria": [
+  "visperas",
+  "maitines"
+ ],
+ "san_cristina": [
+  "visperas",
+  "maitines"
+ ],
+ "san_eufemia": [
+  "visperas",
+  "maitines"
+ ],
+ "san_eutropio": [
   "visperas",
   "maitines"
  ],
@@ -2454,7 +2486,30 @@
   "visperas",
   "maitines"
  ],
+ "san_gervasio_protasio": [
+  "visperas",
+  "maitines"
+ ],
+ "san_invencion_esteban": [
+  "visperas",
+  "maitines"
+ ],
+ "san_jeronimo": [
+  "visperas",
+  "maitines"
+ ],
  "san_jorge": [
+  "visperas",
+  "maitines"
+ ],
+ "san_juan_latina": [
+  "visperas",
+  "maitines"
+ ],
+ "san_marcelo": [
+  "maitines"
+ ],
+ "san_marcelo_octubre": [
   "visperas",
   "maitines"
  ],
@@ -2467,6 +2522,22 @@
   "maitines"
  ],
  "san_medardo_gildardo": [
+  "visperas",
+  "maitines"
+ ],
+ "san_millan": [
+  "visperas",
+  "maitines"
+ ],
+ "san_nazario_celso": [
+  "visperas",
+  "maitines"
+ ],
+ "san_nicolas": [
+  "visperas",
+  "maitines"
+ ],
+ "san_odon": [
   "visperas",
   "maitines"
  ],
@@ -2491,6 +2562,14 @@
   "maitines"
  ],
  "san_vicente_sabina_cristeta": [
+  "visperas",
+  "maitines"
+ ],
+ "san_vital_agricola": [
+  "visperas",
+  "maitines"
+ ],
+ "san_zoilo_felix": [
   "visperas",
   "maitines"
  ]

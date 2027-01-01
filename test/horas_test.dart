@@ -116,7 +116,8 @@ void main() {
     for (final e in diasDelBreviario(2027, con).entries) {
       if (e.value.startsWith('feria')) {
         expect(e.value, 'feria${e.key.weekday + 1}');
-        expect(codigoDeFecha(e.key), isNull);
+        // Salvo los dos santos del misal que no están en el breviario
+        expect(codigoDeFecha(e.key), anyOf(isNull, 'san_clementino_teodoro', 'san_marcelo'));
       }
     }
     expect(nombreHora('visperas2', 'es', codigo: 'feria2'), 'Vísperas');
