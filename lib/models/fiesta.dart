@@ -331,6 +331,20 @@ Future<Fiesta?> getFiesta(String? codigo) async {
             diaria: epifania.diaria,
           );
   }
+  // Los domingos que repiten uno de después de Pentecostés (1/1/2027)
+  if (RegExp(r'^dpe(\d)_rep$').firstMatch(codigo)?.group(1) case final n?) {
+    final domingo = await getFiesta('dpe$n');
+    return domingo == null
+        ? null
+        : Fiesta(
+            codigo: domingo.codigo,
+            nombre_es: 'Domingo después de Pentecostés (se repite el $n.º)',
+            nombre_en: 'Sunday after Pentecost (repeating no. $n)',
+            nombre_la: domingo.nombre_la,
+            tiempo: domingo.tiempo,
+            diaria: domingo.diaria,
+          );
+  }
   final incluida = await fiestaIncluida(codigo);
   if (incluida != null) return Fiesta.fromFirestore(codigo, incluida.ficha);
 

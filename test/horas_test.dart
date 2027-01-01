@@ -85,14 +85,15 @@ void main() {
     expect(codigoDelBreviario(DateTime(2027, 1, 28), con), 'san_tirso');
     expect(codigoDelBreviario(DateTime(2027, 2, 2), con), 'san_purificacion');
     expect(codigoDelBreviario(DateTime(2027, 2, 5), con), 'san_agueda');
-    expect(codigoDelBreviario(DateTime(2027, 2, 6), con), 'san_dorotea');
+    expect(codigoDelBreviario(DateTime(2027, 2, 6), con), 'san_vedasto_amando');
     expect(codigoDelBreviario(DateTime(2027, 2, 7), con), 'dep9'); // domingo antes de la Ceniza
+    expect(codigoDelBreviario(DateTime(2027, 2, 8), con), 'san_dorotea'); // trasladada del domingo 7
     expect(codigoDelBreviario(DateTime(2027, 2, 10), con), 'cua_ceniza');
     expect(codigoDelBreviario(DateTime(2027, 2, 12), con), 'san_eulalia_barcelona');
     expect(codigoDelBreviario(DateTime(2027, 1, 31), con), 'san_ciro_juan');
-    // San Alejo, el 16 como en el libro; su misa sigue el 17
-    expect(codigoDelBreviario(DateTime(2027, 7, 16), con), 'san_alejo');
-    expect(codigoDelBreviario(DateTime(2027, 7, 17), con), isNot('san_alejo'));
+    // El 16, el libro pone a San Alejo (nueve lecciones) y el Triunfo de la Cruz (seis capas): San Alejo queda el 17, con su misa
+    expect(codigoDelBreviario(DateTime(2027, 7, 16), con), 'san_triunfo_cruz');
+    expect(codigoDelBreviario(DateTime(2027, 7, 17), con), 'san_alejo');
     expect(codigoDeFecha(DateTime(2027, 7, 17)), 'san_alejo');
     // En la semana de Pascua no hay santo: la Pascua de 2027 es el 28 de marzo
     expect(codigoDelBreviario(DateTime(2027, 3, 28), con), isNot('san_marcelo_marzo'));
@@ -103,7 +104,7 @@ void main() {
 
   test('los días libres del tiempo corriente son de diario o de Santa María', () {
     final con = indice.keys.toSet();
-    expect(codigoDelBreviario(DateTime(2027, 2, 8), con), 'feria2'); // lunes antes de la Ceniza
+    expect(codigoDelBreviario(DateTime(2028, 2, 21), con), 'feria2'); // un lunes antes de la Ceniza
     // El jueves después de la Ceniza no tiene oficio propio; desde el primer domingo ya no hay diario corriente
     expect(codigoDelBreviario(DateTime(2027, 2, 11), con), 'feria5');
     expect(codigoDelBreviario(DateTime(2027, 2, 25), con), isNot('feria5'));
@@ -155,6 +156,32 @@ void main() {
     expect(colorDeOficio('ayuno_cip1'), colorAdviento);
     expect(fichasSoloHoras['ayuno_cip1']!.nombre_es, 'Primer día del ayuno de San Cipriano');
     expect(nombreHora('visperas2', 'es', codigo: 'ayuno_cip1'), 'Vísperas');
+  });
+
+  test('ningún día se queda sin oficio', () async {
+    final con = indice.keys.toSet();
+    for (var y = 2027; y <= 2036; y++) {
+      final dias = diasDelBreviario(y, con);
+      for (var d = DateTime(y, 1, 1); d.year == y; d = DateTime(d.year, d.month, d.day + 1)) {
+        expect(dias[d], isNotNull, reason: '$d');
+      }
+    }
+    // Los que repiten el de otro día
+    for (final MapEntry(key: codigo, value: (de, _, _, _)) in repeticiones.entries) {
+      expect(con, contains(de), reason: codigo);
+    }
+    expect(codigoDelBreviario(DateTime(2028, 1, 10), con), 'nav4_infraoctava');
+    expect(codigoDelBreviario(DateTime(2027, 4, 6), con), 'pascual_mar');
+    expect(codigoDelBreviario(DateTime(2027, 5, 17), con), 'pen1_infraoctava');
+    expect(codigoDelBreviario(DateTime(2027, 12, 23), con), 'adv6_jue');
+    expect(codigoDelBreviario(DateTime(2027, 9, 12), con), 'dpe5_rep');
+    expect(colorDeOficio('pen1_infraoctava'), colorDeCodigo('pen1'));
+    final ficha = await fichaDelBreviario('adv2_mar');
+    expect(ficha?.codigo, 'adv2_lun');
+    expect(ficha?.nombre_es, 'Martes de la segunda semana de Adviento');
+    // San Matías, en los bisiestos, el 25
+    expect(codigoDelBreviario(DateTime(2031, 2, 24), con), 'san_matias');
+    expect(codigoDelBreviario(DateTime(2028, 2, 25), con), 'san_matias');
   });
 
   test('los fieles difuntos', () {

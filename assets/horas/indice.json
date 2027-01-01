@@ -2597,6 +2597,11 @@
   "visperas",
   "maitines"
  ],
+ "san_dedicacion_toledo": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_degollacion": [
   "visperas",
   "maitines",
@@ -2688,12 +2693,20 @@
   "visperas",
   "maitines"
  ],
+ "san_jorge_martir": [
+  "visperas",
+  "maitines"
+ ],
  "san_juan_bautista": [
   "visperas",
   "maitines",
   "visperas2"
  ],
  "san_juan_latina": [
+  "visperas",
+  "maitines"
+ ],
+ "san_julian_marzo": [
   "visperas",
   "maitines"
  ],
@@ -2791,6 +2804,10 @@
   "visperas",
   "maitines"
  ],
+ "san_pablo_conmemoracion": [
+  "visperas",
+  "maitines"
+ ],
  "san_pantaleon": [
   "visperas",
   "maitines"
@@ -2845,6 +2862,10 @@
   "visperas",
   "maitines"
  ],
+ "san_triunfo_cruz": [
+  "visperas",
+  "maitines"
+ ],
  "san_vedasto_amando": [
   "visperas",
   "maitines"
@@ -2857,6 +2878,10 @@
   "visperas",
   "maitines",
   "visperas2"
+ ],
+ "san_vital_abril": [
+  "visperas",
+  "maitines"
  ],
  "san_vital_agricola": [
   "visperas",

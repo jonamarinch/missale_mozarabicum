@@ -51,7 +51,9 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 5, 27)), 'dpe_cc'); // jueves
     expect(codigoDeFecha(DateTime(2027, 5, 30)), 'dpe2');
     expect(codigoDeFecha(DateTime(2027, 7, 4)), 'dpe7');
-    expect(codigoDeFecha(DateTime(2027, 7, 11)), isNull);
+    // Después del séptimo se repiten del segundo al séptimo (Breviario de 1502, fol. 256r)
+    expect(codigoDeFecha(DateTime(2027, 7, 11)), 'dpe2_rep');
+    expect(colorDeCodigo('dpe2_rep'), colorOrdinario);
     expect(colorDeCodigo('dpe3'), colorOrdinario);
     expect(colorDeCodigo('dpe_cc'), colorBlanco);
   });

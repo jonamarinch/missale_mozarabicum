@@ -83,6 +83,20 @@ Map<DateTime, String> _despuesDePentecostes(int y) => {
       masDias(pascuaDe(y), 60): 'dpe_cc',
     };
 
+/// Los domingos corrientes que siguen al séptimo después de Pentecostés, hasta el Adviento: «si… voluerint recitare
+/// officium dominicale: dicant de dominicis preteritis, scilicet post sanctum Pentecosten» (Breviario de 1502, fol.
+/// 256r; Lesley lo recuerda en la nota a la pág. 263). Se repiten del segundo al séptimo, por su orden. Lo que el libro dice
+/// del oficio se aplica también a la misa. `dpe3_rep` es `dpe3` con otro nombre (`getFiesta`). Ceden ante los santos.
+Map<DateTime, String> _domingosRepetidos(int y) {
+  final adviento = LiturgicalCalendar.domingosAdviento(y).keys.reduce((a, b) => a.isBefore(b) ? a : b);
+  final dias = <DateTime, String>{};
+  var d = masDias(pascuaDe(y), 49 + 7 * 8);
+  for (var n = 0; d.isBefore(adviento); n++, d = masDias(d, 7)) {
+    dias[d] = 'dpe${n % 6 + 2}_rep';
+  }
+  return dias;
+}
+
 /// Del 1 al 6 de enero, con las reglas que dio el usuario (12/12/2026): el domingo antes de la Epifanía
 /// es el que cae entre el 2 y el 5 (si el 1 es domingo, su misa pasa al día 2), y el ayuno es el 5, o el
 /// sábado 4 si el 5 es domingo. La Epifanía no se traslada nunca.
@@ -173,6 +187,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         ..._cuaresma(y),
         ..._pascua(y),
         ..._despuesDePentecostes(y),
+        ..._domingosRepetidos(y),
         ..._principioDeEnero(y),
         // Santos del verano y el otoño: van detrás de los domingos después de Pentecostés porque, si caen en
         // domingo corriente, se celebra el santo (decisión del usuario, 12/12/2026)
@@ -209,7 +224,8 @@ Map<DateTime, String> _santosDelAno(int y) {
     dia(2, 2): 'san_purificacion',
     dia(2, 5): 'san_agueda',
     dia(2, 22): 'san_catedra_pedro',
-    dia(2, 24): 'san_matias',
+    // En los bisiestos, el 25: «in sequenti die celebret» (calendario del Breviario de 1502, imagen 10)
+    dia(2, DateTime(y, 2, 29).month == 2 ? 25 : 24): 'san_matias',
     dia(5, 3): 'san_cruz_mayo',
     dia(6, 24): 'san_juan_bautista',
     dia(6, 29): 'san_pedro_pablo',
