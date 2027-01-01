@@ -2476,6 +2476,10 @@
  "pas_vigilia": [
   "visperas2"
  ],
+ "san_acisclo": [
+  "visperas",
+  "maitines"
+ ],
  "san_agustin": [
   "visperas",
   "maitines"
@@ -2513,7 +2517,15 @@
   "visperas",
   "maitines"
  ],
+ "san_cecilia": [
+  "visperas",
+  "maitines"
+ ],
  "san_cipriano": [
+  "visperas",
+  "maitines"
+ ],
+ "san_clemente": [
   "visperas",
   "maitines"
  ],
@@ -2530,11 +2542,19 @@
   "visperas",
   "maitines"
  ],
+ "san_crispin": [
+  "visperas",
+  "maitines"
+ ],
  "san_cristina": [
   "visperas",
   "maitines"
  ],
  "san_cristobal": [
+  "visperas",
+  "maitines"
+ ],
+ "san_cruz_mayo": [
   "visperas",
   "maitines"
  ],
@@ -2548,6 +2568,10 @@
   "maitines"
  ],
  "san_eutropio": [
+  "visperas",
+  "maitines"
+ ],
+ "san_exaltacion_cruz": [
   "visperas",
   "maitines"
  ],
@@ -2588,6 +2612,10 @@
   "maitines"
  ],
  "san_invencion_esteban": [
+  "visperas",
+  "maitines"
+ ],
+ "san_isabel_hungria": [
   "visperas",
   "maitines"
  ],
@@ -2648,6 +2676,10 @@
   "visperas",
   "maitines"
  ],
+ "san_martin": [
+  "visperas",
+  "maitines"
+ ],
  "san_mateo": [
   "visperas",
   "maitines"
@@ -2657,6 +2689,14 @@
   "maitines"
  ],
  "san_medardo_gildardo": [
+  "visperas",
+  "maitines"
+ ],
+ "san_miguel": [
+  "visperas",
+  "maitines"
+ ],
+ "san_miguel_mayo": [
   "visperas",
   "maitines"
  ],
@@ -2698,6 +2738,10 @@
   "visperas",
   "maitines"
  ],
+ "san_roman": [
+  "visperas",
+  "maitines"
+ ],
  "san_santiago": [
   "visperas",
   "maitines"
@@ -2712,6 +2756,10 @@
   "visperas2"
  ],
  "san_sperato": [
+  "visperas",
+  "maitines"
+ ],
+ "san_todos_santos": [
   "visperas",
   "maitines"
  ],
