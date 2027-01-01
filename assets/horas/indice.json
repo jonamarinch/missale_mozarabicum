@@ -2490,6 +2490,11 @@
   "visperas",
   "maitines"
  ],
+ "san_adrian_natalia": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_agustin": [
   "visperas",
   "maitines"
@@ -2506,6 +2511,16 @@
  "san_antonino": [
   "visperas",
   "maitines"
+ ],
+ "san_anunciacion": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
+ "san_anunciacion_marzo": [
+  "visperas",
+  "maitines",
+  "visperas2"
  ],
  "san_asuncion": [
   "visperas",
@@ -2529,6 +2544,10 @@
   "maitines"
  ],
  "san_catalina": [
+  "visperas",
+  "maitines"
+ ],
+ "san_catedra_pedro": [
   "visperas",
   "maitines"
  ],
@@ -2578,6 +2597,10 @@
   "maitines",
   "visperas2"
  ],
+ "san_emeterio_celedonio": [
+  "visperas",
+  "maitines"
+ ],
  "san_eufemia": [
   "visperas",
   "maitines"
@@ -2604,12 +2627,21 @@
   "maitines",
   "visperas2"
  ],
+ "san_felipe_santiago": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_felix": [
   "visperas",
   "maitines",
   "visperas2"
  ],
  "san_fructuoso": [
+  "visperas",
+  "maitines"
+ ],
+ "san_gabriel": [
   "visperas",
   "maitines"
  ],
@@ -2801,6 +2833,10 @@
   "maitines"
  ],
  "san_tomas": [
+  "visperas",
+  "maitines"
+ ],
+ "san_torcuato": [
   "visperas",
   "maitines"
  ],

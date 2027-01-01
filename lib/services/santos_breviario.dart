@@ -27,8 +27,12 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'San Facundo y san Primitivo, mártires', 'Saint Facundus and Saint Primitivus, martyrs', 'In festo sanctorum Facundi et Primitivi martyrum'),
   (3, 14, 'san_leon_marzo',
       'San León, papa', 'Saint Leo, pope', 'In festo sancti Leonis'),
+  (3, 18, 'san_gabriel',
+      'San Gabriel, arcángel', 'Saint Gabriel the archangel', 'In festo sancti Gabrielis archangeli'),
   (3, 22, 'san_pablo_obispo',
       'San Pablo, obispo y confesor', 'Saint Paul, bishop and confessor', 'In festo sancti Pauli'),
+  (3, 25, 'san_anunciacion_marzo',
+      'Anunciación de Santa María Virgen', 'Annunciation of Saint Mary the Virgin', 'In festo annunciationis sancte Marie virginis'),
   (3, 28, 'san_marcelo_marzo',
       'San Marcelo, papa', 'Saint Marcellus, pope', 'In festo sancti Marcelli'),
   (4, 10, 'san_eleuterio',
@@ -43,6 +47,8 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'San Marcos, evangelista', 'Saint Mark, evangelist', 'In festo sancti Marci evangeliste'),
   (4, 30, 'san_eutropio',
       'San Eutropio, obispo y mártir', 'Saint Eutropius, bishop and martyr', 'In festo sancti Eutropii episcopi et martyris'),
+  (5, 1, 'san_felipe_santiago',
+      'San Felipe y Santiago, apóstoles', 'Saints Philip and James, apostles', 'In festo apostolorum Philippi et Jacobi'),
   (5, 5, 'san_agustin_conversion',
       'Conversión de san Agustín', 'Conversion of Saint Augustine', 'In conversione sancti Augustini'),
   (5, 6, 'san_juan_latina',
@@ -193,6 +199,7 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'san_felipe_santiago',
   'san_justo_abundio',
   'san_eugenia',
   'octava_andres',
