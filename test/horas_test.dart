@@ -160,7 +160,7 @@ void main() {
 
   test('ningún día se queda sin oficio', () async {
     final con = indice.keys.toSet();
-    for (var y = 2027; y <= 2036; y++) {
+    for (var y = 2027; y <= 2060; y++) {
       final dias = diasDelBreviario(y, con);
       for (var d = DateTime(y, 1, 1); d.year == y; d = DateTime(d.year, d.month, d.day + 1)) {
         expect(dias[d], isNotNull, reason: '$d');
