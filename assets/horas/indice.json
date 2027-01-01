@@ -1,7 +1,39 @@
 {
+ "adv1_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "adv1": [
   "visperas",
   "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv1_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv1_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv2_lun": [
   "maitines",
   "prima",
   "tercia",
@@ -19,9 +51,65 @@
   "nona",
   "visperas2"
  ],
+ "adv2_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv2_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv3_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "adv3": [
   "visperas",
   "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv3_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv3_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv4_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv4_lun": [
   "maitines",
   "prima",
   "tercia",
@@ -39,9 +127,88 @@
   "nona",
   "visperas2"
  ],
+ "adv4_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv4_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv4_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv5_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv5_lun": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "adv5": [
   "visperas",
   "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv5_mar": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv5_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv5_sab": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "adv5_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "adv6_lun": [
   "maitines",
   "prima",
   "tercia",
@@ -58,6 +225,13 @@
   "sexta",
   "nona",
   "visperas2"
+ ],
+ "nav_vigilia": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
  ],
  "pas7": [
   "visperas",

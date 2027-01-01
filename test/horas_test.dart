@@ -165,6 +165,31 @@ void main() {
     expect(codigoDeFecha(DateTime(2027, 11, 8)), isNot('ayuno_nov1'));
   });
 
+  test('las ferias de Adviento', () {
+    final con = indice.keys.toSet();
+    // En 2027, el primer domingo de Adviento es el 14 de noviembre y el sexto, el 19 de diciembre
+    expect(codigoDelBreviario(DateTime(2027, 11, 14), con), 'adv1');
+    expect(codigoDelBreviario(DateTime(2027, 11, 26), con), 'adv2_vie');
+    expect(codigoDelBreviario(DateTime(2027, 12, 3), con), 'adv3_vie');
+    expect(codigoDelBreviario(DateTime(2027, 12, 17), con), 'adv5_vie');
+    expect(codigoDelBreviario(DateTime(2027, 12, 24), con), 'nav_vigilia');
+    // Ceden ante el santo del día
+    expect(codigoDelBreviario(DateTime(2027, 11, 24), con), 'san_crisogono');
+    expect(codigoDelBreviario(DateTime(2027, 11, 15), {'adv1_lun'}), isNull); // San Eugenio tiene misa
+    expect(codigoDelBreviario(DateTime(2028, 12, 24), con), 'adv6'); // domingo
+    expect(codigoDeFecha(DateTime(2027, 12, 3)), isNull);
+    for (final MapEntry(key: n, value: dias) in feriasDeAdviento.entries) {
+      for (final d in dias) {
+        expect(con, contains('adv${n}_$d'));
+        expect(fichasSoloHoras, contains('adv${n}_$d'));
+      }
+    }
+    expect(fichasSoloHoras['adv4_mar']!.nombre_es, 'Martes de la cuarta semana de Adviento');
+    expect(colorDeOficio('adv1_lun'), colorAdviento);
+    expect(colorDeOficio('nav_vigilia'), colorAdviento);
+    expect(nombreHora('visperas2', 'es', codigo: 'adv1_lun'), 'Vísperas');
+  });
+
   test('días de diario de Cuaresma', () {
     final con = indice.keys.toSet();
     expect(codigoDelBreviario(DateTime(2027, 2, 17), con), 'cua1_mie');

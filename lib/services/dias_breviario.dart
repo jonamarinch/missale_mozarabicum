@@ -11,6 +11,26 @@ const feriasDeCuaresma = [
   ('sab', 6, 'Sábado', 'Saturday', 'Sabbato'),
 ];
 
+/// Ferias de Adviento con oficio propio en el breviario (fols. 5r-25v), sin misa (1/1/2027). El libro trae lunes,
+/// miércoles y viernes en las tres primeras semanas, de lunes a viernes en la cuarta, también el sábado en la quinta y
+/// solo el lunes en la sexta; de los demás días no dice nada
+const feriasDeAdviento = {
+  1: ['lun', 'mie', 'vie'],
+  2: ['lun', 'mie', 'vie'],
+  3: ['lun', 'mie', 'vie'],
+  4: ['lun', 'mar', 'mie', 'jue', 'vie'],
+  5: ['lun', 'mar', 'mie', 'jue', 'vie', 'sab'],
+  6: ['lun'],
+};
+const _diasDeFeria = {
+  'lun': (1, 'Lunes', 'Monday', 'Feria II'),
+  'mar': (2, 'Martes', 'Tuesday', 'Feria III'),
+  'mie': (3, 'Miércoles', 'Wednesday', 'Feria IV'),
+  'jue': (4, 'Jueves', 'Thursday', 'Feria V'),
+  'vie': (5, 'Viernes', 'Friday', 'Feria VI'),
+  'sab': (6, 'Sábado', 'Saturday', 'Sabbato'),
+};
+
 /// Días de ayuno antes de Pentecostés, sin misa (27/12/2026), con los días que van después de Pascua
 const ayunosDePentecostes = [
   ('mie', 45, 'Miércoles', 'Wednesday', 'Feria quarta'),
@@ -104,6 +124,30 @@ final Map<String, Fiesta> fichasSoloHoras = {
           nombre_la: '$feria post $la dominicum quadragesime',
           tiempo: 'cua',
         ),
+    for (final (n, es, en, la) in const [
+      (1, 'primera', 'first', 'prime'),
+      (2, 'segunda', 'second', 'secunde'),
+      (3, 'tercera', 'third', 'tertie'),
+      (4, 'cuarta', 'fourth', 'quarte'),
+      (5, 'quinta', 'fifth', 'quinte'),
+      (6, 'sexta', 'sixth', 'sexte'),
+    ])
+      for (final d in feriasDeAdviento[n]!)
+        if (_diasDeFeria[d]! case (_, final dia, final day, final feria))
+          Fiesta(
+            codigo: 'adv${n}_$d',
+            nombre_es: '$dia de la $es semana de Adviento',
+            nombre_en: '$day of the $en week of Advent',
+            nombre_la: '$feria $la hebdomade de adventu Domini',
+            tiempo: 'adv',
+          ),
+    Fiesta(
+      codigo: 'nav_vigilia',
+      nombre_es: 'Vigilia de Navidad',
+      nombre_en: 'Vigil of Christmas',
+      nombre_la: 'In vigilia Nativitatis Domini',
+      tiempo: 'adv',
+    ),
     // Los dos primeros días de la Semana Santa no tienen misa; el miércoles, sí
     for (final (sufijo, _, dia, day, feria) in feriasDeCuaresma.take(2))
       Fiesta(
@@ -198,6 +242,23 @@ Map<DateTime, String> _diasDeDiario(int y) {
   };
 }
 
+/// Los días de Adviento entre semana (1/1/2027) y, el 24 de diciembre, la vigilia de Navidad. Los sábados que el
+/// calendario impreso deja sin santo son de Santa María («omnibus sabbatis per totum annum», fol. 61v), menos el de la
+/// quinta semana, que tiene oficio propio. Ceden ante el santo del día
+Map<DateTime, String> _diasDeAdviento(int y) {
+  var sexto = DateTime(y, 12, 24);
+  while (sexto.weekday != DateTime.sunday) {
+    sexto = masDias(sexto, -1);
+  }
+  return {
+    for (final (mes, d) in const [(11, 26), (11, 28), (12, 3), (12, 5), (12, 17), (12, 19), (12, 23)])
+      if (DateTime(y, mes, d).weekday == DateTime.saturday) DateTime(y, mes, d): 'sabado_santa_maria',
+    for (final MapEntry(key: n, value: dias) in feriasDeAdviento.entries)
+      for (final d in dias) masDias(sexto, 7 * (n - 6) + _diasDeFeria[d]!.$1): 'adv${n}_$d',
+    if (DateTime(y, 12, 24).weekday != DateTime.sunday) DateTime(y, 12, 24): 'nav_vigilia',
+  };
+}
+
 /// Los santos del calendario del breviario sin misa en la app, y los que en él tienen otro día que en el misal. Si
 /// caen en un domingo principal pasan al lunes, como los demás; ceden ante la Ceniza, las ferias de Cuaresma con
 /// misa, la Semana Santa, la de Pascua y el Corpus, y, si van trasladados, ante el santo de ese día
@@ -284,6 +345,10 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _feriasDeCuaresma(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,
+    // Si ese día hay misa de un santo, no es de feria, aunque el santo no tenga todavía horas
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in _diasDeAdviento(y).entries)
+        if (conHoras.contains(e.value) && !misas.containsKey(e.key)) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _santosDelBreviario(y, misas).entries)
         if (conHoras.contains(e.value)) e.key: e.value,
@@ -321,6 +386,7 @@ Color colorDeOficio(String codigo) {
   return colorDeCodigo(switch (codigo) {
     'octava_epifania' => 'nav4',
     'octava_corpus' => 'dpe_cc',
+    'nav_vigilia' => 'adv6',
     'ayuno_cip1' || 'ayuno_cip2' || 'ayuno_cip3' || 'ayuno_nov1' || 'ayuno_nov2' || 'ayuno_nov3' => 'nav_ayuno',
     'san_tomas_canterbury' => 'san_policarpo',
     _ => codigo,

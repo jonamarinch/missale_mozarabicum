@@ -12,9 +12,9 @@ import 'package:missale_mozarabicum/services/dias_breviario.dart';
 /// y, en las ferias de Cuaresma, en las completas de esa noche («completas2»)
 const horasDelBreviario = ['visperas', 'completas', 'maitines', 'aurora', 'prima', 'tercia', 'sexta', 'nona', 'visperas2', 'completas2'];
 
-/// Un día de diario: los del tiempo corriente, los de Cuaresma y los ayunos de antes de Pentecostés
+/// Un día de diario: los del tiempo corriente, los de Adviento, los de Cuaresma y los ayunos de antes de Pentecostés
 bool esDeDiario(String codigo) =>
-    codigo.startsWith('feria') || codigo.startsWith('ayuno_cip') || codigo.startsWith('ayuno_nov') || RegExp(r'^(cua\d|pen_ay)_(lun|mar|mie|jue|vie|sab)$').hasMatch(codigo);
+    codigo.startsWith('feria') || codigo.startsWith('ayuno_cip') || codigo.startsWith('ayuno_nov') || RegExp(r'^(adv\d|cua\d|pen_ay)_(lun|mar|mie|jue|vie|sab)$').hasMatch(codigo);
 
 /// Los días de diario solo tienen unas vísperas, las de su tarde: se llaman «Vísperas», sin más
 String nombreHora(String hora, String idioma, {String codigo = ''}) => switch ((idioma, hora)) {
