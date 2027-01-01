@@ -19,7 +19,9 @@ void main() {
 
   test('próximo día con horas', () {
     final con = indice.keys.toSet();
-    expect(proximoDiaConHoras(DateTime(2026, 12, 24, 20), con), DateTime(2026, 12, 25));
+    // El 24 de diciembre, la vigilia de Navidad (1/1/2027)
+    expect(proximoDiaConHoras(DateTime(2026, 12, 24, 20), con), DateTime(2026, 12, 24));
+    expect(codigoDelBreviario(DateTime(2026, 12, 25), con), 'nav1');
     // El 29 de diciembre, Santo Tomás de Canterbury; el 30, Santiago; el 5 de enero, la vigilia de la Epifanía
     expect(proximoDiaConHoras(DateTime(2026, 12, 29), con), DateTime(2026, 12, 29));
     expect(proximoDiaConHoras(DateTime(2026, 12, 30), con), DateTime(2026, 12, 30));
