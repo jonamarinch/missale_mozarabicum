@@ -33,8 +33,12 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'San Prudencio, obispo', 'Saint Prudentius, bishop', 'In festo sancti Prudentii'),
   (4, 24, 'san_proficio',
       'San Proficio, mártir', 'Saint Proficius, martyr', 'In festo sancti Proficii martyris'),
+  (4, 25, 'san_marcos',
+      'San Marcos, evangelista', 'Saint Mark, evangelist', 'In festo sancti Marci evangeliste'),
   (5, 5, 'san_agustin_conversion',
       'Conversión de san Agustín', 'Conversion of Saint Augustine', 'In conversione sancti Augustini'),
+  (5, 11, 'san_poncio',
+      'San Poncio, mártir', 'Saint Pontius, martyr', 'In festo sancti Pontii martyris'),
   (5, 21, 'san_mancio',
       'San Mancio, mártir', 'Saint Mancius, martyr', 'In festo sancti Mancii martyris'),
   (5, 24, 'san_domingo_traslacion',
@@ -117,6 +121,8 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'san_marcos',
+  'san_poncio',
   'san_cuarenta_martires',
   'san_juliana',
   'san_eufemia_abril',

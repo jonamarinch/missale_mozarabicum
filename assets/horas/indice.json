@@ -2437,5 +2437,29 @@
  ],
  "pas_vigilia": [
   "visperas2"
+ ],
+ "san_antonino": [
+  "visperas",
+  "maitines"
+ ],
+ "san_jorge": [
+  "visperas",
+  "maitines"
+ ],
+ "san_marcos": [
+  "visperas",
+  "maitines"
+ ],
+ "san_matias": [
+  "visperas",
+  "maitines"
+ ],
+ "san_pedro_martir": [
+  "visperas",
+  "maitines"
+ ],
+ "san_poncio": [
+  "visperas",
+  "maitines"
  ]
 }
