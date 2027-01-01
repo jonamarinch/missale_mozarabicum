@@ -157,6 +157,14 @@ void main() {
     expect(nombreHora('visperas2', 'es', codigo: 'ayuno_cip1'), 'Vísperas');
   });
 
+  test('los fieles difuntos', () {
+    const con = {'difuntos', 'feria3', 'feria4'};
+    expect(codigoDelBreviario(DateTime(2027, 11, 2), con), 'difuntos');
+    // En 2031 el 2 de noviembre es domingo
+    expect(codigoDelBreviario(DateTime(2031, 11, 2), con), isNot('difuntos'));
+    expect(codigoDelBreviario(DateTime(2031, 11, 3), con), 'difuntos');
+  });
+
   test('el ayuno de San Martín', () {
     const con = {'ayuno_nov1', 'ayuno_nov2', 'ayuno_nov3'};
     List<String?> dias(int a) => [for (var d = 7; d <= 11; d++) codigoDelBreviario(DateTime(a, 11, d), con)];

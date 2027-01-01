@@ -1131,6 +1131,11 @@
   "nona",
   "visperas2"
  ],
+ "difuntos": [
+  "visperas",
+  "maitines",
+  "tercia"
+ ],
  "nav3": [
   "visperas",
   "completas",

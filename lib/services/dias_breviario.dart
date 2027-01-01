@@ -51,6 +51,13 @@ const ayunosDeSanCipriano = [
 final Map<String, Fiesta> fichasSoloHoras = {
   for (final f in [
     Fiesta(
+      codigo: 'difuntos',
+      nombre_es: 'Conmemoración de todos los fieles difuntos',
+      nombre_en: 'Commemoration of all the faithful departed',
+      nombre_la: 'Commemoratio omnium fidelium defunctorum',
+      tiempo: 'dpe',
+    ),
+    Fiesta(
       codigo: 'san_tomas_canterbury',
       nombre_es: 'Santo Tomás de Canterbury, arzobispo y mártir',
       nombre_en: 'Saint Thomas of Canterbury, archbishop and martyr',
@@ -207,6 +214,9 @@ Map<DateTime, String> _diasSoloHoras(int y) {
     // «In octava Epyphanie Domini omnia dicantur sicut in die» (fol. 334r)
     DateTime(y, 1, 13): 'octava_epifania',
     DateTime(y, 12, 31): 'san_silvestre',
+    // «Commemoratio omnium fidelium defunctorum», 2 de noviembre en el calendario impreso (imagen 19). El libro no dice
+    // qué se hace si es domingo: pasa al lunes, como en el uso común
+    DateTime(y, 11, DateTime(y, 11, 2).weekday == DateTime.sunday ? 3 : 2): 'difuntos',
   };
 }
 
@@ -410,6 +420,7 @@ Color colorDeOficio(String codigo) {
   // La octava, con el color de su fiesta; Santo Tomás, en rojo, como los demás mártires
   if (codigo.startsWith('feria')) return colorOrdinario;
   if (codigo == 'sabado_santa_maria') return colorBlanco;
+  if (codigo == 'difuntos') return colorNegro;
   if (santosSoloHoras.any((s) => s.$3 == codigo)) {
     return martiresSoloHoras.contains(codigo) ? colorMartires : colorBlanco;
   }
