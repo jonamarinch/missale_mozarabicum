@@ -112,7 +112,7 @@ void main() {
     // Los domingos, el Corpus (27 de mayo) y los días con santo no son de diario
     expect(codigoDelBreviario(DateTime(2027, 9, 19), con), isNot(startsWith('feria')));
     expect(codigoDelBreviario(DateTime(2027, 5, 27), con), isNot('feria5'));
-    expect(codigoDelBreviario(DateTime(2027, 6, 8), con), isNull);
+    expect(codigoDelBreviario(DateTime(2027, 6, 8), con), 'san_medardo_gildardo');
     for (final e in diasDelBreviario(2027, con).entries) {
       if (e.value.startsWith('feria')) {
         expect(e.value, 'feria${e.key.weekday + 1}');

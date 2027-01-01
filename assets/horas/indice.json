@@ -2442,6 +2442,18 @@
   "visperas",
   "maitines"
  ],
+ "san_bernabe": [
+  "visperas",
+  "maitines"
+ ],
+ "san_crisanto_mauro_daria": [
+  "visperas",
+  "maitines"
+ ],
+ "san_german_remigio_vedasto": [
+  "visperas",
+  "maitines"
+ ],
  "san_jorge": [
   "visperas",
   "maitines"
@@ -2454,11 +2466,31 @@
   "visperas",
   "maitines"
  ],
+ "san_medardo_gildardo": [
+  "visperas",
+  "maitines"
+ ],
+ "san_pantaleon": [
+  "visperas",
+  "maitines"
+ ],
  "san_pedro_martir": [
   "visperas",
   "maitines"
  ],
  "san_poncio": [
+  "visperas",
+  "maitines"
+ ],
+ "san_santiago": [
+  "visperas",
+  "maitines"
+ ],
+ "san_vedasto_amando": [
+  "visperas",
+  "maitines"
+ ],
+ "san_vicente_sabina_cristeta": [
   "visperas",
   "maitines"
  ]
