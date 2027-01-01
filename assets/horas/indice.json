@@ -2378,6 +2378,16 @@
   "sexta",
   "nona"
  ],
+ "octava_asuncion": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
+ "octava_concepcion": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "octava_esteban": [
   "visperas",
   "maitines"
@@ -2387,7 +2397,17 @@
   "maitines",
   "visperas2"
  ],
+ "octava_lorenzo": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "octava_pedro_pablo": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
+ "octava_visitacion": [
   "visperas",
   "maitines",
   "visperas2"
@@ -2497,6 +2517,11 @@
   "visperas",
   "maitines"
  ],
+ "san_concepcion": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_cosme_damian": [
   "visperas",
   "maitines"
@@ -2526,10 +2551,19 @@
   "visperas",
   "maitines"
  ],
+ "san_fausto": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_felix": [
   "visperas",
   "maitines",
   "visperas2"
+ ],
+ "san_fructuoso": [
+  "visperas",
+  "maitines"
  ],
  "san_genesio": [
   "visperas",
@@ -2590,6 +2624,10 @@
   "maitines",
   "visperas2"
  ],
+ "san_lucas": [
+  "visperas",
+  "maitines"
+ ],
  "san_magdalena": [
   "visperas",
   "maitines"
@@ -2626,6 +2664,11 @@
   "visperas",
   "maitines"
  ],
+ "san_natividad_virgen": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_nazario_celso": [
   "visperas",
   "maitines"
@@ -2659,6 +2702,15 @@
   "visperas",
   "maitines"
  ],
+ "san_servando_german": [
+  "visperas",
+  "maitines"
+ ],
+ "san_simon_judas": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_sperato": [
   "visperas",
   "maitines"
@@ -2670,6 +2722,11 @@
  "san_vicente_sabina_cristeta": [
   "visperas",
   "maitines"
+ ],
+ "san_visitacion": [
+  "visperas",
+  "maitines",
+  "visperas2"
  ],
  "san_vital_agricola": [
   "visperas",
