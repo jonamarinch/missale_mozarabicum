@@ -167,14 +167,24 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'Santos Crisanto, Mauro y Daría, mártires', 'Saints Chrysanthus, Maurus and Daria, martyrs', 'In festo sanctorum Crisanti Mauri et Darie martyrum'),
   (12, 2, 'san_anastasia',
       'Santa Anastasia, virgen', 'Saint Anastasia, virgin', 'In festo sancte Anastasie virginis'),
+  (12, 7, 'octava_andres',
+      'Octava de san Andrés, apóstol', 'Octave of Saint Andrew the apostle', 'In octava sancti Andree apostoli'),
   (12, 8, 'san_concepcion',
       'La Concepción de santa María virgen', 'The Conception of Blessed Mary the Virgin', 'In conceptione beate Marie virginis'),
+  (12, 9, 'san_leocadia',
+      'Santa Leocadia, virgen', 'Saint Leocadia, virgin', 'In festo sancte Leocadie virginis'),
   (12, 11, 'san_damaso',
       'San Dámaso, papa', 'Saint Damasus, pope', 'In festo sancti Damasi'),
+  (12, 12, 'san_eugenia',
+      'Santa Eugenia, virgen, y sus compañeros, mártires', 'Saint Eugenia, virgin, and her companions, martyrs', 'In festo sancte Eugenie virginis et comitum ejus martyrum'),
   (12, 13, 'san_lucia',
       'Santa Lucía, virgen y mártir', 'Saint Lucy, virgin and martyr', 'In festo sancte Lucie virginis et martyris'),
+  (12, 14, 'san_justo_abundio',
+      'San Justo y san Abundio, mártires', 'Saints Justus and Abundius, martyrs', 'In festo sanctorum Justi et Abundi martyrum'),
   (12, 15, 'octava_concepcion',
       'Octava de la Concepción de santa María', 'Octave of the Conception of Blessed Mary', 'In octava conceptionis beate Marie virginis'),
+  (12, 16, 'octava_leocadia',
+      'Octava de santa Leocadia, virgen', 'Octave of Saint Leocadia, virgin', 'In octava sancte Leocadie virginis'),
   (12, 20, 'san_domingo_silos',
       'Santo Domingo, abad', 'Saint Dominic the abbot', 'In festo sancti Dominici abbatis'),
   (12, 22, 'san_isidoro_traslacion',
@@ -183,6 +193,9 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'san_justo_abundio',
+  'san_eugenia',
+  'octava_andres',
   'octava_lorenzo',
   'san_hipolito',
   'octava_pedro_pablo',
@@ -244,3 +257,12 @@ const otroDiaEnElBreviario = <(int, int, String)>[
   (8, 5, 'san_domingo'),
   (10, 24, 'san_frutos'),
 ];
+
+/// Santos de nueve lecciones (los menos solemnes) que pueden coincidir con una fiesta trasladada de un domingo de
+/// Cuaresma, Pascua o Adviento, según el calendario impreso del libro (imágenes 9-20)
+const nueveLecciones = <String>{
+  'san_juliana', 'san_columbano', 'san_agustin_traslacion', 'san_adrian', 'san_donato', 'san_facundo_primitivo',
+  'san_leon_marzo', 'san_pablo_obispo', 'san_marcelo_marzo', 'san_teodosia', 'san_fructuoso_braga', 'san_eleuterio',
+  'san_eufemia_abril', 'san_prudencio', 'san_agustin_conversion', 'san_crispin', 'san_crisogono',
+  'san_crisanto_mauro_daria', 'san_anastasia', 'san_damaso', 'san_eugenia', 'san_justo_abundio', //
+};

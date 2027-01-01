@@ -2378,6 +2378,11 @@
   "sexta",
   "nona"
  ],
+ "octava_andres": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "octava_asuncion": [
   "visperas",
   "maitines",
@@ -2393,6 +2398,11 @@
   "maitines"
  ],
  "octava_juan": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
+ "octava_leocadia": [
   "visperas",
   "maitines",
   "visperas2"
@@ -2488,6 +2498,11 @@
   "visperas",
   "maitines"
  ],
+ "san_andres": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_antonino": [
   "visperas",
   "maitines"
@@ -2567,6 +2582,15 @@
   "visperas",
   "maitines"
  ],
+ "san_eugenia": [
+  "visperas",
+  "maitines"
+ ],
+ "san_eulalia": [
+  "visperas",
+  "maitines",
+  "visperas2"
+ ],
  "san_eutropio": [
   "visperas",
   "maitines"
@@ -2643,9 +2667,18 @@
   "maitines_rufina",
   "visperas2"
  ],
+ "san_justo_abundio": [
+  "visperas",
+  "maitines"
+ ],
  "san_justo_pastor": [
   "visperas",
   "maitines"
+ ],
+ "san_leocadia": [
+  "visperas",
+  "maitines",
+  "visperas2"
  ],
  "san_lorenzo": [
   "visperas",
@@ -2746,6 +2779,10 @@
   "visperas",
   "maitines"
  ],
+ "san_saturnino": [
+  "visperas",
+  "maitines"
+ ],
  "san_servando_german": [
   "visperas",
   "maitines"
@@ -2760,6 +2797,10 @@
   "maitines"
  ],
  "san_todos_santos": [
+  "visperas",
+  "maitines"
+ ],
+ "san_tomas": [
   "visperas",
   "maitines"
  ],

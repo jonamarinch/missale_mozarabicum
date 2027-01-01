@@ -74,6 +74,7 @@ void main() {
     // Santa Lucía, en domingo de Adviento, pasa al lunes
     expect(codigoDelBreviario(DateTime(2026, 12, 13), con), isNot('san_lucia'));
     expect(codigoDelBreviario(DateTime(2026, 12, 14), con), 'san_lucia');
+    expect(codigoDelBreviario(DateTime(2027, 12, 14), con), 'san_justo_abundio');
     expect(colorDelBreviario(DateTime(2026, 12, 14), con), colorMartires);
     expect(codigoDelBreviario(DateTime(2027, 1, 18), con), 'san_prisca');
     expect(codigoDelBreviario(DateTime(2027, 1, 8), con), 'san_cuarenta_martires');

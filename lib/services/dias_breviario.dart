@@ -274,7 +274,7 @@ Map<DateTime, String> _diasDeAdviento(int y) {
 /// misa, la Semana Santa, la de Pascua y el Corpus, y, si van trasladados, ante el santo de ese día
 Map<DateTime, String> _santosDelBreviario(int y, Map<DateTime, String> misas) {
   final bisiesto = DateTime(y, 2, 29).month == 2;
-  final dias = <DateTime, String>{};
+  final dias = <DateTime, String>{}, trasladados = <DateTime, String>{};
   for (final (mes, n, codigo) in [
     for (final (mes, n, codigo, _, _, _) in santosSoloHoras) (mes, n, codigo),
     ...otroDiaEnElBreviario,
@@ -285,6 +285,13 @@ Map<DateTime, String> _santosDelBreviario(int y, Map<DateTime, String> misas) {
     // El domingo de la octava de la Epifanía cede ante el santo del libro
     if (misa != 'nav4_octava' && RegExp('^(adv|nav|cua|pas|pen|dpe_cc)').hasMatch(misa)) continue;
     if (dia != suDia && misa.startsWith('san_')) continue;
+    // «Et si forte sequenti die aliud festum magis solenne evenerit: de eo dicatur» (Regla, imagen 22): el trasladado
+    // cede ante el santo de ese día, salvo que este sea de nueve lecciones y el trasladado no (1/1/2027)
+    final trasladado = trasladados[dia];
+    if (dia == suDia && trasladado != null && nueveLecciones.contains(codigo) && !nueveLecciones.contains(trasladado)) {
+      continue;
+    }
+    if (dia != suDia) trasladados[dia] = codigo;
     dias[dia] = codigo;
   }
   return dias;
