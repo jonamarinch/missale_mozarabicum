@@ -5,7 +5,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv1": [
   "visperas",
@@ -23,7 +24,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv1_vie": [
   "maitines",
@@ -31,7 +33,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv2_lun": [
   "maitines",
@@ -39,7 +42,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv2": [
   "visperas",
@@ -57,7 +61,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv2_vie": [
   "maitines",
@@ -65,7 +70,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv3_lun": [
   "maitines",
@@ -73,7 +79,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv3": [
   "visperas",
@@ -91,7 +98,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv3_vie": [
   "maitines",
@@ -99,7 +107,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv4_jue": [
   "maitines",
@@ -107,7 +116,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv4_lun": [
   "maitines",
@@ -115,7 +125,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv4": [
   "visperas",
@@ -133,7 +144,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv4_mie": [
   "maitines",
@@ -141,7 +153,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv4_vie": [
   "maitines",
@@ -149,7 +162,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv5_jue": [
   "maitines",
@@ -157,7 +171,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv5_lun": [
   "maitines",
@@ -165,7 +180,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv5": [
   "visperas",
@@ -183,7 +199,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv5_mie": [
   "maitines",
@@ -191,7 +208,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv5_sab": [
   "maitines",
@@ -206,7 +224,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv6_lun": [
   "maitines",
@@ -214,7 +233,8 @@
   "tercia",
   "sexta",
   "nona",
-  "visperas2"
+  "visperas2",
+  "completas2"
  ],
  "adv6": [
   "visperas",
@@ -255,6 +275,7 @@
  ],
  "ayuno_cip1": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona",
@@ -262,6 +283,7 @@
  ],
  "ayuno_cip2": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona",
@@ -269,6 +291,7 @@
  ],
  "ayuno_cip3": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona"
@@ -290,6 +313,7 @@
  ],
  "ayuno_nov1": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona",
@@ -297,6 +321,7 @@
  ],
  "ayuno_nov2": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona",
@@ -304,6 +329,7 @@
  ],
  "ayuno_nov3": [
   "maitines",
+  "prima",
   "tercia",
   "sexta",
   "nona"
@@ -776,6 +802,124 @@
   "sexta",
   "nona"
  ],
+ "san_agustin": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_benito_traslacion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_crispin": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_german_remigio_vedasto": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_geroncio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_jeronimo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_julian_marzo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_martin": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_medardo_gildardo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_millan": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_nicolas": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_odon": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_vedasto_amando": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "cua1_jue": [
   "maitines",
   "prima",
@@ -859,6 +1003,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "cua2_mar": [
@@ -916,6 +1063,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "cua3_mar": [
@@ -973,6 +1123,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "cua4_mar": [
@@ -1030,6 +1183,9 @@
   "completas",
   "maitines",
   "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "cua5_mar": [
@@ -1087,19 +1243,18 @@
   "prima",
   "tercia",
   "sexta",
-  "nona"
+  "nona",
+  "completas2"
  ],
  "cua_ramos": [
   "visperas",
   "completas",
   "maitines",
   "prima",
-  "visperas2"
- ],
- "cua_domingo": [
   "tercia",
   "sexta",
-  "nona"
+  "nona",
+  "visperas2"
  ],
  "cua_mie_santo": [
   "maitines",
@@ -1210,6 +1365,77 @@
   "sexta",
   "nona",
   "visperas2"
+ ],
+ "feria5": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pen_ay_jue": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "feria2": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "feria3": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "feria4": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "pen_ay_mie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
+ ],
+ "feria6": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "completas2"
+ ],
+ "pen_ay_vie": [
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2",
+  "completas2"
  ],
  "difuntos": [
   "visperas",
@@ -1356,7 +1582,12 @@
  ],
  "dpe_adviento_juan": [
   "visperas",
-  "maitines"
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
  ],
  "dpe_cc": [
   "visperas",
@@ -1375,69 +1606,6 @@
   "tercia",
   "sexta",
   "nona"
- ],
- "feria2": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "feria3": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "feria4": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "feria5": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "feria6": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona"
- ],
- "pen_ay_mie": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "pen_ay_jue": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
- ],
- "pen_ay_vie": [
-  "maitines",
-  "prima",
-  "tercia",
-  "sexta",
-  "nona",
-  "visperas2"
  ],
  "pen_vigilia": [
   "maitines",
@@ -2023,6 +2191,361 @@
   "nona",
   "visperas2"
  ],
+ "san_acisclo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_adrian_natalia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_ana": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_barbara": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_catalina": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_cecilia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_cosme_damian": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_crisanto_mauro_daria": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_cristina": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_cristobal": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_emeterio_celedonio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_eufemia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_eugenia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_eulalia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_fausto": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_felipe_santiago": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_fructuoso": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_gervasio_protasio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_isabel_hungria": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_justa_rufina": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas_rufina",
+  "maitines_rufina",
+  "visperas2"
+ ],
+ "san_justo_abundio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_justo_pastor": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_leocadia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_magdalena": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_marciana": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_nazario_celso": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_pantaleon": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_pedro_pablo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_servando_german": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_simon_judas": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_sperato": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_todos_santos": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_torcuato": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_vicente_sabina_cristeta": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_vital_agricola": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_zoilo_felix": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "octava_leocadia": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "octava_pedro_pablo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
  "nav1": [
   "visperas",
   "completas",
@@ -2078,6 +2601,7 @@
  ],
  "sabado_santa_maria": [
   "visperas",
+  "completas",
   "maitines",
   "prima",
   "tercia",
@@ -2094,6 +2618,160 @@
   "nona"
  ],
  "pen1": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_anunciacion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_anunciacion_marzo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_asuncion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_concepcion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_natividad_virgen": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_visitacion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_cruz_mayo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_exaltacion_cruz": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_triunfo_cruz": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_dedicacion_toledo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_gabriel": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_miguel": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_miguel_mayo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "octava_asuncion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "octava_concepcion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "octava_visitacion": [
   "visperas",
   "completas",
   "maitines",
@@ -2463,48 +3141,328 @@
   "sexta",
   "nona"
  ],
+ "san_andres": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_antonino": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_bartolome": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_bernabe": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_catedra_pedro": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_cipriano": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_clemente": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_degollacion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_eutropio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_felix": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_genesio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_hipolito": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_invencion_esteban": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_jorge": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_jorge_martir": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_juan_bautista": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_juan_latina": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_lorenzo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
+  "visperas2"
+ ],
+ "san_lucas": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_marcelo_octubre": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_marcos": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_mateo": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_matias": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_pablo_conmemoracion": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_pedro_martir": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_poncio": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_roman": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_santiago": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_saturnino": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_tomas": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
+ "san_vital_abril": [
+  "visperas",
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
+ ],
  "octava_andres": [
   "visperas",
+  "completas",
   "maitines",
-  "visperas2"
- ],
- "octava_asuncion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "octava_concepcion": [
-  "visperas",
-  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "octava_esteban": [
   "visperas",
-  "maitines"
+  "completas",
+  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona"
  ],
  "octava_juan": [
   "visperas",
+  "completas",
   "maitines",
-  "visperas2"
- ],
- "octava_leocadia": [
-  "visperas",
-  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "octava_lorenzo": [
   "visperas",
+  "completas",
   "maitines",
-  "visperas2"
- ],
- "octava_pedro_pablo": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "octava_visitacion": [
-  "visperas",
-  "maitines",
+  "prima",
+  "tercia",
+  "sexta",
+  "nona",
   "visperas2"
  ],
  "pas1_jue": [
@@ -2570,405 +3528,5 @@
  ],
  "pas_vigilia": [
   "visperas2"
- ],
- "san_acisclo": [
-  "visperas",
-  "maitines"
- ],
- "san_adrian_natalia": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_agustin": [
-  "visperas",
-  "maitines"
- ],
- "san_ana": [
-  "visperas",
-  "maitines"
- ],
- "san_andres": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_antonino": [
-  "visperas",
-  "maitines"
- ],
- "san_anunciacion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_anunciacion_marzo": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_asuncion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_barbara": [
-  "visperas",
-  "maitines"
- ],
- "san_bartolome": [
-  "visperas",
-  "maitines"
- ],
- "san_benito_traslacion": [
-  "visperas",
-  "maitines"
- ],
- "san_bernabe": [
-  "visperas",
-  "maitines"
- ],
- "san_catalina": [
-  "visperas",
-  "maitines"
- ],
- "san_catedra_pedro": [
-  "visperas",
-  "maitines"
- ],
- "san_cecilia": [
-  "visperas",
-  "maitines"
- ],
- "san_cipriano": [
-  "visperas",
-  "maitines"
- ],
- "san_clemente": [
-  "visperas",
-  "maitines"
- ],
- "san_concepcion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_cosme_damian": [
-  "visperas",
-  "maitines"
- ],
- "san_crisanto_mauro_daria": [
-  "visperas",
-  "maitines"
- ],
- "san_crispin": [
-  "visperas",
-  "maitines"
- ],
- "san_cristina": [
-  "visperas",
-  "maitines"
- ],
- "san_cristobal": [
-  "visperas",
-  "maitines"
- ],
- "san_cruz_mayo": [
-  "visperas",
-  "maitines"
- ],
- "san_dedicacion_toledo": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_degollacion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_emeterio_celedonio": [
-  "visperas",
-  "maitines"
- ],
- "san_eufemia": [
-  "visperas",
-  "maitines"
- ],
- "san_eugenia": [
-  "visperas",
-  "maitines"
- ],
- "san_eulalia": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_eutropio": [
-  "visperas",
-  "maitines"
- ],
- "san_exaltacion_cruz": [
-  "visperas",
-  "maitines"
- ],
- "san_fausto": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_felipe_santiago": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_felix": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_fructuoso": [
-  "visperas",
-  "maitines"
- ],
- "san_gabriel": [
-  "visperas",
-  "maitines"
- ],
- "san_genesio": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_german_remigio_vedasto": [
-  "visperas",
-  "maitines"
- ],
- "san_geroncio": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_gervasio_protasio": [
-  "visperas",
-  "maitines"
- ],
- "san_hipolito": [
-  "visperas",
-  "maitines"
- ],
- "san_invencion_esteban": [
-  "visperas",
-  "maitines"
- ],
- "san_isabel_hungria": [
-  "visperas",
-  "maitines"
- ],
- "san_jeronimo": [
-  "visperas",
-  "maitines"
- ],
- "san_jorge": [
-  "visperas",
-  "maitines"
- ],
- "san_jorge_martir": [
-  "visperas",
-  "maitines"
- ],
- "san_juan_bautista": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_juan_latina": [
-  "visperas",
-  "maitines"
- ],
- "san_julian_marzo": [
-  "visperas",
-  "maitines"
- ],
- "san_justa_rufina": [
-  "visperas",
-  "maitines",
-  "visperas_rufina",
-  "maitines_rufina",
-  "visperas2"
- ],
- "san_justo_abundio": [
-  "visperas",
-  "maitines"
- ],
- "san_justo_pastor": [
-  "visperas",
-  "maitines"
- ],
- "san_leocadia": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_lorenzo": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_lucas": [
-  "visperas",
-  "maitines"
- ],
- "san_magdalena": [
-  "visperas",
-  "maitines"
- ],
- "san_marcelo": [
-  "maitines"
- ],
- "san_marcelo_octubre": [
-  "visperas",
-  "maitines"
- ],
- "san_marciana": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_marcos": [
-  "visperas",
-  "maitines"
- ],
- "san_martin": [
-  "visperas",
-  "maitines"
- ],
- "san_mateo": [
-  "visperas",
-  "maitines"
- ],
- "san_matias": [
-  "visperas",
-  "maitines"
- ],
- "san_medardo_gildardo": [
-  "visperas",
-  "maitines"
- ],
- "san_miguel": [
-  "visperas",
-  "maitines"
- ],
- "san_miguel_mayo": [
-  "visperas",
-  "maitines"
- ],
- "san_millan": [
-  "visperas",
-  "maitines"
- ],
- "san_natividad_virgen": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_nazario_celso": [
-  "visperas",
-  "maitines"
- ],
- "san_nicolas": [
-  "visperas",
-  "maitines"
- ],
- "san_odon": [
-  "visperas",
-  "maitines"
- ],
- "san_pablo_conmemoracion": [
-  "visperas",
-  "maitines"
- ],
- "san_pantaleon": [
-  "visperas",
-  "maitines"
- ],
- "san_pedro_martir": [
-  "visperas",
-  "maitines"
- ],
- "san_pedro_pablo": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_poncio": [
-  "visperas",
-  "maitines"
- ],
- "san_roman": [
-  "visperas",
-  "maitines"
- ],
- "san_santiago": [
-  "visperas",
-  "maitines"
- ],
- "san_saturnino": [
-  "visperas",
-  "maitines"
- ],
- "san_servando_german": [
-  "visperas",
-  "maitines"
- ],
- "san_simon_judas": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_sperato": [
-  "visperas",
-  "maitines"
- ],
- "san_todos_santos": [
-  "visperas",
-  "maitines"
- ],
- "san_tomas": [
-  "visperas",
-  "maitines"
- ],
- "san_torcuato": [
-  "visperas",
-  "maitines"
- ],
- "san_triunfo_cruz": [
-  "visperas",
-  "maitines"
- ],
- "san_vedasto_amando": [
-  "visperas",
-  "maitines"
- ],
- "san_vicente_sabina_cristeta": [
-  "visperas",
-  "maitines"
- ],
- "san_visitacion": [
-  "visperas",
-  "maitines",
-  "visperas2"
- ],
- "san_vital_abril": [
-  "visperas",
-  "maitines"
- ],
- "san_vital_agricola": [
-  "visperas",
-  "maitines"
- ],
- "san_zoilo_felix": [
-  "visperas",
-  "maitines"
  ]
 }

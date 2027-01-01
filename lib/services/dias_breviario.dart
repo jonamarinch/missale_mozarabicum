@@ -423,6 +423,10 @@ Map<DateTime, String> diasDelBreviario(int year, Set<String> conHoras) {
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _diasDeDiario(y).entries)
         if (conHoras.contains(e.value) && (!misas.containsKey(e.key) || _sinOficio.contains(misas[e.key]) || cambiados.contains(misas[e.key]))) e.key: e.value,
+    // Un domingo cuyo santo no está en el breviario: el oficio del domingo (1/1/2027)
+    for (var y = year - 1; y <= year + 1; y++)
+      for (final e in domingosRepetidos(y).entries)
+        if (conHoras.contains(e.value) && _sinOficio.contains(misas[e.key])) e.key: e.value,
     for (var y = year - 1; y <= year + 1; y++)
       for (final e in _feriasDeCuaresma(y).entries)
         if (conHoras.contains(e.value)) e.key: e.value,

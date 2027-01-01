@@ -158,6 +158,19 @@ void main() {
     expect(nombreHora('visperas2', 'es', codigo: 'ayuno_cip1'), 'Vísperas');
   });
 
+  // Toda fiesta tiene sus horas, menos las que el libro no trae (1/1/2027)
+  test('no falta ninguna hora de las que da el libro', () async {
+    final indice = jsonDecode(File('assets/horas/indice.json').readAsStringSync()) as Map<String, dynamic>;
+    for (final e in indice.entries) {
+      if (const {'difuntos', 'pas_vigilia', 'cua_jueves_santo', 'cua_viernes_santo'}.contains(e.key)) continue;
+      final horas = List<String>.from(e.value as List);
+      // El libro no trae nona los viernes y los sábados de Cuaresma
+      final sinNona = RegExp(r'^cua\d_(vie|sab)$').hasMatch(e.key);
+      for (final h in ['maitines', 'prima', 'tercia', 'sexta', if (!sinNona) 'nona']) {
+        expect(horas, contains(h), reason: e.key);
+      }
+    }
+  });
   test('ningún día se queda sin oficio', () async {
     final con = indice.keys.toSet();
     for (var y = 2027; y <= 2060; y++) {

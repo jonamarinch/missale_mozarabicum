@@ -87,7 +87,7 @@ Map<DateTime, String> _despuesDePentecostes(int y) => {
 /// officium dominicale: dicant de dominicis preteritis, scilicet post sanctum Pentecosten» (Breviario de 1502, fol.
 /// 256r; Lesley lo recuerda en la nota a la pág. 263). Se repiten del segundo al séptimo, por su orden. Lo que el libro dice
 /// del oficio se aplica también a la misa. `dpe3_rep` es `dpe3` con otro nombre (`getFiesta`). Ceden ante los santos.
-Map<DateTime, String> _domingosRepetidos(int y) {
+Map<DateTime, String> domingosRepetidos(int y) {
   final adviento = LiturgicalCalendar.domingosAdviento(y).keys.reduce((a, b) => a.isBefore(b) ? a : b);
   final dias = <DateTime, String>{};
   var d = masDias(pascuaDe(y), 49 + 7 * 8);
@@ -187,7 +187,7 @@ Map<DateTime, String> celebracionesCercaDe(int year) => {
         ..._cuaresma(y),
         ..._pascua(y),
         ..._despuesDePentecostes(y),
-        ..._domingosRepetidos(y),
+        ...domingosRepetidos(y),
         ..._principioDeEnero(y),
         // Santos del verano y el otoño: van detrás de los domingos después de Pentecostés porque, si caen en
         // domingo corriente, se celebra el santo (decisión del usuario, 12/12/2026)
