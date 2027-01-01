@@ -81,6 +81,8 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'San Quirico, mártir', 'Saint Quiricus, martyr', 'In festo sancti Quirici martyris'),
   (7, 25, 'san_santiago',
       'Santiago, apóstol', 'Saint James, apostle', 'In festo sancti Jacobi apostoli'),
+  (7, 26, 'san_ana',
+      'Santa Ana, madre de la Virgen María', 'Saint Anne, mother of the Virgin Mary', 'In festo sancte Anne matris Virginis Marie'),
   (8, 2, 'san_esteban_papa',
       'San Esteban, papa y mártir', 'Saint Stephen, pope and martyr', 'In festo sancti Stephani pape et martyris'),
   (8, 3, 'san_invencion_esteban',
@@ -89,10 +91,14 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
       'San Donato, obispo y mártir', 'Saint Donatus, bishop and martyr', 'In festo sancti Donati episcopi et martyris'),
   (8, 11, 'san_tiburcio',
       'San Tiburcio, mártir', 'Saint Tiburtius, martyr', 'In festo sancti Tiburtii martyris'),
+  (8, 13, 'san_hipolito',
+      'San Hipólito, mártir', 'Saint Hippolytus, martyr', 'In festo sancti Hippolyti martyris'),
   (8, 19, 'san_luis_obispo',
       'San Luis, obispo y confesor', 'Saint Louis, bishop and confessor', 'In festo sancti Ludovici'),
   (8, 23, 'san_timoteo_sinforiano',
       'San Timoteo y san Sinforiano, mártires', 'Saint Timothy and Saint Symphorian, martyrs', 'In festo sanctorum Timothei et Symphoriani martyrum'),
+  (8, 26, 'san_geroncio',
+      'San Geroncio, obispo y confesor', 'Saint Gerontius, bishop and confessor', 'In festo sancti Gerontii episcopi et confessoris'),
   (9, 9, 'san_gorgonio_doroteo',
       'San Gorgonio y san Doroteo, mártires', 'Saint Gorgonius and Saint Dorotheus, martyrs', 'In festo sanctorum Gorgonii et Dorothei martyrum'),
   (9, 11, 'san_proto_jacinto',
@@ -157,6 +163,7 @@ const santosSoloHoras = <(int, int, String, String, String, String)>[
 
 /// De ellos, los mártires: en rojo
 const martiresSoloHoras = <String>{
+  'san_hipolito',
   'octava_pedro_pablo',
   'san_marcelo_octubre',
   'san_invencion_esteban',
