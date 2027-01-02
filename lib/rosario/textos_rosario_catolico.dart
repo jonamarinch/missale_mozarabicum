@@ -43,9 +43,12 @@ const aveMaria = <Linea>[
   ),
 ];
 
+/// Con la oración de Fátima detrás (petición del usuario, 2/1/2027), como la da el santuario (fatima.pt)
 const gloriaCatolico = <Linea>[
   (voz: Voz.c, texto: 'Gloria al Padre, y al Hijo, y al Espíritu Santo.'),
   (voz: Voz.p, texto: 'Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.'),
+  (voz: Voz.c, texto: 'Oh Jesús mío, perdónanos, líbranos del fuego del infierno;'),
+  (voz: Voz.p, texto: 'lleva al cielo a todas las almas, especialmente a las más necesitadas.'),
 ];
 
 const salve = <Linea>[

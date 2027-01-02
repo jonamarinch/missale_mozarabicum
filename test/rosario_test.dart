@@ -68,10 +68,12 @@ void main() {
     for (final s in series) {
       expect(todo(s), contains('Señor Jesucristo, Hijo de Dios,'));
       expect(todo(s), isNot(contains('Dios te salve')));
+      expect(todo(s), isNot(contains('Oh Jesús mío')));
     }
     for (final s in seriesCatolico) {
       expect(s.misterios.length, 5);
       expect(todo(s), contains('Dios te salve, María'));
+      expect('Oh Jesús mío'.allMatches(todo(s)).length, 6);
       expect(todo(s), contains('Salve'));
       expect(todo(s), isNot(contains('Ten piedad de mí')));
       expect(todo(s), isNot(contains('Oración de Jesús')));
