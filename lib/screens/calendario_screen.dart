@@ -86,7 +86,7 @@ class CalendarioScreen extends ConsumerWidget {
                       child: Row(
                         children: [
                           Expanded(child: Divider(thickness: 2, color: Color(0xFFc00000), endIndent: 8)),
-                          Text('✠', style: TextStyle(fontFamily: fuenteCruz, fontSize: 32, color: Color(0xFFc00000))),
+                          CruzMozarabe(),
                           Expanded(child: Divider(thickness: 2, color: Color(0xFFc00000), indent: 8)),
                         ],
                       ),

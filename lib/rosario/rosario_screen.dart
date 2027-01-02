@@ -117,8 +117,7 @@ class _CruzCentro extends StatelessWidget {
   const _CruzCentro();
 
   @override
-  Widget build(BuildContext context) => const FittedBox(
-      child: Text('✠', style: TextStyle(fontFamily: fuenteCruz, fontSize: 46, color: Color(0xFFC0392B))));
+  Widget build(BuildContext context) => const FittedBox(child: CruzMozarabe(alto: 64));
 }
 
 /// Fondo de cada serie: el color de lo que se contempla

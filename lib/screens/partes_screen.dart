@@ -42,9 +42,7 @@ class PartesScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('✠',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontFamily: fuenteCruz, fontSize: 32, color: Color(0xFFC00000))),
+                    const Center(child: CruzMozarabe()),
                     const SizedBox(height: 8),
                     Text(
                       fiesta.getNombreForLanguage(idioma),

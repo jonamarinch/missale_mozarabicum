@@ -8,13 +8,14 @@ import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 
 class ColoresRosario {
   final Color pequena, grande, rezada, hilo, halo;
-  const ColoresRosario._(this.pequena, this.grande, this.rezada, this.hilo, this.halo);
+  final ColoresMozarabes cruz;
+  const ColoresRosario._(this.pequena, this.grande, this.rezada, this.hilo, this.halo, this.cruz);
 
   factory ColoresRosario.de(BuildContext context) => Theme.of(context).brightness == Brightness.dark
-      ? const ColoresRosario._(
-          Color(0xFFD9755A), Color(0xFF7F9FD6), Color(0xFFFFF0CC), Color(0xFF7A675C), Color(0xFFFFD98A))
-      : const ColoresRosario._(
-          Color(0xFFE97F62), Color(0xFF7C9BD2), Color(0xFFFFF0CC), Color(0xFFD9A48F), Color(0xFFF2B84B));
+      ? ColoresRosario._(const Color(0xFFD9755A), const Color(0xFF7F9FD6), const Color(0xFFFFF0CC),
+          const Color(0xFF7A675C), const Color(0xFFFFD98A), ColoresMozarabes.de(context))
+      : ColoresRosario._(const Color(0xFFE97F62), const Color(0xFF7C9BD2), const Color(0xFFFFF0CC),
+          const Color(0xFFD9A48F), const Color(0xFFF2B84B), ColoresMozarabes.de(context));
 
   Color de(int cuenta) => esCuentaGrande(cuenta) ? grande : pequena;
 }
@@ -65,11 +66,12 @@ void _medalla(Canvas canvas, Offset c, double r, ColoresRosario colores, {bool a
 }
 
 /// La cruz del rosario, con la forma de las hispanas; los brazos quedan al 34 % del alto, donde sale la cuerda
-void _cruz(Canvas canvas, Offset arriba, double alto, Color color, {bool actual = false, required Color halo}) {
+void _cruz(Canvas canvas, Offset arriba, double alto, ColoresMozarabes colores,
+    {bool actual = false, required Color halo}) {
   if (actual) {
     canvas.drawCircle(arriba + Offset(0, alto / 2), alto * 0.62, Paint()..color = halo.withValues(alpha: 0.30));
   }
-  pintarCruzMozarabe(canvas, arriba + Offset(0, alto * 0.34), alto * 0.34, color, gema: Colors.white);
+  pintarCruzMozarabe(canvas, arriba + Offset(0, alto * 0.34), alto * 0.34, colores);
 }
 
 /// El rosario entero: se ve de un vistazo lo rezado, lo que falta y por dónde se va
@@ -155,7 +157,7 @@ class _PintorRosario extends CustomPainter {
     canvas.drawLine(medalla, Offset(medalla.dx, arribaCruz), hilo);
     final rColgante = math.min(r, paso * 0.5);
 
-    _cruz(canvas, Offset(medalla.dx, arribaCruz), altoCruz, colores.pequena, actual: actual == 0, halo: colores.halo);
+    _cruz(canvas, Offset(medalla.dx, arribaCruz), altoCruz, colores.cruz, actual: actual == 0, halo: colores.halo);
     _medalla(canvas, medalla, r * 1.15, colores, actual: actual == numeroDeCuentas);
 
     for (final MapEntry(key: i, value: p) in puntos.entries) {
@@ -243,7 +245,7 @@ class _PintorTira extends CustomPainter {
     for (final (i, pos) in sitios) {
       final c = Offset(x0 + unidad * pos, y);
       if (i == 0) {
-        _cruz(canvas, c - Offset(0, altoCruz * 0.34), altoCruz, colores.pequena,
+        _cruz(canvas, c - Offset(0, altoCruz * 0.34), altoCruz, colores.cruz,
             actual: paso.cuenta == 0, halo: colores.halo);
         continue;
       }

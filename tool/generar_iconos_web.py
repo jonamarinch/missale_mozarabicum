@@ -1,4 +1,4 @@
-"""Genera los iconos de la versión web (PWA): la cruz hispana, roja sobre fondo crema, como en la portada.
+"""Genera los iconos de la versión web (PWA): la cruz gemada sobre fondo crema, como en la portada.
 
 Uso: py tool/generar_iconos_web.py   (necesita PyMuPDF: pip install pymupdf)
 """
@@ -6,12 +6,14 @@ from pathlib import Path
 
 import fitz
 
-from cruz_mozarabe import BRAZO_INFERIOR, GEMA, PUNTO, circulo, piezas
+from cruz_mozarabe import BRAZO_INFERIOR, brazos, circulo, piezas
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 CREMA = (0xFD / 255, 0xFB / 255, 0xF7 / 255)
-ROJO = (0xA5 / 255, 0x35 / 255, 0x2F / 255)
-ORO = (0xE8 / 255, 0xC0 / 255, 0x6A / 255)
+ROJO = (0xB2 / 255, 0x41 / 255, 0x2F / 255)
+ORO = (0xD6 / 255, 0xA1 / 255, 0x3C / 255)
+AZUL = (0x27 / 255, 0x46 / 255, 0x6F / 255)
+TINTA = (0x2E / 255, 0x20 / 255, 0x19 / 255)
 
 
 def icono(lado, escala):
@@ -21,8 +23,14 @@ def icono(lado, escala):
     pagina.draw_rect(pagina.rect, color=None, fill=CREMA)
     brazo = lado * escala / (1 + BRAZO_INFERIOR)
     cx, cy = lado / 2, lado * (1 - escala) / 2 + brazo
-    for puntos, color in [(p, ROJO) for p in piezas(1.12)] + [(circulo(0, 0, GEMA), ORO), (circulo(0, 0, PUNTO), ROJO)]:
-        pagina.draw_polyline([(cx + x * brazo, cy + y * brazo) for x, y in puntos], color=None, fill=color, closePath=True)
+    formas = [(p, TINTA, 0.05) for p in piezas()] + [(p, ORO, 0) for p in piezas()]
+    formas += [(p, AZUL, 0) for _, _, p in brazos(0.06)]
+    gemas = [(0, 0, 0.11)] + [(*punto(largo - 0.22, 0), 0.08) for largo, punto, _ in brazos()]
+    for x, y, r in gemas:
+        formas += [(circulo(x, y, r), ORO, 0), (circulo(x, y, r * 0.64), ROJO, 0)]
+    for puntos, color, borde in formas:
+        pagina.draw_polyline([(cx + x * brazo, cy + y * brazo) for x, y in puntos], color=color if borde else None,
+                             width=borde * brazo, lineJoin=1, fill=color, closePath=True)
     return pagina.get_pixmap(alpha=False)
 
 

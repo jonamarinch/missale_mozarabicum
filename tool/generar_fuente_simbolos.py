@@ -1,7 +1,7 @@
 """Genera assets/fonts/SimbolosMisal.ttf: los símbolos que la fuente Cardo no tiene y que los PDF necesitan
 (en pantalla los pone el navegador, pero un PDF solo puede usar las fuentes que lleva dentro).
 
-Dibujos propios: ✠ con la cruz hispana de la app (tool/cruz_mozarabe.py), ♦ y ■.
+Dibujos propios: ✠ con la cruz gemada de la app (tool/cruz_mozarabe.py), ♦ y ■.
 Uso: py tool/generar_fuente_simbolos.py   (necesita: pip install fonttools shapely)
 """
 from pathlib import Path
@@ -30,13 +30,13 @@ def poligono(*contornos):
     return pluma.glyph()
 
 
-def cruz(cx=400, arriba=745, brazo=335):
-    """La cruz hispana, algo más gruesa, para que se vea bien en letra pequeña"""
+def cruz(cx=400, arriba=745, brazo=305):
+    """La silueta de la cruz, con el hueco de la gema y los botones mayores, para que se vea bien en letra pequeña"""
     cy = arriba - brazo
     a_fuente = lambda ps: [(round(cx + x * brazo), round(cy - y * brazo)) for x, y in ps]
     pluma = TTGlyphPen(None)
-    formas = [Polygon(a_fuente(p)) for p in piezas(1.18)]
-    entera = unary_union(formas).difference(Polygon(a_fuente(circulo(0, 0, 0.11)))).simplify(1)
+    formas = [Polygon(a_fuente(p)) for p in piezas(1.25)]
+    entera = unary_union(formas).difference(Polygon(a_fuente(circulo(0, 0, 0.085)))).simplify(1)
     for anillo, exterior in [(entera.exterior, True)] + [(h, False) for h in entera.interiors]:
         puntos = list(anillo.coords)[:-1]
         # Exterior, en el sentido de las agujas del reloj; el hueco, al contrario
