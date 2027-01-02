@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:missale_mozarabicum/config/textos_portada.dart';
+import 'package:missale_mozarabicum/models/app_settings.dart';
 import 'package:missale_mozarabicum/models/fiesta.dart';
 import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/rosario/rosario_screen.dart';
@@ -34,6 +35,7 @@ class PortadaScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final idioma = ref.watch(localeProvider).languageCode;
     final t = textosPortada(idioma);
+    final original = ref.watch(edicionProvider) == edicionOriginal;
     final tinta = Theme.of(context).colorScheme.onSurface;
 
     void abrir(Widget pantalla) => Navigator.push(context, MaterialPageRoute(builder: (_) => pantalla));
@@ -79,8 +81,8 @@ class PortadaScreen extends ConsumerWidget {
         _Tarjeta(icono: p.icono, titulo: p.titulo, detalle: p.detalle, onTap: () => abrir(p.pantalla)),
       _Tarjeta(
         icono: Icons.blur_circular,
-        titulo: t.rosario,
-        detalle: t.rosarioDetalle,
+        titulo: original ? t.rosarioOriginal : t.rosario,
+        detalle: original ? t.rosarioOriginalDetalle : t.rosarioDetalle,
         onTap: () => abrir(const RosarioScreen()),
       ),
       _Tarjeta(

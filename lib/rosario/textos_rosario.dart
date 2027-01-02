@@ -16,7 +16,11 @@ class Misterio {
 class SerieMisterios {
   final String codigo, nombre;
   final List<Misterio> misterios;
-  const SerieMisterios(this.codigo, this.nombre, this.misterios);
+
+  /// Los del rosario católico común (edición original); si no, los del Rosario de Jesús (ICAE)
+  final bool catolico;
+
+  const SerieMisterios(this.codigo, this.nombre, this.misterios, {this.catolico = false});
 }
 
 const ordinales = ['Primer', 'Segundo', 'Tercer', 'Cuarto', 'Quinto'];

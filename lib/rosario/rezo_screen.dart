@@ -47,7 +47,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
   void _ir(int i) {
     if (i < 0 || i >= _pasos.length || i == _i) return;
     // Un toque leve en cada cuenta y más fuerte al cambiar de oración
-    _pasos[i].clase == ClasePaso.jesus && _paso.clase == ClasePaso.jesus
+    _pasos[i].clase == ClasePaso.repetida && _paso.clase == ClasePaso.repetida
         ? HapticFeedback.selectionClick()
         : HapticFeedback.mediumImpact();
     setState(() => _i = i);
@@ -56,7 +56,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
 
   void _siguiente() {
     if (!_ultimo) return _ir(_i + 1);
-    unawaited(RosarioGuardado.borrar());
+    unawaited(RosarioGuardado.borrar(widget.serie));
     Navigator.pop(context);
   }
 
@@ -108,7 +108,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     final color = Color.lerp(colorDeSerie(widget.serie), Colors.black, 0.08)!;
     // Las cuentas se ven al rezarlas; en las lecturas y las oraciones largas se deja sitio al texto
     final conCuentas =
-        const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.jesus, ClasePaso.gloria}.contains(paso.clase);
+        const {ClasePaso.cruz, ClasePaso.padreNuestro, ClasePaso.repetida, ClasePaso.gloria}.contains(paso.clase);
     // En el Credo, que es largo, solo la cruz con las cuentas de entrada, como en las presentaciones
     final conTira = conCuentas || paso.clase == ClasePaso.credo;
 
@@ -154,8 +154,9 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
               builder: (context, c) {
                 final ancha = c.maxWidth > 820 && c.maxWidth > c.maxHeight;
                 final texto = _Texto(
-                  key: ValueKey(paso.clase == ClasePaso.jesus ? 'jesus ${paso.misterio}' : _i),
+                  key: ValueKey(paso.clase == ClasePaso.repetida ? 'repetida ${paso.misterio}' : _i),
                   paso: paso,
+                  catolico: widget.serie.catolico,
                   grande: ancha ? (c.maxHeight / 430).clamp(1.0, 1.9) : 1,
                 );
                 final animado = AnimatedSwitcher(duration: const Duration(milliseconds: 220), child: texto);
@@ -236,7 +237,7 @@ class _RezoScreenState extends ConsumerState<RezoScreen> {
     if (_ultimo) return 'Terminar';
     final sig = _pasos[_i + 1];
     return switch (sig.clase) {
-      ClasePaso.jesus when sig.numero! > 1 => 'Siguiente cuenta',
+      ClasePaso.repetida when sig.numero! > 1 => 'Siguiente cuenta',
       ClasePaso.lectura => '${sig.parte}: ${sig.titulo}',
       ClasePaso.letania => '${sig.titulo} (${sig.numero} de ${sig.de})',
       _ => sig.titulo,
@@ -265,7 +266,7 @@ class _Rosario extends StatelessWidget {
               if (paso.parte != paso.titulo)
                 Text(paso.parte,
                     style: TextStyle(fontFamily: 'Cardo', fontSize: 16, color: tinta.withValues(alpha: 0.75))),
-              if (paso.clase == ClasePaso.jesus)
+              if (paso.clase == ClasePaso.repetida)
                 Text.rich(
                   TextSpan(children: [
                     TextSpan(
@@ -342,9 +343,10 @@ class _Botones extends StatelessWidget {
 /// Lo que se reza en este paso
 class _Texto extends ConsumerWidget {
   final Paso paso;
+  final bool catolico;
   final double grande;
 
-  const _Texto({super.key, required this.paso, required this.grande});
+  const _Texto({super.key, required this.paso, required this.catolico, required this.grande});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -427,21 +429,21 @@ class _Texto extends ConsumerWidget {
             ),
           ),
       ] else ...[
-        if (paso.clase == ClasePaso.cruz) rubrica('Agarrando el Crucifijo se besa'),
-        if (paso.clase == ClasePaso.credo) titulo('Credo Apostólico'),
+        if (paso.clase == ClasePaso.cruz && !catolico) rubrica('Agarrando el Crucifijo se besa'),
+        if (const {ClasePaso.credo, ClasePaso.salve, ClasePaso.oracion, ClasePaso.bendicion}.contains(paso.clase))
+          titulo(paso.titulo),
         if (paso.clase == ClasePaso.magnificat) ...[
           titulo('Magníficat'),
           Text('Lucas 1:46-55',
               textAlign: TextAlign.center, style: base.copyWith(fontWeight: FontWeight.w700, color: rojo)),
           SizedBox(height: 10 * escala),
         ],
-        if (paso.clase == ClasePaso.bendicion) titulo('Bendición'),
         for (final (k, l) in parrafosDe(paso).indexed)
           linea(
             l.voz,
             l.texto,
             // La oración que se repite, más grande
-            aumento: paso.clase == ClasePaso.jesus ? 1.28 : 1,
+            aumento: paso.clase == ClasePaso.repetida ? (catolico ? 1.1 : 1.28) : 1,
             // El Credo tiene varios párrafos de la misma voz: solo el primero lleva «C:»
             primera: paso.clase != ClasePaso.credo || k == 0 || l.voz == Voz.p,
           ),

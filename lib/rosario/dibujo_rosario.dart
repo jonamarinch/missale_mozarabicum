@@ -1,5 +1,5 @@
 // Las cuentas del rosario, con los hexágonos y los colores de las presentaciones de la parroquia:
-// azul para el Padre nuestro, coral para la oración de Jesús y centro claro en las ya rezadas.
+// azul para el Padre nuestro, coral para la oración de Jesús (o el avemaría) y centro claro en las ya rezadas.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';

@@ -1,5 +1,8 @@
-// El rosario, paso a paso: qué se reza y en qué cuenta. Sigue las presentaciones de la parroquia.
+// El rosario, paso a paso: qué se reza y en qué cuenta. El Rosario de Jesús (ICAE) sigue las
+// presentaciones de la parroquia; el de la edición original es el católico común, con las mismas cuentas.
+import 'package:missale_mozarabicum/models/app_settings.dart';
 import 'package:missale_mozarabicum/rosario/textos_rosario.dart';
+import 'package:missale_mozarabicum/rosario/textos_rosario_catolico.dart';
 
 /// Cuentas del rosario en el orden en que se rezan. La 0 es la cruz; de la 1 a la 5, las de entrada
 /// (grande, tres pequeñas, grande); después, las cinco decenas, separadas por una cuenta grande.
@@ -13,7 +16,8 @@ bool esCuentaGrande(int i) => i == 1 || (i >= 5 && (i - 5) % 11 == 0);
 /// Cuenta del Padre nuestro de un misterio (del 1 al 5)
 int cuentaGrandeDe(int misterio) => 5 + 11 * (misterio - 1);
 
-enum ClasePaso { cruz, credo, padreNuestro, jesus, gloria, lectura, magnificat, letania, oracion, bendicion }
+/// «repetida» es la oración de las cuentas pequeñas: la de Jesús o el avemaría
+enum ClasePaso { cruz, credo, padreNuestro, repetida, gloria, lectura, magnificat, salve, letania, oracion, bendicion }
 
 class Paso {
   final ClasePaso clase;
@@ -59,8 +63,25 @@ class Paso {
 List<Linea> _alReves(List<Linea> lineas) =>
     [for (final l in lineas) (voz: l.voz == Voz.c ? Voz.p : Voz.c, texto: l.texto)];
 
+List<Paso> _pasosLetanias(String titulo, List<List<(String, String)>> letanias) => [
+    for (var i = 0; i < letanias.length; i++)
+      Paso(
+          clase: ClasePaso.letania,
+          parte: titulo,
+          titulo: titulo,
+          misterio: 6,
+          rezadas: numeroDeCuentas,
+          numero: i + 1,
+          de: letanias.length,
+          letania: letanias[i]),
+    ];
+
 List<Paso> pasosDe(SerieMisterios serie) {
   const inicio = 'Invocación';
+  final catolico = serie.catolico;
+  final repetida = catolico ? 'Avemaría' : 'Oración de Jesús';
+  final textoPadreNuestro = catolico ? padreNuestroCatolico : padreNuestro;
+  final textoGloria = catolico ? gloriaCatolico : gloria;
   final pasos = <Paso>[
     const Paso(
         clase: ClasePaso.cruz,
@@ -70,42 +91,49 @@ List<Paso> pasosDe(SerieMisterios serie) {
         cuenta: 0,
         rezadas: 0,
         lineas: senalDeLaCruz),
-    const Paso(
+    Paso(
         clase: ClasePaso.credo,
         parte: inicio,
         titulo: 'Credo Apostólico',
         misterio: 0,
         cuenta: 0,
         rezadas: 0,
-        lineas: credo),
-    const Paso(
+        lineas: catolico ? credoCatolico : credo),
+    Paso(
         clase: ClasePaso.padreNuestro,
         parte: inicio,
         titulo: 'Padre nuestro',
         misterio: 0,
         cuenta: 1,
         rezadas: 1,
-        lineas: padreNuestro),
+        lineas: textoPadreNuestro),
     for (var n = 1; n <= 3; n++)
       Paso(
-          clase: ClasePaso.jesus,
+          clase: ClasePaso.repetida,
           parte: inicio,
-          titulo: 'Oración de Jesús',
+          titulo: repetida,
           misterio: 0,
           cuenta: 1 + n,
           rezadas: 1 + n,
           numero: n,
           de: 3,
-          lineas: oracionDeJesusInvocacion),
-    const Paso(
-        clase: ClasePaso.gloria, parte: inicio, titulo: 'Gloria', misterio: 0, cuenta: 5, rezadas: 5, lineas: gloria),
+          lineas: catolico ? aveMaria : oracionDeJesusInvocacion),
+    Paso(
+        clase: ClasePaso.gloria,
+        parte: inicio,
+        titulo: 'Gloria',
+        misterio: 0,
+        cuenta: 5,
+        rezadas: 5,
+        lineas: textoGloria),
   ];
 
   for (var m = 1; m <= 5; m++) {
     final misterio = serie.misterios[m - 1];
     final parte = '${ordinales[m - 1]} misterio';
     final grande = cuentaGrandeDe(m);
-    List<Linea> turno(List<Linea> l) => m.isEven ? _alReves(l) : l;
+    // En el Rosario de Jesús, los misterios pares los empieza el pueblo
+    List<Linea> turno(List<Linea> l) => m.isEven && !catolico ? _alReves(l) : l;
     pasos.addAll([
       Paso(
           clase: ClasePaso.lectura,
@@ -121,18 +149,18 @@ List<Paso> pasosDe(SerieMisterios serie) {
           misterio: m,
           cuenta: grande,
           rezadas: grande,
-          lineas: turno(padreNuestro)),
+          lineas: turno(textoPadreNuestro)),
       for (var n = 1; n <= 10; n++)
         Paso(
-            clase: ClasePaso.jesus,
+            clase: ClasePaso.repetida,
             parte: parte,
-            titulo: 'Oración de Jesús',
+            titulo: repetida,
             misterio: m,
             cuenta: grande + n,
             rezadas: grande + n,
             numero: n,
             de: 10,
-            lineas: turno(oracionDeJesus)),
+            lineas: turno(catolico ? aveMaria : oracionDeJesus)),
       Paso(
           clase: ClasePaso.gloria,
           parte: parte,
@@ -140,8 +168,20 @@ List<Paso> pasosDe(SerieMisterios serie) {
           misterio: m,
           cuenta: grande + 11,
           rezadas: grande + 11,
-          lineas: turno(gloria)),
+          lineas: turno(textoGloria)),
     ]);
+  }
+
+  if (catolico) {
+    Paso ultimo(ClasePaso clase, String titulo, List<Linea> lineas) => Paso(
+        clase: clase, parte: titulo, titulo: titulo, misterio: 6, rezadas: numeroDeCuentas, lineas: lineas);
+    return pasos
+      ..addAll([
+        ..._pasosLetanias('Letanías de la Virgen', letaniasVirgen),
+        ultimo(ClasePaso.salve, 'Salve', salve),
+        ultimo(ClasePaso.oracion, 'Oración final', oracionFinal),
+        ultimo(ClasePaso.bendicion, 'Señal de la cruz', senalDeLaCruz),
+      ]);
   }
 
   pasos.addAll([
@@ -152,16 +192,7 @@ List<Paso> pasosDe(SerieMisterios serie) {
         misterio: 6,
         rezadas: numeroDeCuentas,
         lineas: magnificat),
-    for (var i = 0; i < letanias.length; i++)
-      Paso(
-          clase: ClasePaso.letania,
-          parte: 'Las letanías',
-          titulo: 'Las letanías',
-          misterio: 6,
-          rezadas: numeroDeCuentas,
-          numero: i + 1,
-          de: letanias.length,
-          letania: letanias[i]),
+    ..._pasosLetanias('Las letanías', letanias),
     const Paso(
         clase: ClasePaso.bendicion,
         parte: 'Bendición',
@@ -179,9 +210,20 @@ List<Linea> parrafosDe(Paso paso) => [
         for (final p in l.texto.split('\n\n')) (voz: l.voz, texto: p),
     ];
 
-/// Misterios de cada día de la semana, indicados por el usuario (12/12/2026)
-SerieMisterios serieDelDia(DateTime dia) => switch (dia.weekday) {
-      DateTime.monday || DateTime.thursday => gozosos,
-      DateTime.tuesday || DateTime.friday => dolorosos,
-      _ => gloriosos,
-    };
+/// Misterios del rosario de cada edición
+List<SerieMisterios> seriesDe(String edicion) => edicion == edicionOriginal ? seriesCatolico : series;
+
+/// Misterios de cada día de la semana: en la ICAE, los indicados por el usuario (12/12/2026); en la original,
+/// los comunes desde 2002, con los luminosos el jueves
+SerieMisterios serieDelDia(DateTime dia, String edicion) => edicion == edicionOriginal
+    ? switch (dia.weekday) {
+        DateTime.monday || DateTime.saturday => gozososCatolico,
+        DateTime.tuesday || DateTime.friday => dolorososCatolico,
+        DateTime.thursday => luminososCatolico,
+        _ => gloriososCatolico,
+      }
+    : switch (dia.weekday) {
+        DateTime.monday || DateTime.thursday => gozosos,
+        DateTime.tuesday || DateTime.friday => dolorosos,
+        _ => gloriosos,
+      };

@@ -1,7 +1,10 @@
-// Inicio del Santo Rosario de Jesús: se eligen los misterios, o se sigue donde se dejó
+// Inicio del rosario (el de Jesús en la ICAE, el católico común en la original): se eligen los misterios, o se sigue donde se dejó
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:missale_mozarabicum/widgets/cruz_mozarabe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:missale_mozarabicum/models/app_settings.dart';
+import 'package:missale_mozarabicum/providers/settings_selectors.dart';
 import 'package:missale_mozarabicum/rosario/dibujo_rosario.dart';
 import 'package:missale_mozarabicum/rosario/pasos_rosario.dart';
 import 'package:missale_mozarabicum/rosario/rezo_screen.dart';
@@ -14,31 +17,33 @@ const _cardo = TextStyle(fontFamily: 'Cardo');
 typedef Marca = ({SerieMisterios serie, int paso});
 
 class RosarioGuardado {
-  static const _claveMarca = 'rosario_marca_2';
+  /// Una marca por rosario: cambiar de edición no borra por dónde se iba en el otro
+  static String _claveMarca(bool catolico) => catolico ? 'rosario_marca_catolico' : 'rosario_marca_2';
 
-  static Future<Marca?> leer() async {
-    final v = (await SharedPreferences.getInstance()).getString(_claveMarca)?.split(':');
+  static Future<Marca?> leer(String edicion) async {
+    final v = (await SharedPreferences.getInstance()).getString(_claveMarca(edicion == edicionOriginal))?.split(':');
     if (v == null || v.length != 2) return null;
-    final serie = series.where((s) => s.codigo == v[0]).firstOrNull;
+    final serie = seriesDe(edicion).where((s) => s.codigo == v[0]).firstOrNull;
     final paso = int.tryParse(v[1]);
     if (serie == null || paso == null || paso <= 0 || paso >= pasosDe(serie).length) return null;
     return (serie: serie, paso: paso);
   }
 
   static Future<void> guardar(SerieMisterios serie, int paso) async =>
-      (await SharedPreferences.getInstance()).setString(_claveMarca, '${serie.codigo}:$paso');
+      (await SharedPreferences.getInstance()).setString(_claveMarca(serie.catolico), '${serie.codigo}:$paso');
 
-  static Future<void> borrar() async => (await SharedPreferences.getInstance()).remove(_claveMarca);
+  static Future<void> borrar(SerieMisterios serie) async =>
+      (await SharedPreferences.getInstance()).remove(_claveMarca(serie.catolico));
 }
 
-class RosarioScreen extends StatefulWidget {
+class RosarioScreen extends ConsumerStatefulWidget {
   const RosarioScreen({super.key});
 
   @override
-  State<RosarioScreen> createState() => _RosarioScreenState();
+  ConsumerState<RosarioScreen> createState() => _RosarioScreenState();
 }
 
-class _RosarioScreenState extends State<RosarioScreen> {
+class _RosarioScreenState extends ConsumerState<RosarioScreen> {
   Marca? _marca;
 
   @override
@@ -48,8 +53,9 @@ class _RosarioScreenState extends State<RosarioScreen> {
   }
 
   Future<void> _leer() async {
-    final marca = await RosarioGuardado.leer();
-    if (!mounted) return;
+    final edicion = ref.read(edicionProvider);
+    final marca = await RosarioGuardado.leer(edicion);
+    if (!mounted || edicion != ref.read(edicionProvider)) return;
     setState(() => _marca = marca);
   }
 
@@ -64,8 +70,12 @@ class _RosarioScreenState extends State<RosarioScreen> {
   @override
   Widget build(BuildContext context) {
     final tinta = Theme.of(context).colorScheme.onSurface;
-    final marca = _marca;
-    final hoy = serieDelDia(DateTime.now());
+    final edicion = ref.watch(edicionProvider);
+    // Al cambiar de edición en los ajustes cambia el rosario, y con él la marca
+    ref.listen(edicionProvider, (_, __) => _leer());
+    final catolico = edicion == edicionOriginal;
+    final marca = _marca?.serie.catolico == catolico ? _marca : null;
+    final hoy = serieDelDia(DateTime.now(), edicion);
 
     return Scaffold(
       appBar: AppBar(actions: const [SettingsAppBarButton()]),
@@ -79,7 +89,7 @@ class _RosarioScreenState extends State<RosarioScreen> {
               children: [
                 const SizedBox(height: 190, child: RosarioEntero(rezadas: 0, centro: _CruzCentro())),
                 const SizedBox(height: 10),
-                Text('Santo Rosario de Jesús',
+                Text(catolico ? 'Santo Rosario' : 'Santo Rosario de Jesús',
                     textAlign: TextAlign.center,
                     style: _cardo.copyWith(fontSize: 28, height: 1.15, fontWeight: FontWeight.w700, color: tinta)),
                 const SizedBox(height: 22),
@@ -90,7 +100,7 @@ class _RosarioScreenState extends State<RosarioScreen> {
                   _Seguir(marca: marca, onTap: () => _rezar(marca.serie, marca.paso)),
                   const SizedBox(height: 14),
                 ],
-                for (final s in series.where((s) => s != hoy)) ...[
+                for (final s in seriesDe(edicion).where((s) => s != hoy)) ...[
                   _Serie(serie: s, onTap: () => _rezar(s)),
                   const SizedBox(height: 14),
                 ],
@@ -113,8 +123,9 @@ class _CruzCentro extends StatelessWidget {
 
 /// Fondo de cada serie: el color de lo que se contempla
 Color colorDeSerie(SerieMisterios s) => switch (s.codigo) {
-      'gozosos' => const Color(0xFF2F5D8C),
-      'dolorosos' => const Color(0xFF8C2F39),
+      'gozosos' || 'c_gozosos' => const Color(0xFF2F5D8C),
+      'dolorosos' || 'c_dolorosos' => const Color(0xFF8C2F39),
+      'c_luminosos' => const Color(0xFF2E6B62),
       _ => const Color(0xFF8A6414),
     };
 
@@ -156,7 +167,8 @@ class _Serie extends StatelessWidget {
                         child: Row(children: [
                           const Icon(Icons.star, size: 17, color: Color(0xFFFFD98A)),
                           const SizedBox(width: 6),
-                          Text('Recomendado para hoy', style: _cardo.copyWith(fontSize: 15, color: letra)),
+                          Flexible(
+                              child: Text('Recomendado para hoy', style: _cardo.copyWith(fontSize: 15, color: letra))),
                         ]),
                       ),
                     Text(serie.nombre, style: _cardo.copyWith(fontSize: 21, fontWeight: FontWeight.w700, color: letra)),

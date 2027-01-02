@@ -3,6 +3,9 @@ import 'package:missale_mozarabicum/services/textos_misa.dart';
 /// Rótulos de la portada en cada idioma
 class TextosPortada {
   final String subtitulo, liturgia, liturgiaDetalle, lecturas, lecturasDetalle, rosario, rosarioDetalle, catecismo;
+
+  /// En la edición original, el rosario católico común
+  final String rosarioOriginal, rosarioOriginalDetalle;
   final String pronto, prontoAviso, hoy, manana, proxima, verMisa, verLecturas, verHoras, breviario, breviarioDetalle;
   final String sinConexion;
 
@@ -14,6 +17,8 @@ class TextosPortada {
     required this.lecturasDetalle,
     required this.rosario,
     required this.rosarioDetalle,
+    required this.rosarioOriginal,
+    required this.rosarioOriginalDetalle,
     required this.catecismo,
     required this.pronto,
     required this.prontoAviso,
@@ -37,6 +42,8 @@ const _es = TextosPortada(
   lecturasDetalle: 'Profecía, Salmo, Apóstol y Evangelio',
   rosario: 'Santo Rosario de Jesús',
   rosarioDetalle: 'Misterios Gozosos, Dolorosos y Gloriosos',
+  rosarioOriginal: 'Santo Rosario',
+  rosarioOriginalDetalle: 'Misterios Gozosos, Luminosos, Dolorosos y Gloriosos',
   catecismo: 'Catecismo',
   pronto: 'Próximamente',
   prontoAviso: 'Pronto lo tendremos',
@@ -59,6 +66,8 @@ const _en = TextosPortada(
   lecturasDetalle: 'Prophecy, Psalm, Apostle and Gospel',
   rosario: 'Holy Rosary of Jesus',
   rosarioDetalle: 'In Spanish',
+  rosarioOriginal: 'Holy Rosary',
+  rosarioOriginalDetalle: 'In Spanish',
   catecismo: 'Catechism',
   pronto: 'Coming soon',
   prontoAviso: 'We will have it soon',
@@ -81,6 +90,8 @@ const _la = TextosPortada(
   lecturasDetalle: 'Prophetia, Psallendo, Apostolus et Evangelium',
   rosario: 'Sacrum Rosarium Iesu',
   rosarioDetalle: 'Hispanice',
+  rosarioOriginal: 'Sacrum Rosarium',
+  rosarioOriginalDetalle: 'Hispanice',
   catecismo: 'Catechismus',
   pronto: 'Mox',
   prontoAviso: 'Mox aderit',
